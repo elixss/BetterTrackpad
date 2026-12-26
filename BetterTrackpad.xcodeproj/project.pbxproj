@@ -1,0 +1,448 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+		5811355E97FB827834D67685 /* App links GestureCore */ = {
+			isa = PBXBuildFile;
+			fileRef = 62E1459AA21EC6EA62C7149C /* libGestureCore.a */;
+		};
+		69F91E9DB8E83BB2D66681C8 /* Tests link GestureCore */ = {
+			isa = PBXBuildFile;
+			fileRef = 62E1459AA21EC6EA62C7149C /* libGestureCore.a */;
+		};
+		F1D0C297EFCCE74464E74B3C /* App embeds Adapter */ = {
+			isa = PBXBuildFile;
+			fileRef = 7CEC99B345D2FC06A423A772 /* MediaRemoteAdapter.framework */;
+			settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); };
+		};
+		EFFFF60D5B14106C1E0F265A /* App icon */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D0E3245A194BE7E9C3A15F9 /* AppIcon.icon */;
+		};
+		484AE77BE6F6CE532A21D570 /* App perl */ = {
+			isa = PBXBuildFile;
+			fileRef = 6F6D3B8862D165FED98D3957 /* mediaremote-adapter.pl */;
+		};
+		2CCFDE7FE588805143B840F5 /* BetterTrackpad proxy GestureCore */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9E727FDD3AEC8274F4668544 /* Project */;
+			proxyType = 1;
+			remoteGlobalIDString = DECA336C4F771E7E59DC87F4;
+			remoteInfo = "GestureCore";
+		};
+		A9C9D39AA5F96582AE2796AB /* BetterTrackpad proxy MediaRemoteAdapter */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9E727FDD3AEC8274F4668544 /* Project */;
+			proxyType = 1;
+			remoteGlobalIDString = B1271E1BCDA09C805D0AB9ED;
+			remoteInfo = "MediaRemoteAdapter";
+		};
+		9B7DB0B1A9E0E3DFA40C956D /* GestureCoreTests proxy GestureCore */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9E727FDD3AEC8274F4668544 /* Project */;
+			proxyType = 1;
+			remoteGlobalIDString = DECA336C4F771E7E59DC87F4;
+			remoteInfo = "GestureCore";
+		};
+		0541DCF4D029B40C8D1300A6 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (F1D0C297EFCCE74464E74B3C /* App embeds Adapter */, );
+			runOnlyForDeploymentPostprocessing = 0;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			name = "Embed Frameworks";
+		};
+		7D0E3245A194BE7E9C3A15F9 /* AppIcon.icon */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "folder.iconcomposer.icon";
+			name = "AppIcon.icon";
+			path = "Support/AppIcon.icon";
+			sourceTree = "<group>";
+		};
+		51570F093954B65F706F7C19 /* Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "text.plist.xml";
+			name = "Info.plist";
+			path = "Support/Info.plist";
+			sourceTree = "<group>";
+		};
+		6F6D3B8862D165FED98D3957 /* mediaremote-adapter.pl */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "text.script.perl";
+			name = "mediaremote-adapter.pl";
+			path = "Vendor/mediaremote-adapter/bin/mediaremote-adapter.pl";
+			sourceTree = "<group>";
+		};
+		0BD0E89A84F56BA58F0B4FD0 /* Base.xcconfig */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "text.xcconfig";
+			name = "Base.xcconfig";
+			path = "Config/Base.xcconfig";
+			sourceTree = "<group>";
+		};
+		D0FD5D7D40082104E82DF214 /* CMultitouch.h */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.c.h";
+			name = "CMultitouch.h";
+			path = "Sources/CMultitouch/include/CMultitouch.h";
+			sourceTree = "<group>";
+		};
+		5D50FBB0F7701E22E7845562 /* Better Trackpad.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.application";
+			includeInIndex = 0;
+			path = "Better Trackpad.app";
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		62E1459AA21EC6EA62C7149C /* libGestureCore.a */ = {
+			isa = PBXFileReference;
+			explicitFileType = "archive.ar";
+			includeInIndex = 0;
+			path = "libGestureCore.a";
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		7CEC99B345D2FC06A423A772 /* MediaRemoteAdapter.framework */ = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.framework";
+			includeInIndex = 0;
+			path = "MediaRemoteAdapter.framework";
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		8757A287AF30F015029EACA6 /* GestureCoreTests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.cfbundle";
+			includeInIndex = 0;
+			path = "GestureCoreTests.xctest";
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		E899BF204A2D518E4C1C90B4 /* Adapter ohne Tests */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (test/main.m, test/NowPlayingTest.h, test/NowPlayingTest.m, );
+			target = B1271E1BCDA09C805D0AB9ED /* MediaRemoteAdapter */;
+		};
+		9F5C8BCE1FE43E6636DF419D /* App-Quellen */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			name = "App-Quellen";
+			path = "Sources/BetterTrackpad";
+			sourceTree = "<group>";
+		};
+		45C4A514B77B7628EE2450D1 /* Gestenlogik */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			name = "Gestenlogik";
+			path = "Sources/GestureCore";
+			sourceTree = "<group>";
+		};
+		90792DE52961C34118F976EB /* Tests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			name = "Tests";
+			path = "Tests/GestureCoreTests";
+			sourceTree = "<group>";
+		};
+		B977F037C6910D8FE075F742 /* Medien-Adapter */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (E899BF204A2D518E4C1C90B4 /* Adapter ohne Tests */, );
+			name = "Medien-Adapter";
+			path = "Vendor/mediaremote-adapter/src";
+			sourceTree = "<group>";
+		};
+		A68C374DEA2648ADC06A87C2 /* App Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (5811355E97FB827834D67685 /* App links GestureCore */, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9BDAFCEEC16510F0C0E84089 /* Test Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (69F91E9DB8E83BB2D66681C8 /* Tests link GestureCore */, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		068F80C7519D0528FB08E821 /* Products */ = {
+			isa = PBXGroup;
+			children = (5D50FBB0F7701E22E7845562 /* Better Trackpad.app */, 62E1459AA21EC6EA62C7149C /* libGestureCore.a */, 7CEC99B345D2FC06A423A772 /* MediaRemoteAdapter.framework */, 8757A287AF30F015029EACA6 /* GestureCoreTests.xctest */, );
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A02C83A7DBD96295BEAEFB72 /* Main */ = {
+			isa = PBXGroup;
+			children = (9F5C8BCE1FE43E6636DF419D /* App-Quellen */, 45C4A514B77B7628EE2450D1 /* Gestenlogik */, D0FD5D7D40082104E82DF214 /* CMultitouch.h */, 90792DE52961C34118F976EB /* Tests */, B977F037C6910D8FE075F742 /* Medien-Adapter */, 7D0E3245A194BE7E9C3A15F9 /* AppIcon.icon */, 51570F093954B65F706F7C19 /* Info.plist */, 6F6D3B8862D165FED98D3957 /* mediaremote-adapter.pl */, 0BD0E89A84F56BA58F0B4FD0 /* Base.xcconfig */, 068F80C7519D0528FB08E821 /* Products */, );
+			sourceTree = "<group>";
+		};
+		98B549FA868978E7CE653D84 /* BetterTrackpad */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4EF5FB1DCB68D27EE595BCD5 /* BetterTrackpad configs */;
+			buildPhases = (30D9B4EC0C902EE29A23BE26 /* BetterTrackpad Sources */, A68C374DEA2648ADC06A87C2 /* App Frameworks */, 05D28FB999132191DDA015EE /* App Resources */, A9E7B396C47837CDD09D01C8 /* Lizenzen kopieren */, 0541DCF4D029B40C8D1300A6 /* Embed Frameworks */, );
+			buildRules = ();
+			dependencies = (BADC04FA79B2815932C5031A /* BetterTrackpad needs GestureCore */, 8E2885E1B5AD4BA3F0BFEAB7 /* BetterTrackpad needs MediaRemoteAdapter */, );
+			fileSystemSynchronizedGroups = (9F5C8BCE1FE43E6636DF419D /* App-Quellen */, );
+			name = "BetterTrackpad";
+			productName = "BetterTrackpad";
+			productReference = 5D50FBB0F7701E22E7845562 /* Better Trackpad.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DECA336C4F771E7E59DC87F4 /* GestureCore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F9B597F62ECEFB5CF6D498A1 /* GestureCore configs */;
+			buildPhases = (84B1917CF4EF237395DFF77C /* GestureCore Sources */, );
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (45C4A514B77B7628EE2450D1 /* Gestenlogik */, );
+			name = "GestureCore";
+			productName = "GestureCore";
+			productReference = 62E1459AA21EC6EA62C7149C /* libGestureCore.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+		B1271E1BCDA09C805D0AB9ED /* MediaRemoteAdapter */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8827EC7981A0C5E8BE2BA4A5 /* MediaRemoteAdapter configs */;
+			buildPhases = (08898DF8CCA4400BA24BFD07 /* MediaRemoteAdapter Sources */, );
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (B977F037C6910D8FE075F742 /* Medien-Adapter */, );
+			name = "MediaRemoteAdapter";
+			productName = "MediaRemoteAdapter";
+			productReference = 7CEC99B345D2FC06A423A772 /* MediaRemoteAdapter.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		97C41A103C35F964CF21E824 /* GestureCoreTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D852434A682859DC6D601C51 /* GestureCoreTests configs */;
+			buildPhases = (008BEBCAF82B45EE87FC81BB /* GestureCoreTests Sources */, 9BDAFCEEC16510F0C0E84089 /* Test Frameworks */, );
+			buildRules = ();
+			dependencies = (F126006AB27C5D5F6ABAA59C /* GestureCoreTests needs GestureCore */, );
+			fileSystemSynchronizedGroups = (90792DE52961C34118F976EB /* Tests */, );
+			name = "GestureCoreTests";
+			productName = "GestureCoreTests";
+			productReference = 8757A287AF30F015029EACA6 /* GestureCoreTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		9E727FDD3AEC8274F4668544 /* Project */ = {
+			isa = PBXProject;
+			attributes = {BuildIndependentTargetsInParallel = 1; };
+			buildConfigurationList = E7D8C15342A7B3E12A004AB2 /* Project configs */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base, de, fr, es, it, "zh-Hans", );
+			mainGroup = A02C83A7DBD96295BEAEFB72 /* Main */;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 068F80C7519D0528FB08E821 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (98B549FA868978E7CE653D84 /* BetterTrackpad */, DECA336C4F771E7E59DC87F4 /* GestureCore */, B1271E1BCDA09C805D0AB9ED /* MediaRemoteAdapter */, 97C41A103C35F964CF21E824 /* GestureCoreTests */, );
+		};
+		05D28FB999132191DDA015EE /* App Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (EFFFF60D5B14106C1E0F265A /* App icon */, 484AE77BE6F6CE532A21D570 /* App perl */, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A9E7B396C47837CDD09D01C8 /* Lizenzen kopieren */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+			name = "Lizenzen kopieren";
+			inputPaths = ("$(SRCROOT)/Vendor/mediaremote-adapter/LICENSE", "$(SRCROOT)/LICENSE", );
+			outputPaths = ("$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/mediaremote-adapter-LICENSE.txt", "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/LICENSE.txt", );
+			shellPath = /bin/sh;
+			shellScript = "cp \"$SCRIPT_INPUT_FILE_0\" \"$SCRIPT_OUTPUT_FILE_0\"\ncp \"$SCRIPT_INPUT_FILE_1\" \"$SCRIPT_OUTPUT_FILE_1\"\n";
+		};
+		30D9B4EC0C902EE29A23BE26 /* BetterTrackpad Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		84B1917CF4EF237395DFF77C /* GestureCore Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		08898DF8CCA4400BA24BFD07 /* MediaRemoteAdapter Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		008BEBCAF82B45EE87FC81BB /* GestureCoreTests Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BADC04FA79B2815932C5031A /* BetterTrackpad needs GestureCore */ = {
+			isa = PBXTargetDependency;
+			target = DECA336C4F771E7E59DC87F4 /* GestureCore */;
+			targetProxy = 2CCFDE7FE588805143B840F5 /* BetterTrackpad proxy GestureCore */;
+		};
+		8E2885E1B5AD4BA3F0BFEAB7 /* BetterTrackpad needs MediaRemoteAdapter */ = {
+			isa = PBXTargetDependency;
+			target = B1271E1BCDA09C805D0AB9ED /* MediaRemoteAdapter */;
+			targetProxy = A9C9D39AA5F96582AE2796AB /* BetterTrackpad proxy MediaRemoteAdapter */;
+		};
+		F126006AB27C5D5F6ABAA59C /* GestureCoreTests needs GestureCore */ = {
+			isa = PBXTargetDependency;
+			target = DECA336C4F771E7E59DC87F4 /* GestureCore */;
+			targetProxy = 9B7DB0B1A9E0E3DFA40C956D /* GestureCoreTests proxy GestureCore */;
+		};
+		BE018E7FC9FD2B31A9B52EE5 /* BetterTrackpad Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				COMBINE_HIDPI_IMAGES = "YES";
+				EXECUTABLE_NAME = "BetterTrackpad";
+				GENERATE_INFOPLIST_FILE = "NO";
+				INFOPLIST_FILE = "Support/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "app.bettertrackpad.mac";
+				PRODUCT_MODULE_NAME = "BetterTrackpad";
+				PRODUCT_NAME = "Better Trackpad";
+			};
+			name = Debug;
+		};
+		3C9D0BCABC1791B15C1040D6 /* BetterTrackpad Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				COMBINE_HIDPI_IMAGES = "YES";
+				EXECUTABLE_NAME = "BetterTrackpad";
+				GENERATE_INFOPLIST_FILE = "NO";
+				INFOPLIST_FILE = "Support/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "app.bettertrackpad.mac";
+				PRODUCT_MODULE_NAME = "BetterTrackpad";
+				PRODUCT_NAME = "Better Trackpad";
+			};
+			name = Release;
+		};
+		87551FD0552E5A2839D596A8 /* GestureCore Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "GestureCore";
+				SKIP_INSTALL = "YES";
+			};
+			name = Debug;
+		};
+		BF7E1814D58DB8801E3E71D7 /* GestureCore Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "GestureCore";
+				SKIP_INSTALL = "YES";
+			};
+			name = Release;
+		};
+		F717A8BFF4440EF040207C18 /* MediaRemoteAdapter Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEFINES_MODULE = "NO";
+				GCC_SYMBOLS_PRIVATE_EXTERN = "NO";
+				GENERATE_INFOPLIST_FILE = "NO";
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/Vendor/mediaremote-adapter/include $(SRCROOT)/Vendor/mediaremote-adapter/src";
+				INFOPLIST_FILE = "Support/MediaRemoteAdapter-Info.plist";
+				LD_DYLIB_INSTALL_NAME = "@rpath/MediaRemoteAdapter.framework/Versions/A/MediaRemoteAdapter";
+				OTHER_LDFLAGS = "-framework Foundation -framework AppKit -framework UniformTypeIdentifiers";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.vandenbe.MediaRemoteAdapter";
+				PRODUCT_NAME = "MediaRemoteAdapter";
+				SKIP_INSTALL = "YES";
+			};
+			name = Debug;
+		};
+		7F739CD546AE354D9FF1CA1E /* MediaRemoteAdapter Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEFINES_MODULE = "NO";
+				GCC_SYMBOLS_PRIVATE_EXTERN = "NO";
+				GENERATE_INFOPLIST_FILE = "NO";
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/Vendor/mediaremote-adapter/include $(SRCROOT)/Vendor/mediaremote-adapter/src";
+				INFOPLIST_FILE = "Support/MediaRemoteAdapter-Info.plist";
+				LD_DYLIB_INSTALL_NAME = "@rpath/MediaRemoteAdapter.framework/Versions/A/MediaRemoteAdapter";
+				OTHER_LDFLAGS = "-framework Foundation -framework AppKit -framework UniformTypeIdentifiers";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.vandenbe.MediaRemoteAdapter";
+				PRODUCT_NAME = "MediaRemoteAdapter";
+				SKIP_INSTALL = "YES";
+			};
+			name = Release;
+		};
+		EAE156BD4D7B709577AE91C8 /* GestureCoreTests Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = "YES";
+				PRODUCT_BUNDLE_IDENTIFIER = "app.bettertrackpad.tests";
+				PRODUCT_NAME = "GestureCoreTests";
+			};
+			name = Debug;
+		};
+		3B484B9696A53D5DFA775DBA /* GestureCoreTests Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = "YES";
+				PRODUCT_BUNDLE_IDENTIFIER = "app.bettertrackpad.tests";
+				PRODUCT_NAME = "GestureCoreTests";
+			};
+			name = Release;
+		};
+		5D36D7AEAF201AF9D81525AE /* Project Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 0BD0E89A84F56BA58F0B4FD0 /* Base.xcconfig */;
+			buildSettings = {
+				DEBUG_INFORMATION_FORMAT = "dwarf";
+				ENABLE_TESTABILITY = "YES";
+				GCC_OPTIMIZATION_LEVEL = "0";
+				ONLY_ACTIVE_ARCH = "YES";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A196B3EE0E67863AFF947CA9 /* Project Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 0BD0E89A84F56BA58F0B4FD0 /* Base.xcconfig */;
+			buildSettings = {
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEPLOYMENT_POSTPROCESSING = "YES";
+				GCC_OPTIMIZATION_LEVEL = "s";
+				STRIP_STYLE = "non-global";
+				SWIFT_COMPILATION_MODE = "wholemodule";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		4EF5FB1DCB68D27EE595BCD5 /* BetterTrackpad configs */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (BE018E7FC9FD2B31A9B52EE5 /* BetterTrackpad Debug */, 3C9D0BCABC1791B15C1040D6 /* BetterTrackpad Release */, );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F9B597F62ECEFB5CF6D498A1 /* GestureCore configs */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (87551FD0552E5A2839D596A8 /* GestureCore Debug */, BF7E1814D58DB8801E3E71D7 /* GestureCore Release */, );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8827EC7981A0C5E8BE2BA4A5 /* MediaRemoteAdapter configs */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (F717A8BFF4440EF040207C18 /* MediaRemoteAdapter Debug */, 7F739CD546AE354D9FF1CA1E /* MediaRemoteAdapter Release */, );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D852434A682859DC6D601C51 /* GestureCoreTests configs */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (EAE156BD4D7B709577AE91C8 /* GestureCoreTests Debug */, 3B484B9696A53D5DFA775DBA /* GestureCoreTests Release */, );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E7D8C15342A7B3E12A004AB2 /* Project configs */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (5D36D7AEAF201AF9D81525AE /* Project Debug */, A196B3EE0E67863AFF947CA9 /* Project Release */, );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+	};
+	rootObject = 9E727FDD3AEC8274F4668544 /* Project */;
+}

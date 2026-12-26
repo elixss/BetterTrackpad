@@ -1,0 +1,39 @@
+# Changelog
+
+`scripts/release.sh` publishes the section of a version as its release notes.
+
+## 1.2.0
+
+### New
+
+- **A grid instead of fixed edges:** Place fields anywhere on the trackpad. Each one runs an action or controls volume, brightness, media or the timer. While you choose an action, the popup shows where your finger is.
+- Choose from twelve **presets** or save your own. Meetings, Focus Time, Research, Screenshots, Quick Access and Action Bar join Edges, Corners, Media, Windows, Browser and Writing. Your settings from earlier versions are kept as a preset.
+- The **Built-In** tab groups presets by grid size. Editing one creates a copy in **My Presets**. Existing edits to built-in presets move there automatically.
+- **Switch Preset:** A new action shows all presets. Slide to one and lift, or just tap and pick it with the mouse. It can also go straight to the next or a specific preset, and each preset can have its own keyboard shortcut.
+- **Separate Settings window:** The main window is now all about your fields and presets.
+- **Duplicate:** Copy a field with all its actions (⌘D) or a whole preset.
+- **Swap by dragging:** Drag an action to another click stage, below the grid or, after holding it, right inside a field. Hold a field over another one to swap the two.
+- **Share presets:** Export a preset as a file and import presets from others. The app asks first if one contains terminal commands.
+- **Agents (alpha):** Let Claude Code, Codex and other agents personalize the app through MCP, or by editing your preset files. MCP is off by default, and you can undo what an agent changed.
+- **Spotlight sections:** Open Spotlight right at apps, files, actions or the clipboard. Needs macOS 26.
+- **Siri Shortcuts:** Pick them from a list.
+- **Introduction and tutorial:** The first launch walks you through permission, launch at login, presets and the two modes, then lets you practice every gesture. Repeat it at any time from the menu bar icon.
+- **Six languages:** English, German, French, Spanish, Italian and Simplified Chinese.
+- **Liquid Glass:** A new look on macOS 26 and later, with adjustable transparency and a new app icon.
+- **Rest duration:** Choose how long a finger has to rest before a gesture starts.
+- **Several actions on one field:** One for resting your finger, one for the first click and one for the second, firmer click. Leave out any of them, for example to react only to the second click. The field shows all of them, and the popup follows as you press harder. Needs a Force Touch trackpad.
+- **No more accidental gestures:** Choose whether resting a finger starts gestures, only does so with enough weight, or does nothing until the first click.
+- **Experimental:** Measure pressure in grams, with your own thresholds for each field. Use at your own risk.
+- **Hold to run:** Keep holding a field and its action runs without lifting, after 3 seconds or as long as you choose for that field.
+- **Reach everything from the popup:** Slide to volume, brightness, media, the timer or a field without an action for the current press and hold there to start it, after 2 seconds or as long as you choose in Settings.
+- **All actions at a glance:** Press and hold an empty spot to see the actions of the current preset, then slide to one and lift.
+- **Dock icon:** The app now appears in the Dock. You can turn that off in Settings.
+
+### Fixed
+
+- Clicks during a gesture no longer reach the app below, even without Accessibility access.
+- Allowing Accessibility access no longer gets stuck on an outdated entry after an update.
+- A palm resting on the trackpad while you type is no longer mistaken for a new finger again and again.
+- Clicks, scrolling and pointer movement are now ignored until the chosen action has started, not just until you lift your finger.
+- Pressing a field hard right away now runs the action for the second click, not the one for the first.
+- The open Settings window used a lot of energy while a finger was on the trackpad.

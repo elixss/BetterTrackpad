@@ -1,0 +1,109 @@
+# Jeder Schritt bekommt nur die Rechte, die er braucht: Der Build sieht keine Secrets,
+# das Signieren darf nichts ins Repo schreiben, das Veröffentlichen kennt kein Zertifikat.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version, for example 1.2.0
+        required: true
+        type: string
+      scope:
+        description: How far to go
+        required: true
+        type: choice
+        default: build only
+        options:
+          - build only
+          - build and notarize
+          - publish
+
+run-name: ${{ inputs.version }} (${{ inputs.scope }})
+
+permissions: {}
+
+concurrency:
+  group: release
+
+env:
+  VERSION: ${{ inputs.version }}
+  # Voreingestellt ist auf dem Runner ein älteres Xcode.
+  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+
+jobs:
+  build:
+    name: Test and build
+    runs-on: xcode-27
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      # Aktionen sind auf einen Commit festgelegt, denn ein Tag lässt sich nachträglich ändern.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Mit Tags, damit eine schon vergebene Version gleich auffällt.
+          fetch-depth: 0
+      - run: scripts/release.sh "$VERSION" --only build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unsigned
+          path: build/Unsigned.noindex/BetterTrackpad.zip
+          if-no-files-found: error
+          retention-days: 1
+
+  sign:
+    name: Sign and notarize
+    needs: build
+    if: inputs.scope != 'build only'
+    runs-on: xcode-27
+    timeout-minutes: 90
+    # Gibt die Secrets erst nach einer Bestätigung und nur für main frei.
+    environment: release
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: unsigned
+          path: build/Unsigned.noindex
+      - run: scripts/ci_sign.sh "$VERSION"
+        env:
+          CERTIFICATE_P12: ${{ secrets.CERTIFICATE_P12 }}
+          CERTIFICATE_PASSWORD: ${{ secrets.CERTIFICATE_PASSWORD }}
+          NOTARY_KEY_P8: ${{ secrets.NOTARY_KEY_P8 }}
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: notarized
+          path: |
+            dist/release/BetterTrackpad.dmg
+            dist/release/BetterTrackpad.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish
+    needs: sign
+    if: inputs.scope == 'publish' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: notarized
+          path: dist/release
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          scripts/release.sh "$VERSION" --only publish
+        env:
+          GH_TOKEN: ${{ github.token }}

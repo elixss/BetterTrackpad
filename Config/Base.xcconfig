@@ -1,0 +1,24 @@
+// Gilt für alle Teile der App.
+
+// Einzige Stelle für die Version. scripts/release.sh zählt sie hoch.
+MARKETING_VERSION = 1.1.1
+CURRENT_PROJECT_VERSION = 8
+
+ARCHS = arm64
+MACOSX_DEPLOYMENT_TARGET = 14.0
+SDKROOT = macosx
+SWIFT_VERSION = 5.0
+CLANG_ENABLE_OBJC_ARC = YES
+CLANG_ENABLE_MODULES = YES
+ENABLE_USER_SCRIPT_SANDBOXING = YES
+// Texte stehen in Sources/BetterTrackpad/Localizable.xcstrings.
+SWIFT_EMIT_LOC_STRINGS = YES
+LOCALIZATION_PREFERS_STRING_CATALOGS = YES
+// CMultitouch ist nur ein C-Header mit Modulbeschreibung.
+SWIFT_INCLUDE_PATHS = $(SRCROOT)/Sources/CMultitouch/include
+
+// Ohne eigenes Zertifikat nur lokal signieren. Config/Local.xcconfig (nicht im
+// Repo) kann das überschreiben, damit macOS die Freigaben nach jedem Build behält.
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+#include? "Local.xcconfig"
