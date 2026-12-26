@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 # Der Schlüsselbund würde sonst den eigenen verdrängen.
 [ "${GITHUB_ACTIONS:-}" = true ] || { echo "Nur für GitHub Actions. Auf dem eigenen Mac: scripts/release.sh" >&2; exit 1; }
 
-for name in CERTIFICATE_P12 CERTIFICATE_PASSWORD NOTARY_KEY_P8 NOTARY_KEY_ID NOTARY_ISSUER_ID; do
+for name in CERTIFICATE_P12 CERTIFICATE_PASSWORD NOTARY_KEY_P8 NOTARY_KEY_ID NOTARY_ISSUER_ID SPARKLE_PRIVATE_KEY; do
   [ -n "${!name:-}" ] || { echo "FEHLER: Das Secret $name fehlt. Einrichten mit scripts/setup_signing.sh" >&2; exit 1; }
 done
 
@@ -31,7 +31,8 @@ security set-key-partition-list -S apple-tool:,apple: -s -k "$PASSWORD" "$KEYCHA
 security list-keychains -d user -s "$KEYCHAIN"
 
 printf '%s\n' "$NOTARY_KEY_P8" > "$WORK/notary.p8"
-unset CERTIFICATE_P12 CERTIFICATE_PASSWORD NOTARY_KEY_P8 PASSWORD
-export NOTARY_KEY="$WORK/notary.p8" NOTARY_KEY_ID NOTARY_ISSUER_ID
+printf '%s' "$SPARKLE_PRIVATE_KEY" > "$WORK/sparkle.key"
+unset CERTIFICATE_P12 CERTIFICATE_PASSWORD NOTARY_KEY_P8 SPARKLE_PRIVATE_KEY PASSWORD
+export SPARKLE_KEY="$WORK/sparkle.key" NOTARY_KEY="$WORK/notary.p8" NOTARY_KEY_ID NOTARY_ISSUER_ID
 
 scripts/release.sh "$1" --only sign

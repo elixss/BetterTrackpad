@@ -13,6 +13,10 @@
 			isa = PBXBuildFile;
 			fileRef = 62E1459AA21EC6EA62C7149C /* libGestureCore.a */;
 		};
+		3C1E5A7D90B24F6E8D2A7C10 /* App links Sparkle */ = {
+			isa = PBXBuildFile;
+			productRef = 3C1E5A7D90B24F6E8D2A7C11 /* Sparkle */;
+		};
 		F1D0C297EFCCE74464E74B3C /* App embeds Adapter */ = {
 			isa = PBXBuildFile;
 			fileRef = 7CEC99B345D2FC06A423A772 /* MediaRemoteAdapter.framework */;
@@ -152,7 +156,7 @@
 		A68C374DEA2648ADC06A87C2 /* App Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
-			files = (5811355E97FB827834D67685 /* App links GestureCore */, );
+			files = (5811355E97FB827834D67685 /* App links GestureCore */, 3C1E5A7D90B24F6E8D2A7C10 /* App links Sparkle */, );
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		9BDAFCEEC16510F0C0E84089 /* Test Frameworks */ = {
@@ -180,6 +184,7 @@
 			dependencies = (BADC04FA79B2815932C5031A /* BetterTrackpad needs GestureCore */, 8E2885E1B5AD4BA3F0BFEAB7 /* BetterTrackpad needs MediaRemoteAdapter */, );
 			fileSystemSynchronizedGroups = (9F5C8BCE1FE43E6636DF419D /* App-Quellen */, );
 			name = "BetterTrackpad";
+			packageProductDependencies = (3C1E5A7D90B24F6E8D2A7C11 /* Sparkle */, );
 			productName = "BetterTrackpad";
 			productReference = 5D50FBB0F7701E22E7845562 /* Better Trackpad.app */;
 			productType = "com.apple.product-type.application";
@@ -229,6 +234,7 @@
 			knownRegions = (en, Base, de, fr, es, it, "zh-Hans", );
 			mainGroup = A02C83A7DBD96295BEAEFB72 /* Main */;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (3C1E5A7D90B24F6E8D2A7C12 /* Sparkle */, );
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 068F80C7519D0528FB08E821 /* Products */;
 			projectDirPath = "";
@@ -247,10 +253,10 @@
 			files = ();
 			runOnlyForDeploymentPostprocessing = 0;
 			name = "Lizenzen kopieren";
-			inputPaths = ("$(SRCROOT)/Vendor/mediaremote-adapter/LICENSE", "$(SRCROOT)/LICENSE", );
-			outputPaths = ("$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/mediaremote-adapter-LICENSE.txt", "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/LICENSE.txt", );
+			inputPaths = ("$(SRCROOT)/Vendor/mediaremote-adapter/LICENSE", "$(SRCROOT)/LICENSE", "$(SRCROOT)/Vendor/Sparkle-LICENSE.txt", );
+			outputPaths = ("$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/mediaremote-adapter-LICENSE.txt", "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/LICENSE.txt", "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Sparkle-LICENSE.txt", );
 			shellPath = /bin/sh;
-			shellScript = "cp \"$SCRIPT_INPUT_FILE_0\" \"$SCRIPT_OUTPUT_FILE_0\"\ncp \"$SCRIPT_INPUT_FILE_1\" \"$SCRIPT_OUTPUT_FILE_1\"\n";
+			shellScript = "cp \"$SCRIPT_INPUT_FILE_0\" \"$SCRIPT_OUTPUT_FILE_0\"\ncp \"$SCRIPT_INPUT_FILE_1\" \"$SCRIPT_OUTPUT_FILE_1\"\ncp \"$SCRIPT_INPUT_FILE_2\" \"$SCRIPT_OUTPUT_FILE_2\"\n";
 		};
 		30D9B4EC0C902EE29A23BE26 /* BetterTrackpad Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -442,6 +448,16 @@
 			buildConfigurations = (5D36D7AEAF201AF9D81525AE /* Project Debug */, A196B3EE0E67863AFF947CA9 /* Project Release */, );
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
+		};
+		3C1E5A7D90B24F6E8D2A7C12 /* Sparkle */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {kind = exactVersion; version = 2.11.1; };
+		};
+		3C1E5A7D90B24F6E8D2A7C11 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3C1E5A7D90B24F6E8D2A7C12 /* Sparkle */;
+			productName = Sparkle;
 		};
 	};
 	rootObject = 9E727FDD3AEC8274F4668544 /* Project */;

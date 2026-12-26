@@ -26,6 +26,12 @@ OUT=dist/release
 # Feste Namen, damit der Link auf „releases/latest/download“ immer stimmt.
 DMG="$OUT/BetterTrackpad.dmg"
 ZIP="$OUT/BetterTrackpad.zip"
+# Daraus erfährt Sparkle in der App von neuen Versionen.
+APPCAST="$OUT/appcast.xml"
+RELEASES=https://github.com/elixss/BetterTrackpad/releases
+# Dieselbe Version wie in Package.swift und im Xcode-Projekt, samt Prüfsumme von GitHub.
+SPARKLE=2.11.1
+SPARKLE_SHA=d1ab0b72bb04127d1bc3c530a65521a69399149c772d18937e4b5a18a73ade98
 
 fail() { echo "FEHLER: $*" >&2; exit 1; }
 step() { printf '\n==> %s\n' "$*"; }
@@ -106,12 +112,52 @@ if $BUILDING; then
   step "Bauen (macOS-SDK $SDK)"
   "${XCODEBUILD[@]}" -configuration Release \
     MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD" \
+    UPDATE_FEED_URL="$RELEASES/latest/download/appcast.xml" \
     ENABLE_HARDENED_RUNTIME=YES CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO \
     CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= build
   rm -rf "$(dirname "$UNSIGNED")"
   mkdir -p "$(dirname "$UNSIGNED")"
   ditto -c -k --keepParent "build/Release.noindex/Build/Products/Release/Better Trackpad.app" "$UNSIGNED"
 fi
+
+# Unterschreibt das ZIP für Sparkle und beschreibt die Version in der appcast.xml.
+write_appcast() {
+  local tools=build/Sparkle.noindex key signature
+  if [ -n "${SPARKLE_KEY:-}" ]; then key=(--ed-key-file "$SPARKLE_KEY"); else key=(--account better-trackpad); fi
+  rm -rf "$tools"
+  mkdir -p "$tools"
+  curl -fsSL -o "$tools/Sparkle.tar.xz" \
+    "https://github.com/sparkle-project/Sparkle/releases/download/$SPARKLE/Sparkle-$SPARKLE.tar.xz"
+  shasum -a 256 --check --status <<<"$SPARKLE_SHA  $tools/Sparkle.tar.xz" ||
+    fail "Die Prüfsumme von Sparkle $SPARKLE stimmt nicht."
+  tar -xf "$tools/Sparkle.tar.xz" -C "$tools" ./bin/sign_update
+  signature=$("$tools/bin/sign_update" "${key[@]}" -p "$ZIP")
+  # Passt der Schlüssel nicht zur App, nähme sie nie wieder ein Update an.
+  xcrun swift scripts/check_update.swift "$ZIP" "$signature" \
+    "$(/usr/libexec/PlistBuddy -c "Print SUPublicEDKey" "$APP/Contents/Info.plist")" ||
+    fail "Die Unterschrift des Updates passt nicht zum Schlüssel in der App."
+  cat > "$APPCAST" <<XML
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Better Trackpad</title>
+    <item>
+      <title>$VERSION</title>
+      <link>$RELEASES/tag/$TAG</link>
+      <pubDate>$(LC_ALL=C date -u "+%a, %d %b %Y %H:%M:%S +0000")</pubDate>
+      <sparkle:version>$(/usr/libexec/PlistBuddy -c "Print CFBundleVersion" "$APP/Contents/Info.plist")</sparkle:version>
+      <sparkle:shortVersionString>$VERSION</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>$(/usr/libexec/PlistBuddy -c "Print LSMinimumSystemVersion" "$APP/Contents/Info.plist")</sparkle:minimumSystemVersion>
+      <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+      <description sparkle:format="markdown"><![CDATA[${NOTES//]]>/]] >}]]></description>
+      <enclosure url="$RELEASES/download/$TAG/$(basename "$ZIP")" length="$(stat -f %z "$ZIP")"
+        type="application/octet-stream" sparkle:edSignature="$signature"/>
+    </item>
+  </channel>
+</rss>
+XML
+  xmllint --noout "$APPCAST"
+}
 
 # --- Signieren, von Apple prüfen lassen und packen -----------------------------------
 
@@ -137,6 +183,11 @@ if $SIGNING || $DRY_RUN; then
   if $SIGNING; then
     step "Signieren"
     # Von innen nach außen, sonst passt die Signatur der App nicht mehr.
+    HELPERS="$APP/Contents/Frameworks/Sparkle.framework/Versions/B"
+    codesign --force --sign "$IDENTITY" --timestamp --options runtime --preserve-metadata=entitlements \
+      "$HELPERS/XPCServices/Downloader.xpc"
+    codesign --force --sign "$IDENTITY" --timestamp --options runtime \
+      "$HELPERS/XPCServices/Installer.xpc" "$HELPERS/Autoupdate" "$HELPERS/Updater.app"
     codesign --force --sign "$IDENTITY" --timestamp --options runtime "$APP/Contents/Frameworks/"*.framework
     codesign --force --sign "$IDENTITY" --timestamp --options runtime "$APP"
   fi
@@ -153,6 +204,9 @@ if $SIGNING || $DRY_RUN; then
   step "Packen"
   ditto -c -k --keepParent "$APP" "$ZIP"
   ln -s /Applications "$STAGE/Applications"
+  # Fertig gestaltet von scripts/make_installer.py.
+  cp Config/Installer/background.tiff "$STAGE/.background.tiff"
+  cp Config/Installer/layout.DS_Store "$STAGE/.DS_Store"
   hdiutil create -quiet -volname "Better Trackpad" -srcfolder "$STAGE" -format UDZO "$DMG"
 
   if $SIGNING; then
@@ -162,6 +216,9 @@ if $SIGNING || $DRY_RUN; then
     xcrun stapler staple -q "$DMG"
     spctl --assess --type execute "$APP"
     spctl --assess --type open --context context:primary-signature "$DMG"
+
+    step "Update unterschreiben"
+    write_appcast
   fi
 fi
 
@@ -175,14 +232,14 @@ fi
 
 if $PUBLISHING; then
   step "Veröffentlichen"
-  [ -f "$DMG" ] && [ -f "$ZIP" ] || fail "DMG oder ZIP fehlt in $OUT."
+  [ -f "$DMG" ] && [ -f "$ZIP" ] && [ -f "$APPCAST" ] || fail "DMG, ZIP oder appcast.xml fehlt in $OUT."
   perl -pi -e "s/^(MARKETING_VERSION = ).*/\${1}$VERSION/; s/^(CURRENT_PROJECT_VERSION = ).*/\${1}$BUILD/" "$CONFIG"
   git diff --quiet -- "$CONFIG" || git commit --quiet --message "Release $VERSION" -- "$CONFIG"
   git tag --annotate "$TAG" --message "Better Trackpad $VERSION"
   git push --quiet --atomic origin main "$TAG"
   # gh lädt erst die Dateien hoch und schaltet das Release danach frei.
   echo "$NOTES" > "$OUT/notes.md"
-  PUBLISH=(gh release create "$TAG" "$DMG" "$ZIP" --verify-tag
+  PUBLISH=(gh release create "$TAG" "$DMG" "$ZIP" "$APPCAST" --verify-tag
     --title "Better Trackpad $VERSION Beta" --notes-file "$OUT/notes.md")
   "${PUBLISH[@]}" ||
     fail "$TAG ist auf GitHub, aber das Release fehlt noch. Nachholen mit: $(printf '%q ' "${PUBLISH[@]}")"

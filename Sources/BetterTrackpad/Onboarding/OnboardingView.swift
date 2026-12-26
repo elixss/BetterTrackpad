@@ -75,7 +75,7 @@ struct OnboardingView: View {
             pointList {
                 point("cursorarrow", .white, "Holds the pointer still while you use a gesture.")
                 point("keyboard", .white, "Sends keyboard shortcuts for your functions.")
-                point("lock.fill", .white, "What you type isn't recorded, and nothing leaves your Mac.")
+                point("lock.fill", .white, "What you type isn't recorded or sent. The app only goes online to look for updates.")
             }
             HStack(spacing: 12) {
                 if system.isTrusted {

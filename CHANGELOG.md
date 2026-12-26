@@ -4,7 +4,28 @@
 
 ## 1.2.0
 
-### New
+**Better Trackpad turns your trackpad into a hub for shortcuts and actions.** Divide it into fields, and each one does what you want: slide along the edge to change the volume, rest a finger in a corner to take a screenshot, press harder to run a second action. Everything between the fields stays a normal trackpad.
+
+![The editor: a trackpad divided into fields, with presets next to it](https://raw.githubusercontent.com/elixss/BetterTrackpad/main/docs/editor.png)
+
+- **Make it yours:** Start with one of twelve presets or build your own by dragging fields across a grid.
+- **Do anything:** Volume, brightness, media, timers, apps, windows, screenshots, keyboard shortcuts and Siri Shortcuts.
+- **Up to three actions on one field:** One for resting your finger, one for the first and one for the second click.
+- **Private and free:** No account, no tracking, and the source code is open.
+
+This is the first public release and still a beta. Something not working? [Open an issue](https://github.com/elixss/BetterTrackpad/issues).
+
+### Install
+
+You need a Mac with Apple silicon and macOS 14 or later.
+
+1. Download **BetterTrackpad.dmg** below and open it.
+2. Drag Better Trackpad to Applications and open it there.
+3. Follow the short introduction. It asks for Accessibility access, the only permission the app needs.
+
+From then on, the app tells you about new versions and installs them for you. The ZIP contains the same app without the installer window, and `appcast.xml` is only for the updater.
+
+### Features
 
 - **A grid instead of fixed edges:** Place fields anywhere on the trackpad. Each one runs an action or controls volume, brightness, media or the timer. While you choose an action, the popup shows where your finger is.
 - Choose from twelve **presets** or save your own. Meetings, Focus Time, Research, Screenshots, Quick Access and Action Bar join Edges, Corners, Media, Windows, Browser and Writing. Your settings from earlier versions are kept as a preset.
@@ -20,6 +41,7 @@
 - **Introduction and tutorial:** The first launch walks you through permission, launch at login, presets and the two modes, then shows every gesture. Watching is enough, and you can skip it.
 - **Interactive editor tutorial:** Build a practice preset step by step, right in the main window. The mouse movement is shown right in the grid, **Do It for Me** does a step for you, and your own presets stay untouched.
 - **Apps without gestures:** Choose apps where nothing happens while they are in front, such as games.
+- **Updates:** The app looks for a new version once a day and installs it with a click, or on its own if you prefer. Turn it off in Settings.
 - **Six languages:** English, German, French, Spanish, Italian and Simplified Chinese.
 - **Liquid Glass:** A new look on macOS 26 and later, with adjustable transparency and a new app icon.
 - **Rest duration:** Choose how long a finger has to rest before a gesture starts.

@@ -4,6 +4,9 @@ import PackageDescription
 let package = Package(
     name: "BetterTrackpad",
     platforms: [.macOS(.v14)],
+    dependencies: [
+        .package(url: "https://github.com/sparkle-project/Sparkle", exact: "2.11.1"),
+    ],
     targets: [
         // Reine Gestenlogik ohne Systemzugriff, damit sie sich testen lässt.
         .target(name: "GestureCore"),
@@ -11,7 +14,7 @@ let package = Package(
         .target(name: "CMultitouch"),
         .executableTarget(
             name: "BetterTrackpad",
-            dependencies: ["GestureCore", "CMultitouch"],
+            dependencies: ["GestureCore", "CMultitouch", .product(name: "Sparkle", package: "Sparkle")],
             // Übersetzt nur das Xcode-Projekt, das auch die App baut.
             exclude: ["Localizable.xcstrings"]
         ),

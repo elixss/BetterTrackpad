@@ -96,7 +96,7 @@ Im Hauptfenster gibt es außerdem ein interaktives Tutorial zum Bauen eigener Pr
 ## Gut zu wissen
 
 - **Private Frameworks:** Die App liest die Finger und regelt die Helligkeit über private Apple-Frameworks. Ein macOS-Update kann das ändern, und der Mac App Store ist damit ausgeschlossen.
-- **Datenschutz:** Was du tippst, wird nicht aufgezeichnet, und die App sendet keine Daten. Ein Agent, den du verbindest, kann deine Presets und Einstellungen lesen.
+- **Datenschutz:** Was du tippst, wird nicht aufgezeichnet, und die App sendet keine Daten über dich. Einmal am Tag fragt sie bei GitHub nach der neuesten Version, das lässt sich in den Einstellungen abschalten. Ein Agent, den du verbindest, kann deine Presets und Einstellungen lesen.
 - **Sprachen:** Deutsch, Englisch, Französisch, Spanisch, Italienisch und Chinesisch (vereinfacht). Die App folgt dem System, solange in den Einstellungen keine andere Sprache gewählt ist.
 
 ## Selbst bauen
@@ -146,6 +146,10 @@ scripts/setup_signing.sh
 
 Das Skript schränkt die Einstellungen des Repos ein, erzeugt den Schlüssel für ein Zertifikat **Developer ID Application** und hinterlegt ihn zusammen mit einem API-Schlüssel von App Store Connect als Secrets der Umgebung `release`. Nur der Signierschritt auf `main` kann sie lesen, Tests und Build sehen sie nie. Auf dem Mac wird der Schlüssel zum Zertifikat danach gelöscht.
 
+### Updates
+
+Installierte Apps finden neue Versionen über [Sparkle](https://sparkle-project.org). An jedem Release hängt eine `appcast.xml`, die es beschreibt, und nur Builds aus `scripts/release.sh` wissen, wo sie liegt. Jedes Update ist mit einem zweiten Schlüssel unterschrieben: Der öffentliche Teil steht als `SUPublicEDKey` in `Support/Info.plist`, der private liegt im Anmelde-Schlüsselbund (Account `better-trackpad`) und im Secret `SPARKLE_PRIVATE_KEY`. Davon eine Sicherung aufheben und nie Schlüssel und Zertifikat im selben Release wechseln, sonst lehnen installierte Apps das Update ab.
+
 ### Ohne GitHub Actions
 
 `scripts/release.sh 1.2.0 --dry-run` testet, baut und packt auf dem eigenen Mac. Ohne `--dry-run` folgen auch die Prüfung durch Apple und das Veröffentlichen. Dafür müssen ein Zertifikat **Developer ID Application** im Schlüsselbund liegen (Xcode → Settings → Accounts → Manage Certificates) und der Zugang zur Prüfung eingerichtet sein (`xcrun notarytool store-credentials BetterTrackpad`). Das Skript nutzt `/Applications/Xcode.app`; ein anderes Xcode lässt sich mit `DEVELOPER_DIR` angeben.
@@ -156,4 +160,4 @@ Copyright © 2026 elixss, N0WH3RE
 
 Better Trackpad ist freie Software unter der [GNU General Public License v3.0](LICENSE), ohne jede Gewährleistung. Du darfst sie nutzen, ändern und weitergeben. Wer sie weitergibt, ob verändert oder nicht, muss den Quellcode unter derselben Lizenz mitliefern.
 
-Enthalten ist [mediaremote-adapter](https://github.com/ungive/mediaremote-adapter) unter der [BSD-3-Clause-Lizenz](Vendor/mediaremote-adapter/LICENSE).
+Enthalten sind [Sparkle](https://sparkle-project.org) unter der [MIT-Lizenz](Vendor/Sparkle-LICENSE.txt) und [mediaremote-adapter](https://github.com/ungive/mediaremote-adapter) unter der [BSD-3-Clause-Lizenz](Vendor/mediaremote-adapter/LICENSE).

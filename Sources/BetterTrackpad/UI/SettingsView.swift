@@ -7,6 +7,7 @@ struct SettingsView: View {
 
     @ObservedObject var settings: AppSettings
     @ObservedObject var model: SettingsModel
+    @ObservedObject var updater: Updater
     @State private var tab = Tab.gestures
 
     private enum Tab { case gestures, app, agents }
@@ -35,6 +36,7 @@ struct SettingsView: View {
                 }
             case .app:
                 appCard
+                updateCard
                 card("Apps Without Gestures", fillsHeight: false) {
                     caption("Nothing happens on your trackpad while one of these apps is in front.")
                     ExcludedApps(settings: settings)
@@ -134,6 +136,24 @@ struct SettingsView: View {
             if let error = model.loginError {
                 Text(error).font(.caption).foregroundStyle(.orange)
                     .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    private var updateCard: some View {
+        card("Updates", fillsHeight: false) {
+            HStack {
+                Text("Version \(updater.version)")
+                Spacer()
+                Button("Check for Updates…") { updater.check() }.cardButton().disabled(!updater.canCheck)
+            }
+            if updater.isSupported {
+                Toggle("Check for updates once a day", isOn: $updater.checksAutomatically)
+                Toggle("Install updates automatically", isOn: $updater.installsAutomatically)
+                    .disabled(!updater.checksAutomatically)
+                caption("Asks GitHub for the latest version. Nothing about you is sent.")
+            } else {
+                caption("You built this version yourself. Only releases from GitHub update themselves.")
             }
         }
     }

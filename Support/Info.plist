@@ -37,6 +37,10 @@
 	<key>LSUIElement</key><true/>
 	<key>NSHighResolutionCapable</key><true/>
 	<key>NSHumanReadableCopyright</key><string>© 2026 elixss, N0WH3RE</string>
+	<key>SUEnableAutomaticChecks</key><true/>
+	<key>SUFeedURL</key><string>$(UPDATE_FEED_URL)</string>
+	<key>SUPublicEDKey</key><string>vHuEH0MWnSPglSt0l69pz/08haQkZZUFI199hqoRta4=</string>
+	<key>SUVerifyUpdateBeforeExtraction</key><true/>
 	<key>UTExportedTypeDeclarations</key>
 	<array>
 		<dict>

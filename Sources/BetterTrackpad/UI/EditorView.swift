@@ -6,6 +6,7 @@ struct EditorWindow: View {
     var settings: AppSettings
     var model: SettingsModel
     @ObservedObject var state: EditorState
+    @ObservedObject var updater: Updater
     var openSettings: () -> Void
     var practiceGestures: () -> Void
     var test: (MacroAction) -> Void
@@ -22,7 +23,8 @@ struct EditorWindow: View {
             EditorView(
                 settings: settings, model: model, openSettings: openSettings,
                 showTutorial: practiceGestures, learnEditor: { state.startTutorial(settings.data) },
-                dismissOffer: dismissOffer, test: test)
+                dismissOffer: dismissOffer, newVersion: updater.available, update: { updater.check() },
+                test: test)
                 .transition(.opacity)
         }
     }
@@ -55,6 +57,9 @@ struct EditorView: View {
     var learnEditor: () -> Void = {}
     /// Gesetzt, solange die Einladung zum Tutorial zu sehen ist.
     var dismissOffer: (() -> Void)?
+    /// Gesetzt, solange auf ein Update hingewiesen wird.
+    var newVersion: String?
+    var update: () -> Void = {}
     var tutorial: EditorTutorial?
     /// Als Werte, denn an der bloßen Referenz erkennt SwiftUI keinen neuen Schritt.
     var tutorialStep: EditorTutorial.Step?
@@ -75,6 +80,8 @@ struct EditorView: View {
                 header
                 if !model.isTrusted {
                     permissionCard
+                } else if let newVersion {
+                    updateCard(newVersion)
                 } else if let dismissOffer {
                     EditorTutorialOffer(start: learnEditor, dismiss: dismissOffer)
                 }
@@ -187,6 +194,17 @@ struct EditorView: View {
             }
             Spacer()
             Button("Allow…") { model.requestAccess() }.cardButton(prominent: true)
+        }
+        .padding(14)
+        .card(cornerRadius: 20)
+    }
+
+    private func updateCard(_ version: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: "arrow.down.circle.fill").font(.title2).foregroundStyle(.green)
+            Text("Version \(version) is available").font(.headline)
+            Spacer()
+            Button("Update…", action: update).cardButton(prominent: true)
         }
         .padding(14)
         .card(cornerRadius: 20)

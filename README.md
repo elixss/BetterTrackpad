@@ -96,7 +96,7 @@ The main window also has an interactive tutorial for building presets. It uses a
 ## Good to know
 
 - **Private frameworks:** The app reads touches and sets the brightness through private Apple frameworks. A macOS update can break this, and it rules out the Mac App Store.
-- **Privacy:** What you type isn't recorded, and the app sends no data anywhere. An agent you connect can read your presets and settings.
+- **Privacy:** What you type isn't recorded, and the app sends no data about you. Once a day it asks GitHub for the latest version, which you can turn off in Settings. An agent you connect can read your presets and settings.
 - **Languages:** English, German, French, Spanish, Italian and Simplified Chinese. The app follows your system unless you choose a language in Settings.
 
 ## Build it yourself
@@ -146,6 +146,10 @@ scripts/setup_signing.sh
 
 It restricts the repository's settings, creates the key for a **Developer ID Application** certificate and stores it with an App Store Connect API key as secrets of the `release` environment. Only the signing job on `main` can read them; tests and build never see them. The certificate's key is deleted from your Mac afterwards.
 
+### Updates
+
+Installed copies find new versions with [Sparkle](https://sparkle-project.org). Every release carries an `appcast.xml` that describes it, and only builds from `scripts/release.sh` know where to look. Each update is signed with a second key: the public half is `SUPublicEDKey` in `Support/Info.plist`, the private half is in the login keychain (account `better-trackpad`) and in the secret `SPARKLE_PRIVATE_KEY`. Keep a backup, and never replace this key and the certificate in the same release, or installed copies will refuse the update.
+
 ### Without GitHub Actions
 
 `scripts/release.sh 1.2.0 --dry-run` tests, builds and packages on your Mac. Without `--dry-run`, it also notarizes and publishes. That takes a **Developer ID Application** certificate in your keychain (Xcode → Settings → Accounts → Manage Certificates) and access to the notary service (`xcrun notarytool store-credentials BetterTrackpad`). The script uses `/Applications/Xcode.app`; set `DEVELOPER_DIR` to use another Xcode.
@@ -156,4 +160,4 @@ Copyright © 2026 elixss, N0WH3RE
 
 Better Trackpad is free software under the [GNU General Public License v3.0](LICENSE), without any warranty. You may use, change and share it. If you pass it on, changed or not, you have to include the source code under the same license.
 
-It includes [mediaremote-adapter](https://github.com/ungive/mediaremote-adapter) under the [BSD 3-Clause license](Vendor/mediaremote-adapter/LICENSE).
+It includes [Sparkle](https://sparkle-project.org) under the [MIT license](Vendor/Sparkle-LICENSE.txt) and [mediaremote-adapter](https://github.com/ungive/mediaremote-adapter) under the [BSD 3-Clause license](Vendor/mediaremote-adapter/LICENSE).

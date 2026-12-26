@@ -26,6 +26,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     /// Beide Fenster teilen sich die Finger des Trackpads.
     private var model: SettingsModel?
     private var onboarding: OnboardingController?
+    private let updater = Updater()
 
     /// Vor dem ersten Fenster, sonst verliert es beim Wechsel ins Dock den Fokus wieder.
     func applicationWillFinishLaunching(_ notification: Notification) {
@@ -57,6 +58,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }
         sound.start()
         startSharing()
+        startUpdates()
         setUpMainMenu()
 
         NSWorkspace.shared.notificationCenter.addObserver(
@@ -110,6 +112,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         guard !isDemo else { return }
         presetFolder.syncSoon()
         agentServer.setEnabled(settings.data.agentAccess)
+    }
+
+    // MARK: - Updates
+
+    private func startUpdates() {
+        guard !isDemo else { return }
+        updater.onFound = { [weak self] version in
+            self?.gestures?.notify(
+                symbol: "arrow.down.circle.fill", text: String(localized: "Version \(version) is available"))
+        }
+        updater.start()
+    }
+
+    @objc private func checkForUpdates() { updater.check() }
+
+    private func addUpdateItem(to menu: NSMenu) {
+        guard updater.isSupported else { return }
+        let title = updater.available.map { String(localized: "Update to \($0)…") }
+            ?? String(localized: "Check for Updates…")
+        menu.addItem(withTitle: title, action: #selector(checkForUpdates), keyEquivalent: "")
+            .setUp(target: self, symbol: "arrow.down.circle")
     }
 
     @objc private func didWake() {
@@ -200,6 +223,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         menu.addItem(withTitle: String(localized: "Tutorial"), action: nil, keyEquivalent: "").submenu = tutorials
         menu.addItem(withTitle: String(localized: "About Better Trackpad"), action: #selector(showAbout), keyEquivalent: "")
             .setUp(target: self, symbol: "info.circle")
+        addUpdateItem(to: menu)
         menu.addItem(.separator())
         menu.addItem(
             withTitle: String(localized: "Quit Better Trackpad"),
@@ -234,6 +258,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         app.addItem(
             withTitle: String(localized: "About Better Trackpad"),
             action: #selector(showAbout), keyEquivalent: "").setUp(target: self, symbol: "info.circle")
+        addUpdateItem(to: app)
         app.addItem(.separator())
         app.addItem(
             withTitle: String(localized: "Settings…"), action: #selector(openSettings),
@@ -294,6 +319,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         func plain(_ string: String) { text.append(NSAttributedString(string: string, attributes: base)) }
         plain(String(localized: "Free software under the GNU GPL 3.0, without any warranty") + "\n")
         link("GitHub", "https://github.com/elixss/BetterTrackpad")
+        plain("\n" + String(localized: "Includes Sparkle by the Sparkle Project (MIT)"))
         plain("\n" + String(localized: "Includes mediaremote-adapter by Jonas van den Berg and contributors (BSD 3-Clause)"))
         return text
     }
@@ -307,7 +333,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             editor = .glass(
                 size: EditorView.size,
                 content: EditorWindow(
-                    settings: settings, model: model, state: editorState,
+                    settings: settings, model: model, state: editorState, updater: updater,
                     openSettings: { [weak self] in self?.openSettings() },
                     practiceGestures: { [weak self] in self?.showTutorial() },
                     test: { [weak self] in self?.gestures?.test($0) }),
@@ -323,7 +349,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             let model = sharedModel
             settingsWindow = .glass(
                 size: SettingsView.size, title: String(localized: "Settings"),
-                content: SettingsView(settings: settings, model: model), delegate: self)
+                content: SettingsView(settings: settings, model: model, updater: updater), delegate: self)
             if let settingsWindow { model.connect(to: settingsWindow) }
         }
         settingsWindow?.focus()

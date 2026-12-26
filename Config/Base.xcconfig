@@ -4,6 +4,9 @@
 MARKETING_VERSION = 1.1.1
 CURRENT_PROJECT_VERSION = 8
 
+// Nur scripts/release.sh setzt sie ein. Ohne Adresse sucht die App nicht nach Updates.
+UPDATE_FEED_URL =
+
 ARCHS = arm64
 MACOSX_DEPLOYMENT_TARGET = 14.0
 SDKROOT = macosx
