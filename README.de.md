@@ -25,6 +25,8 @@ Ein Feld kann bis zu drei Aktionen haben: eine fürs Auflegen, eine für den ers
 
 Lösen abgelegte Hände aus Versehen etwas aus, stell in den Einstellungen **Auflegen** auf **Tut nichts**. Gesten beginnen dann erst mit dem ersten Klick. Alternativ legst du fest, wie schwer ein Finger aufliegen muss.
 
+In Spielen oder Zeichenprogrammen stören Gesten oft. Trag solche Apps unter **Einstellungen → App → Apps ohne Gesten** ein, dann passiert nichts, solange sie vorn sind.
+
 Statt abzuheben kannst du auch weiter halten: Dann startet die Aktion nach 3 Sekunden. Die Zeit lässt sich für jedes Feld ändern oder abschalten.
 
 ![Einstellungen mit den beiden Modi und den Klickstufen](docs/settings.png)
@@ -87,9 +89,9 @@ Nötig ist ein Mac mit Apple-Chip und macOS 14 oder neuer. Die Liquid-Glass-Opti
 
 1. `BetterTrackpad.dmg` aus dem [neuesten Release](https://github.com/elixss/BetterTrackpad/releases/latest) laden.
 2. Öffnen und Better Trackpad in den Ordner „Programme“ ziehen.
-3. Die App öffnen. Eine kurze Einführung fragt nach dem Zugriff auf die Bedienungshilfen, der einzigen nötigen Freigabe, und lässt dich die Gesten üben.
+3. Die App öffnen. Eine kurze Einführung fragt nach dem Zugriff auf die Bedienungshilfen, der einzigen nötigen Freigabe, und zeigt dir die Gesten. Das Tutorial ist freiwillig, aber empfohlen.
 
-Das Tutorial lässt sich wiederholen: Rechtsklick auf das Symbol in der Menüleiste → **Tutorial …**.
+Im Hauptfenster gibt es außerdem ein interaktives Tutorial zum Bauen eigener Presets. Es nutzt ein Übungs-Preset, deine eigenen bleiben unverändert. Beide startest du jederzeit neu: über **Tutorial** im Hauptfenster oder per Rechtsklick auf das Symbol in der Menüleiste → **Tutorial**.
 
 ## Gut zu wissen
 

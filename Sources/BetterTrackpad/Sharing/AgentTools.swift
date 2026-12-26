@@ -114,6 +114,10 @@ final class AgentTools {
             ],
             "restSeconds": number("How long a finger rests before a gesture starts, for startWith rest.", AppSettings.restDurations),
             "holdToStartSeconds": number("While the popup is open: how long to hold on volume, brightness, media, the timer or a field without an action for the current press before it starts.", AppSettings.pendingDurations),
+            "excludedApps": [
+                "type": "array", "items": ["type": "string"],
+                "description": "Apps where gestures do nothing while they are in front: names or bundle identifiers. Replaces the whole list.",
+            ],
             "resting": choice(
                 "What a resting finger does. starts: starts gestures. weight: only when it weighs at least minimumGrams. nothing: gestures start with the first click, best against accidental gestures.",
                 Array(restModes.keys).sorted()),
@@ -200,7 +204,7 @@ final class AgentTools {
             "settings": [
                 "enabled": data.isEnabled, "startWith": data.activation.rawValue,
                 "keys": data.modifiers.map(\.rawValue).sorted(), "restSeconds": data.restDuration,
-                "holdToStartSeconds": data.pendingDuration,
+                "holdToStartSeconds": data.pendingDuration, "excludedApps": data.excludedApps,
                 "resting": Self.restModes.first { $0.value == data.restMode }?.key ?? "",
                 "minimumGrams": data.minimumPressure,
                 "clickStages": Self.pressureModes.first { $0.value == data.pressureMode }?.key ?? "",
@@ -364,6 +368,15 @@ final class AgentTools {
                     + ModifierKey.allCases.map(\.rawValue).joined(separator: ", ") + ".")
             }
             data.modifiers = Set(keys.compactMap { $0 })
+        }
+        if let value = arguments["excludedApps"] {
+            guard let names = value as? [String] else { throw Problem("“excludedApps” must be a list of app names.") }
+            data.excludedApps = try names.reduce(into: []) { ids, name in
+                guard let path = InstalledApps.path(for: name), let id = Bundle(path: path)?.bundleIdentifier else {
+                    throw Problem("the app “\(name)” is not installed.")
+                }
+                if !ids.contains(id) { ids.append(id) }
+            }
         }
         change(String(localized: "Settings")) { $0 = data }
         return "Changed: \(arguments.keys.sorted().joined(separator: ", "))."

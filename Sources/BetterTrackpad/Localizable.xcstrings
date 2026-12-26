@@ -239,6 +239,40 @@
         }
       }
     },
+    "A field can do something else when you press harder. Below the grid, click the marked “Add Action”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Feld kann noch etwas tun, wenn du fester drückst. Klick unter dem Raster auf das markierte „Aktion hinzufügen“."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un campo puede hacer otra cosa si presionas más fuerte. Debajo de la cuadrícula, haz clic en el botón marcado «Añadir acción»."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un champ peut faire autre chose quand vous appuyez plus fort. Sous la grille, cliquez sur le bouton marqué « Ajouter une action »."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un campo può fare anche altro quando premi più forte. Sotto la griglia, fai clic sul pulsante evidenziato “Aggiungi azione”."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更用力按压时，区域可以执行另一项操作。点按网格下方标记的“添加操作”。"
+          }
+        }
+      }
+    },
     "A longer duration prevents accidental gestures." : {
       "localizations" : {
         "de" : {
@@ -511,6 +545,40 @@
         }
       }
     },
+    "Add App" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App hinzufügen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir app"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter une app"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi app"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加 App"
+          }
+        }
+      }
+    },
     "Add Field" : {
       "localizations" : {
         "de" : {
@@ -541,6 +609,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "添加区域"
+          }
+        }
+      }
+    },
+    "Add a Second Action" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zweite Aktion hinzufügen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir una segunda acción"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter une deuxième action"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi una seconda azione"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加第二个操作"
           }
         }
       }
@@ -1191,6 +1293,40 @@
         }
       }
     },
+    "Apps Without Gestures" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps ohne Gesten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps sin gestos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps sans gestes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App senza gesti"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不使用手势的 App"
+          }
+        }
+      }
+    },
     "Arrow Keys" : {
       "localizations" : {
         "de" : {
@@ -1565,6 +1701,40 @@
         }
       }
     },
+    "Build your first preset step by step. Recommended, takes about two minutes." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bau dein erstes Preset Schritt für Schritt. Empfohlen, dauert etwa zwei Minuten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea tu primer ajuste paso a paso. Recomendado, dura unos dos minutos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créez votre premier préréglage étape par étape. Recommandé, environ deux minutes."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea il tuo primo preset passo dopo passo. Consigliato, circa due minuti."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一步步创建你的第一个预设。推荐，大约需要两分钟。"
+          }
+        }
+      }
+    },
     "Built-In" : {
       "localizations" : {
         "de" : {
@@ -1769,6 +1939,40 @@
         }
       }
     },
+    "Change Its Size" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Größe ändern"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar su tamaño"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changer sa taille"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambia le dimensioni"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更改大小"
+          }
+        }
+      }
+    },
     "Choose" : {
       "localizations" : {
         "de" : {
@@ -1871,6 +2075,40 @@
         }
       }
     },
+    "Choose What It Does" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Festlegen, was es tut"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige qué hace"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir ce qu’il fait"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli cosa fa"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择它的作用"
+          }
+        }
+      }
+    },
     "Choose a Preset" : {
       "localizations" : {
         "de" : {
@@ -1901,6 +2139,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "选择预设"
+          }
+        }
+      }
+    },
+    "Choose apps where nothing should happen, such as games or drawing apps." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle Apps, in denen nichts passieren soll, zum Beispiel Spiele oder Zeichenprogramme."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige apps en las que no deba pasar nada, como juegos o apps de dibujo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez les apps où rien ne doit se passer, comme les jeux ou les apps de dessin."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli le app in cui non deve succedere nulla, come giochi o app di disegno."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择不应触发任何操作的 App，例如游戏或绘图 App。"
           }
         }
       }
@@ -1969,6 +2241,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "点按菜单栏中的图标即可更改预设、区域和模式。"
+          }
+        }
+      }
+    },
+    "Click “Save” at the lower right. Until then, “Revert” takes back your changes." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klick unten rechts auf „Sichern“. Bis dahin nimmt „Verwerfen“ deine Änderungen zurück."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz clic en «Guardar», abajo a la derecha. Hasta entonces, «Descartar» deshace los cambios."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquez sur « Enregistrer » en bas à droite. D’ici là, « Annuler les modifications » annule vos changements."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai clic su “Salva” in basso a destra. Fino ad allora, “Ripristina” annulla le modifiche."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按右下角的“存储”。在此之前，可以用“还原”撤销更改。"
           }
         }
       }
@@ -2381,6 +2687,40 @@
         }
       }
     },
+    "Create a Field" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feld anlegen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crear un campo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créer un champ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea un campo"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "创建区域"
+          }
+        }
+      }
+    },
     "Current Microphone" : {
       "localizations" : {
         "de" : {
@@ -2755,6 +3095,40 @@
         }
       }
     },
+    "Do It for Me" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für mich erledigen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hazlo por mí"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le faire pour moi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fallo per me"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "帮我完成"
+          }
+        }
+      }
+    },
     "Does Nothing" : {
       "localizations" : {
         "de" : {
@@ -2955,6 +3329,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "将操作拖到另一级即可互换。"
+          }
+        }
+      }
+    },
+    "Drag the white dot in the lower-right corner of the field." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zieh am weißen Punkt in der unteren rechten Ecke des Felds."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrastra el punto blanco de la esquina inferior derecha del campo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faites glisser le point blanc dans le coin inférieur droit du champ."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trascina il punto bianco nell'angolo in basso a destra del campo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拖移区域右下角的白点。"
           }
         }
       }
@@ -3261,6 +3669,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已启用"
+          }
+        }
+      }
+    },
+    "End Tutorial" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutorial beenden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminar tutorial"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminer le tutoriel"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termina tutorial"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "结束教程"
           }
         }
       }
@@ -4625,6 +5067,40 @@
         }
       }
     },
+    "Just watch, or try it yourself. Nothing on your Mac changes." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schau einfach zu oder probier es selbst aus. An deinem Mac ändert sich nichts."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo mira o pruébalo tú. Nada cambia en tu Mac."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regardez simplement ou essayez vous-même. Rien ne change sur votre Mac."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda soltanto o prova tu. Sul Mac non cambia nulla."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可以只看，也可以自己试试。你的 Mac 不会有任何变化。"
+          }
+        }
+      }
+    },
     "Keep Awake" : {
       "localizations" : {
         "de" : {
@@ -4961,6 +5437,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "登录时打开"
+          }
+        }
+      }
+    },
+    "Learn the Editor" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editor kennenlernen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conocer el editor"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Découvrir l'éditeur"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scopri l'editor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "了解编辑器"
+          }
+        }
+      }
+    },
+    "Learn the Gestures" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesten kennenlernen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conocer los gestos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Découvrir les gestes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scopri i gesti"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "了解手势"
           }
         }
       }
@@ -5577,6 +6121,74 @@
         }
       }
     },
+    "Move the Field" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feld verschieben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover el campo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déplacer le champ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sposta il campo"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移动区域"
+          }
+        }
+      }
+    },
+    "Move the pointer to the marked spot. Press and hold, drag to the right, then let go." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geh mit dem Mauszeiger auf die markierte Stelle. Drück und halte, zieh nach rechts und lass los."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lleva el puntero al lugar marcado. Mantén pulsado, arrastra hacia la derecha y suelta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Placez le pointeur sur l’endroit marqué. Maintenez le clic, faites glisser vers la droite, puis relâchez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porta il puntatore sul punto evidenziato. Tieni premuto, trascina verso destra e rilascia."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将指针移到标记的位置，按住并向右拖移，然后松开。"
+          }
+        }
+      }
+    },
     "Mute" : {
       "localizations" : {
         "de" : {
@@ -5951,6 +6563,40 @@
         }
       }
     },
+    "New Here?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu hier?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Es tu primera vez?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveau ici ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prima volta qui?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "初次使用？"
+          }
+        }
+      }
+    },
     "New Preset…" : {
       "localizations" : {
         "de" : {
@@ -6219,6 +6865,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未找到可调节的显示器"
+          }
+        }
+      }
+    },
+    "No apps yet. Your gestures work everywhere." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Apps. Deine Gesten gelten überall."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay apps. Tus gestos funcionan en todas partes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune app pour l'instant. Vos gestes fonctionnent partout."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ancora nessuna app. I gesti funzionano ovunque."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "还没有 App。你的手势在任何地方都有效。"
           }
         }
       }
@@ -6495,6 +7175,40 @@
         }
       }
     },
+    "Nothing happens on your trackpad while one of these apps is in front." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solange eine dieser Apps vorn ist, lösen deine Gesten nichts aus."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus gestos no hacen nada mientras una de estas apps esté delante."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos gestes ne font rien tant qu'une de ces apps est au premier plan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I gesti non fanno nulla mentre una di queste app è in primo piano."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当其中一个 App 位于最前面时，手势不会触发任何操作。"
+          }
+        }
+      }
+    },
     "Nothing to Practice" : {
       "localizations" : {
         "de" : {
@@ -6627,6 +7341,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "关闭"
+          }
+        }
+      }
+    },
+    "On the right, click “%@” and choose “%@”, then “%@”. Any other action works, too." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klick rechts auf „%1$@“ und wähle „%2$@“, dann „%3$@“. Jede andere Aktion geht auch."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A la derecha, haz clic en «%1$@» y elige «%2$@» y luego «%3$@». También sirve cualquier otra acción."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À droite, cliquez sur « %1$@ » et choisissez « %2$@ », puis « %3$@ ». Toute autre action convient aussi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A destra, fai clic su “%1$@” e scegli “%2$@”, poi “%3$@”. Va bene anche qualsiasi altra azione."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按右侧的“%1$@”，选择“%2$@”，再选择“%3$@”。选择其他操作也可以。"
           }
         }
       }
@@ -7277,6 +8025,40 @@
         }
       }
     },
+    "Practice" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Práctica"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exercice"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esercizio"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "练习"
+          }
+        }
+      }
+    },
     "Practice timer: %@" : {
       "localizations" : {
         "de" : {
@@ -7477,6 +8259,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "按住空白处可查看所有操作"
+          }
+        }
+      }
+    },
+    "Press and hold in the middle of the field, then drag it to the marked spot." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drück und halte in der Mitte des Felds und zieh es auf die markierte Stelle."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantén pulsado en el centro del campo y arrástralo al lugar marcado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenez le clic au milieu du champ, puis faites-le glisser vers l’endroit marqué."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni premuto al centro del campo e trascinalo sul punto evidenziato."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按住区域中间，然后将它拖到标记的位置。"
           }
         }
       }
@@ -7991,6 +8807,40 @@
         }
       }
     },
+    "Remove %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ entfernen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitar %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuovi %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除%@"
+          }
+        }
+      }
+    },
     "Rename Preset" : {
       "localizations" : {
         "de" : {
@@ -8089,40 +8939,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重新打开标签页"
-          }
-        }
-      }
-    },
-    "Repeat Tutorial" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tutorial wiederholen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Repetir tutorial"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recommencer le tutoriel"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ripeti tutorial"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "重新开始教程"
           }
         }
       }
@@ -8773,6 +9589,40 @@
         }
       }
     },
+    "Run “%@”" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ ausführen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ejecutar «%@»"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exécuter « %@ »"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esegui “%@”"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "运行“%@”"
+          }
+        }
+      }
+    },
     "Runs at this click stage. Press harder or lighter to switch, then lift." : {
       "localizations" : {
         "de" : {
@@ -8939,6 +9789,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "存储为新预设…"
+          }
+        }
+      }
+    },
+    "Save the Preset" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preset sichern"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar el ajuste"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer le préréglage"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva il preset"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "存储预设"
           }
         }
       }
@@ -9487,36 +10371,36 @@
         }
       }
     },
-    "Skip" : {
+    "Skip Tutorial" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Überspringen"
+            "value" : "Tutorial überspringen"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omitir"
+            "value" : "Omitir tutorial"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Passer"
+            "value" : "Ignorer le tutoriel"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salta"
+            "value" : "Salta tutorial"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "跳过"
+            "value" : "跳过教程"
           }
         }
       }
@@ -10405,6 +11289,40 @@
         }
       }
     },
+    "Step %lld of %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schritt %lld von %lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paso %lld de %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Étape %lld sur %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passo %lld di %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 步，共 %lld 步"
+          }
+        }
+      }
+    },
     "Strikethrough" : {
       "localizations" : {
         "de" : {
@@ -10779,6 +11697,74 @@
         }
       }
     },
+    "The grid shows it from above. Each colored field does something when you use that spot with a finger. The one on the left changes the volume, for example. Now build your own field, using the mouse pointer." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Raster zeigt es von oben. Jedes farbige Feld tut etwas, wenn du die Stelle mit dem Finger benutzt. Das linke regelt zum Beispiel die Lautstärke. Jetzt baust du mit dem Mauszeiger ein eigenes Feld."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cuadrícula lo muestra desde arriba. Cada campo de color hace algo cuando usas ese punto con un dedo. El de la izquierda, por ejemplo, cambia el volumen. Ahora crea tu propio campo con el puntero."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La grille le montre vu de dessus. Chaque champ coloré fait quelque chose quand vous utilisez cet endroit avec un doigt. Celui de gauche, par exemple, règle le volume. Créez maintenant votre propre champ avec le pointeur."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La griglia lo mostra dall'alto. Ogni campo colorato fa qualcosa quando usi quel punto con un dito. Quello a sinistra, per esempio, regola il volume. Ora crea un campo tuo con il puntatore."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "网格是从上方看到的触控板。用手指操作某个彩色区域，就会触发对应的功能，例如左侧的区域可调节音量。现在用鼠标指针创建你自己的区域。"
+          }
+        }
+      }
+    },
+    "The picture shows your trackpad from above. The white dot is your finger." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Bild zeigt dein Trackpad von oben. Der weiße Punkt ist dein Finger."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La imagen muestra tu trackpad desde arriba. El punto blanco es tu dedo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’image montre votre trackpad vu de dessus. Le point blanc est votre doigt."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'immagine mostra il trackpad dall'alto. Il punto bianco è il tuo dito."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "图中是从上方看到的触控板，白点代表你的手指。"
+          }
+        }
+      }
+    },
     "The preset couldn't be exported" : {
       "localizations" : {
         "de" : {
@@ -10881,6 +11867,40 @@
         }
       }
     },
+    "The tutorial is optional, but we recommend it. It takes about a minute." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Tutorial ist freiwillig, wir empfehlen es aber. Es dauert etwa eine Minute."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El tutorial es opcional, pero lo recomendamos. Dura alrededor de un minuto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le tutoriel est facultatif, mais recommandé. Il dure environ une minute."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tutorial è facoltativo, ma lo consigliamo. Dura circa un minuto."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "教程是可选的，但我们建议你看一看。大约需要一分钟。"
+          }
+        }
+      }
+    },
     "The tutorial shows you the mode you choose here." : {
       "localizations" : {
         "de" : {
@@ -10915,6 +11935,40 @@
         }
       }
     },
+    "This Is Your Trackpad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist dein Trackpad"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este es tu trackpad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voici votre trackpad"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo è il tuo trackpad"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这是你的触控板"
+          }
+        }
+      }
+    },
     "This audio device has no volume control" : {
       "localizations" : {
         "de" : {
@@ -10945,40 +11999,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此音频设备无法调节音量"
-          }
-        }
-      }
-    },
-    "This is just practice. Nothing on your Mac changes." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Das ist nur eine Übung. An deinem Mac ändert sich nichts."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Es solo una práctica. Nada cambia en tu Mac."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ce n'est qu'un exercice. Rien ne change sur votre Mac."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "È solo una prova. Sul Mac non cambia nulla."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "这只是练习，不会更改你的 Mac。"
           }
         }
       }
@@ -11115,6 +12135,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此预设已不存在"
+          }
+        }
+      }
+    },
+    "This was only practice, your own presets haven't changed. Tip: To swap two fields, drag one onto the other and hold." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das war nur eine Übung, deine eigenen Presets sind unverändert. Tipp: Um zwei Felder zu tauschen, zieh eins auf das andere und halte."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo era una práctica; tus preajustes no han cambiado. Consejo: para intercambiar dos campos, arrastra uno sobre el otro y mantén pulsado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce n’était qu’un exercice, vos préréglages n’ont pas changé. Astuce : pour échanger deux champs, faites glisser l’un sur l’autre et maintenez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Era solo una prova: i tuoi preset non sono cambiati. Suggerimento: per scambiare due campi, trascina uno sull'altro e tieni premuto."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这只是练习，你自己的预设没有变化。提示：要交换两个区域，将一个拖到另一个上并按住。"
           }
         }
       }
@@ -11455,40 +12509,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "教程"
-          }
-        }
-      }
-    },
-    "Tutorial…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tutorial …"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tutorial…"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tutoriel…"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tutorial…"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "教程…"
           }
         }
       }
@@ -12067,6 +13087,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "写作"
+          }
+        }
+      }
+    },
+    "You Can Build Your Own Presets Now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt kannst du eigene Presets bauen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya puedes crear tus propios ajustes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous savez créer vos préréglages"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ora puoi creare i tuoi preset"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "现在你可以创建自己的预设了"
           }
         }
       }

@@ -163,16 +163,32 @@ private struct FieldTile: View {
     /// Alle Aktionen nebeneinander, in schmalen Feldern kleiner oder untereinander.
     private var stages: some View {
         ViewThatFits {
-            HStack(spacing: 4) { chips(CGSize(width: 34, height: 30), icon: 14) }
-            HStack(spacing: 3) { chips(CGSize(width: 25, height: 26), icon: 11) }
-            VStack(spacing: 3) { chips(CGSize(width: 30, height: 26), icon: 12) }
-            HStack(spacing: 1) { chips(CGSize(width: 12.5, height: 20), icon: 7.5) }
+            row(HStackLayout(spacing: 4), CGSize(width: 34, height: 30), icon: 14)
+            row(HStackLayout(spacing: 3), CGSize(width: 25, height: 26), icon: 11)
+            row(VStackLayout(spacing: 3), CGSize(width: 30, height: 26), icon: 12)
+            row(HStackLayout(spacing: 1), CGSize(width: 12.5, height: 20), icon: 7.5)
         }
+    }
+
+    private var shownStages: [Int] { lifted == nil ? field.usedStages : Array(0...GridField.maximumLevels) }
+
+    private func row(_ layout: some Layout, _ size: CGSize, icon: CGFloat) -> some View {
+        layout { chips(size, icon: icon) }
+            // Die Plätze stehen fest, auch während die Aktionen darüber hinweggleiten.
+            .background {
+                layout {
+                    ForEach(shownStages, id: \.self) { index in
+                        Color.clear.frame(width: size.width, height: size.height)
+                            .stageFrame(StageKey(field: field.id, stage: index))
+                    }
+                }
+            }
     }
 
     /// Der Strich hat die Farbe der Stufe, wie in `PressureStages`.
     private func chips(_ size: CGSize, icon: CGFloat) -> some View {
-        ForEach(lifted == nil ? field.usedStages : Array(0...GridField.maximumLevels), id: \.self) { index in
+        ForEach(field.slots(shownStages)) { slot in
+            let index = slot.stage
             let action = field.usedStages.contains(index) ? field.activeActions[index] : nil
             VStack(spacing: 2) {
                 let isOff = startsWithClick && index == 0
@@ -204,7 +220,6 @@ private struct FieldTile: View {
             }
             .scaleEffect(index == lifted ? 1.15 : 1)
             .zIndex(index == lifted ? 1 : 0)
-            .stageFrame(StageKey(field: field.id, stage: index))
         }
     }
 }

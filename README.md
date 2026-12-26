@@ -25,6 +25,8 @@ A field can have up to three actions: one for resting your finger, one for the f
 
 If your hands start gestures by accident while they rest on the trackpad, open Settings and set **Resting** to **Does Nothing**. Gestures then start with the first click. You can also set how heavy a finger has to be.
 
+In games or drawing apps you may not want any gestures. Add such apps under **Settings → App → Apps Without Gestures**, and nothing happens while they are in front.
+
 Instead of lifting, you can keep holding: The action then runs after 3 seconds. Change the time or turn it off for each field.
 
 ![Settings with the two modes and the click stages](docs/settings.png)
@@ -87,9 +89,9 @@ You need a Mac with Apple silicon and macOS 14 or later. The Liquid Glass look n
 
 1. Download `BetterTrackpad.dmg` from the [latest release](https://github.com/elixss/BetterTrackpad/releases/latest).
 2. Open it and drag Better Trackpad to Applications.
-3. Open the app. A short introduction asks for Accessibility access, the only permission it needs, and lets you practice the gestures.
+3. Open the app. A short introduction asks for Accessibility access, the only permission it needs, and shows you the gestures. The tutorial is optional but recommended.
 
-To repeat the tutorial, right-click the icon in the menu bar and choose **Tutorial…**.
+The main window also has an interactive tutorial for building presets. It uses a practice preset, so yours stay as they are. To start either one again, click **Tutorial** in the main window, or right-click the icon in the menu bar and choose **Tutorial**.
 
 ## Good to know
 

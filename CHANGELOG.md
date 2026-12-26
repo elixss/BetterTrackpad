@@ -17,7 +17,9 @@
 - **Agents (alpha):** Let Claude Code, Codex and other agents personalize the app through MCP, or by editing your preset files. MCP is off by default, and you can undo what an agent changed.
 - **Spotlight sections:** Open Spotlight right at apps, files, actions or the clipboard. Needs macOS 26.
 - **Siri Shortcuts:** Pick them from a list.
-- **Introduction and tutorial:** The first launch walks you through permission, launch at login, presets and the two modes, then lets you practice every gesture. Repeat it at any time from the menu bar icon.
+- **Introduction and tutorial:** The first launch walks you through permission, launch at login, presets and the two modes, then shows every gesture. Watching is enough, and you can skip it.
+- **Interactive editor tutorial:** Build a practice preset step by step, right in the main window. The mouse movement is shown right in the grid, **Do It for Me** does a step for you, and your own presets stay untouched.
+- **Apps without gestures:** Choose apps where nothing happens while they are in front, such as games.
 - **Six languages:** English, German, French, Spanish, Italian and Simplified Chinese.
 - **Liquid Glass:** A new look on macOS 26 and later, with adjustable transparency and a new app icon.
 - **Rest duration:** Choose how long a finger has to rest before a gesture starts.
@@ -31,6 +33,8 @@
 
 ### Fixed
 
+- Popups and finger positions now run at up to 120 Hz on ProMotion displays.
+- Holding the mouse button in the editor no longer opens the popup with all actions.
 - Clicks during a gesture no longer reach the app below, even without Accessibility access.
 - Allowing Accessibility access no longer gets stuck on an outdated entry after an update.
 - A palm resting on the trackpad while you type is no longer mistaken for a new finger again and again.

@@ -29,6 +29,8 @@ struct TutorialView: View {
                     .font(.callout.weight(.medium)).foregroundStyle(.subdued)
                 Label(progress.lesson.title(settings.data), systemImage: progress.lesson.symbol(settings.data))
                     .font(.largeTitle.bold())
+                Text("The picture shows your trackpad from above. The white dot is your finger.")
+                    .foregroundStyle(.subdued)
             }
             HStack(alignment: .top, spacing: 20) {
                 VStack(spacing: 12) {
@@ -54,7 +56,7 @@ struct TutorialView: View {
                 .card()
             }
             .fixedSize(horizontal: false, vertical: true)
-            Text("This is just practice. Nothing on your Mac changes.")
+            Text("Just watch, or try it yourself. Nothing on your Mac changes.")
                 .font(.callout).foregroundStyle(.subdued)
         }
     }
@@ -161,7 +163,10 @@ private extension TutorialLesson {
     }
 
     @MainActor
-    func title(_ data: SettingsData) -> String { field(data)?.title ?? "" }
+    func title(_ data: SettingsData) -> String {
+        guard let field = field(data) else { return "" }
+        return goal == .action ? String(localized: "Run “\(field.title)”") : field.title
+    }
 
     @MainActor
     func symbol(_ data: SettingsData) -> String {
@@ -246,8 +251,8 @@ private struct GestureDemo: View {
                 if reduceMotion {
                     finger(at: start, opacity: 0.9, ring: 0)
                 } else {
-                    // 30 Bilder genügen, und im Hintergrund steht die Vorführung still.
-                    TimelineView(.animation(minimumInterval: 1 / 30, paused: activeState == .inactive)) { context in
+                    // Im Hintergrund steht die Vorführung still.
+                    TimelineView(.animation(paused: activeState == .inactive)) { context in
                         let time = context.date.timeIntervalSinceReferenceDate
                             .truncatingRemainder(dividingBy: Self.duration) / Self.duration
                         let way = Self.smooth(time, from: 0.32, to: 0.76)

@@ -34,6 +34,9 @@ final class GestureController {
     private var isPracticing: Bool { onPractice != nil }
     /// Zum Üben muss die Erkennung auch laufen, wenn die App gerade pausiert ist.
     private var isActive: Bool { settings.data.isEnabled || isPracticing }
+    /// Vorn ist eine App, in der nichts passieren soll.
+    private var isInExcludedApp = false
+    private var appObserver: NSObjectProtocol?
 
     private struct MediaSession {
         enum Mode {
@@ -65,7 +68,27 @@ final class GestureController {
         countdown.onFinish = { [weak self] in
             self?.show(MacroRunner.Notice(symbol: "timer", text: String(localized: "Time's up")), for: 8)
         }
+        appObserver = NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main
+        ) { [weak self] note in
+            let app = note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
+            let id = app?.bundleIdentifier
+            MainActor.assumeIsolated { self?.checkFrontApp(id) }
+        }
         applySettings()
+    }
+
+    private func checkFrontApp(_ id: String?) {
+        let isExcluded = id.map(settings.data.excludedApps.contains) ?? false
+        guard isExcluded != isInExcludedApp else { return }
+        isInExcludedApp = isExcluded
+        monitor.setSuspendsGestures(isExcluded, for: .excludedApp)
+        updateHotKeys()
+    }
+
+    private func updateHotKeys() {
+        GlobalHotKeys.shared.update(
+            settings.data.isEnabled && !isPracticing && !isInExcludedApp ? settings.data.presetShortcuts : [:])
     }
 
     func applySettings() {
@@ -74,8 +97,8 @@ final class GestureController {
             config: settings.engineConfig, modifiers: settings.modifierFlags,
             measuresGrams: settings.data.pressureMode == .grams)
         isActive ? monitor.start() : monitor.stop()
-        GlobalHotKeys.shared.update(
-            settings.data.isEnabled && !isPracticing ? settings.data.presetShortcuts : [:])
+        checkFrontApp(NSWorkspace.shared.frontmostApplication?.bundleIdentifier)
+        updateHotKeys()
     }
 
     /// `nil` beendet das Üben.
@@ -96,6 +119,7 @@ final class GestureController {
     }
 
     func shutDown() {
+        if let appObserver { NSWorkspace.shared.notificationCenter.removeObserver(appObserver) }
         monitor.stop()
         finish()
         shield.hide()

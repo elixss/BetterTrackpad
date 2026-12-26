@@ -54,15 +54,16 @@ struct PressureStages: View {
             }
         }
         .frame(height: 20)
+        // Bei der einzigen Aktion steht der erste Klick schon links, und ohne Auflegen
+        // brächte eine Aktion dafür nichts.
+        let shown = !hasStages ? [0] : (0...GridField.maximumLevels).filter {
+            used.contains($0) || !(isOnly && $0 == 1) && !(settings.data.startsWithClick && $0 == 0)
+        }
         HStack(spacing: 10) {
-            ForEach(hasStages ? Array(0...GridField.maximumLevels) : [0], id: \.self) { number in
+            ForEach(field.slots(shown)) { slot in
+                let number = slot.stage
                 if hasStages, !used.contains(number) {
-                    // Bei der einzigen Aktion steht der erste Klick schon links, und ohne
-                    // Auflegen brächte eine Aktion dafür nichts.
-                    if !(isOnly && number == 1), !(settings.data.startsWithClick && number == 0) {
-                        addTile(number, field, index)
-                            .stageFrame(StageKey(field: field.id, stage: number))
-                    }
+                    addTile(number, field, index)
                 } else {
                     tile(
                         number, field.function == .action ? field.activeActions[number].title : field.title,
@@ -78,7 +79,14 @@ struct PressureStages: View {
                     .scaleEffect(isLifted && pressed == number ? 1.05 : 1)
                     .shadow(color: .black.opacity(isLifted && pressed == number ? 0.5 : 0), radius: 8)
                     .zIndex(isLifted && pressed == number ? 1 : 0)
-                    .stageFrame(StageKey(field: field.id, stage: number))
+                }
+            }
+        }
+        // Die Plätze stehen fest, auch während die Aktionen darüber hinweggleiten.
+        .background {
+            HStack(spacing: 10) {
+                ForEach(shown, id: \.self) { number in
+                    Color.clear.stageFrame(StageKey(field: field.id, stage: number))
                 }
             }
         }
@@ -199,6 +207,7 @@ struct PressureStages: View {
                         Circle().fill(color).frame(width: 8, height: 8)
                     }
                     Text(Self.title(startsWithClick && isOnly ? 1 : number)).font(.caption).foregroundStyle(.subdued).lineLimit(1)
+                        .contentTransition(.opacity)
                 }
                 HStack(spacing: 8) {
                     icon().frame(width: 22, height: 22)
@@ -223,6 +232,7 @@ struct PressureStages: View {
 
     private func addTile(_ number: Int, _ field: GridField, _ index: Int) -> some View {
         let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+        let isFirst = number == (0...GridField.maximumLevels).first { !field.usedStages.contains($0) }
         return Button { add(number, to: field, index) } label: {
             VStack(alignment: .leading, spacing: 8) {
                 Text(Self.title(number)).font(.caption).foregroundStyle(.subdued)
@@ -237,6 +247,7 @@ struct PressureStages: View {
                 .contentShape(shape)
         }
         .buttonStyle(.plain)
+        .tutorialMark(isFirst ? .addStage : nil, cornerRadius: 14)
     }
 
     /// Lässt nach unten und oben Platz für die übrigen Stufen.

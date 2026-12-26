@@ -35,6 +35,10 @@ struct SettingsView: View {
                 }
             case .app:
                 appCard
+                card("Apps Without Gestures", fillsHeight: false) {
+                    caption("Nothing happens on your trackpad while one of these apps is in front.")
+                    ExcludedApps(settings: settings)
+                }
             case .agents:
                 AgentOptions(settings: settings)
                 Spacer(minLength: 0)

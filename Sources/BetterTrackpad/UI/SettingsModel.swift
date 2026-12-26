@@ -56,7 +56,8 @@ final class SettingsModel: ObservableObject {
 
     func disconnect(from window: NSWindow) {
         windows.remove(window)
-        MultitouchMonitor.shared.setSuspendsGestures(false)
+        MultitouchMonitor.shared.setSuspendsGestures(false, for: .tester)
+        MultitouchMonitor.shared.setSuspendsGestures(false, for: .mouse)
         guard windows.allObjects.isEmpty else { return updateReporting() }
         timer?.invalidate()
         timer = nil

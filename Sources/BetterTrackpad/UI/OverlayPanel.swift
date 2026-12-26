@@ -4,6 +4,7 @@ import SwiftUI
 /// Durchsichtiges Fenster über allen anderen. Es holt die App nicht nach vorn.
 final class OverlayPanel: NSPanel {
     var onKey: ((NSEvent) -> Bool)?
+    private var displayLink: CADisplayLink?
 
     init(frame: NSRect, content: some View) {
         super.init(
@@ -21,6 +22,19 @@ final class OverlayPanel: NSPanel {
         let view = NSHostingView(rootView: content)
         view.sizingOptions = []
         contentView = view
+        // Solange die Einblendung offen ist, zeichnet ein ProMotion-Bildschirm mit 120 Hz.
+        displayLink = view.displayLink(target: self, selector: #selector(keepRefreshing))
+        displayLink?.preferredFrameRateRange = CAFrameRateRange(minimum: 80, maximum: 120, preferred: 120)
+        displayLink?.add(to: .main, forMode: .common)
+    }
+
+    @objc private func keepRefreshing() {}
+
+    override func orderOut(_ sender: Any?) {
+        // Er hielte das Fenster sonst fest.
+        displayLink?.invalidate()
+        displayLink = nil
+        super.orderOut(sender)
     }
 
     /// Der sichtbare Bereich des Bildschirms, auf dem der Zeiger steht.

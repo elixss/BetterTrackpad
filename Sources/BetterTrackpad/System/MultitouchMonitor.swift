@@ -1,3 +1,4 @@
+import AppKit
 import CMultitouch
 import CoreGraphics
 import Foundation
@@ -9,6 +10,9 @@ import GestureCore
 /// wechseln auf den Haupt-Thread; im Normalbetrieb bleibt dieser also unberührt.
 final class MultitouchMonitor: @unchecked Sendable {
     static let shared = MultitouchMonitor()
+
+    /// Warum gerade keine Gesten beginnen dürfen.
+    enum Suspension: CaseIterable { case tester, mouse, tutorial, excludedApp }
 
     private typealias CreateList = @convention(c) () -> Unmanaged<CFArray>?
     private typealias Register = @convention(c) (UnsafeMutableRawPointer, BTContactCallback) -> Void
@@ -35,7 +39,8 @@ final class MultitouchMonitor: @unchecked Sendable {
     private var modifiers: CGEventFlags = .maskCommand
     private var reportsTouches = false
     private var followsGesture = false
-    private var suspendsGestures = false
+    private var reportInterval = 1.0 / 75
+    private var suspensions: Set<Suspension> = []
     private var lastReport = (time: 0.0, touches: [Touch]())
     private var lastFrame = ProcessInfo.processInfo.systemUptime
 
@@ -45,6 +50,7 @@ final class MultitouchMonitor: @unchecked Sendable {
     // Nur vom Haupt-Thread benutzt:
     @MainActor private lazy var haptics = TrackpadHaptics(library: library)
     private var devices: [UnsafeMutableRawPointer] = []
+    private var screenObserver: NSObjectProtocol?
     /// Alte Listen bleiben bewusst am Leben: Ein letzter Callback nach dem Stoppen
     /// darf kein freigegebenes Gerät treffen.
     private var deviceLists: [CFArray] = []
@@ -97,10 +103,10 @@ final class MultitouchMonitor: @unchecked Sendable {
     }
 
     /// Zum Ausprobieren des Drucks: Finger melden, aber keine Gesten beginnen.
-    func setSuspendsGestures(_ enabled: Bool) {
+    func setSuspendsGestures(_ enabled: Bool, for reason: Suspension) {
         // Zuerst abbrechen, sonst hielte die Erkennung die Pause für ein Abheben.
         if enabled { cancelGestures() }
-        lock.withLock { suspendsGestures = enabled }
+        lock.withLock { _ = enabled ? suspensions.insert(reason).inserted : suspensions.remove(reason) != nil }
     }
 
     func setFollowsGesture(_ enabled: Bool) {
@@ -111,11 +117,24 @@ final class MultitouchMonitor: @unchecked Sendable {
         }
     }
 
+    /// Bis zu 120 Bilder pro Sekunde. Etwas Luft, denn das Trackpad meldet sich nicht genau im
+    /// Takt des Bildschirms, und sonst fiele jedes zweite Bild aus.
+    @MainActor private func adoptRefreshRate() {
+        let rate = NSScreen.screens.map(\.maximumFramesPerSecond).max() ?? 60
+        lock.withLock { reportInterval = 1 / (Double(max(rate, 60)) * 1.25) }
+    }
+
     @MainActor func click(_ strength: HapticStrength) {
         haptics.click(strength, on: lock.withLock { activeDevice })
     }
 
     @MainActor func start() {
+        if screenObserver == nil {
+            screenObserver = NotificationCenter.default.addObserver(
+                forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
+            ) { [self] _ in MainActor.assumeIsolated { adoptRefreshRate() } }
+        }
+        adoptRefreshRate()
         guard devices.isEmpty,
               let createList = library.symbol("MTDeviceCreateList", as: CreateList.self),
               let register = library.symbol("MTRegisterContactFrameCallback", as: Register.self),
@@ -213,7 +232,7 @@ final class MultitouchMonitor: @unchecked Sendable {
         lastFrame = ProcessInfo.processInfo.systemUptime
         let required = modifiers
         let events = engines[device]?.process(
-            touches: suspendsGestures ? [] : touches, time: time,
+            touches: !suspensions.isEmpty ? [] : touches, time: time,
             modifierHeld: { Self.areHeld(required) },
             isBusy: Self.isBusy, isTyping: Self.isTyping) ?? []
         if !events.isEmpty { activeDevice = device }
@@ -245,10 +264,10 @@ final class MultitouchMonitor: @unchecked Sendable {
         return config
     }
 
-    /// Höchstens 60-mal pro Sekunde und nur bei Änderungen. Nur mit `lock` aufrufen.
+    /// Höchstens so oft, wie der Bildschirm zeichnet, und nur bei Änderungen. Nur mit `lock` aufrufen.
     private func isWorthReporting(_ touches: [Touch]) -> Bool {
         guard touches != lastReport.touches,
-              touches.count != lastReport.touches.count || lastFrame - lastReport.time > 1 / 61
+              touches.count != lastReport.touches.count || lastFrame - lastReport.time > reportInterval
         else { return false }
         lastReport = (lastFrame, touches)
         return true

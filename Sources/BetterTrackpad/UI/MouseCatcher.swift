@@ -71,6 +71,8 @@ struct MouseCatcher: NSViewRepresentable {
 
         override func mouseDown(with event: NSEvent) {
             window?.makeFirstResponder(self)
+            // Gedrückt halten zeigt sonst die Einblendung mit allen Aktionen.
+            MultitouchMonitor.shared.setSuspendsGestures(true, for: .mouse)
             let point = convert(event.locationInWindow, from: nil)
             handlers?.onBegan(point)
             waitForHold(at: point)
@@ -84,6 +86,7 @@ struct MouseCatcher: NSViewRepresentable {
 
         override func mouseUp(with event: NSEvent) {
             holdTimer?.invalidate()
+            MultitouchMonitor.shared.setSuspendsGestures(false, for: .mouse)
             handlers?.onEnded()
         }
 
@@ -115,6 +118,26 @@ struct StageFrames: PreferenceKey {
 
     static func reduce(value: inout [StageKey: Anchor<CGRect>], nextValue: () -> [StageKey: Anchor<CGRect>]) {
         value.merge(nextValue()) { $1 }
+    }
+}
+
+/// Ein Platz auf einer Klickstufe. Die ID gehört der Aktion, die dort liegt: So gleitet
+/// sie beim Tauschen auf ihre neue Stufe, statt dort nur neu zu erscheinen.
+struct StageSlot: Identifiable {
+    enum ID: Hashable { case action(UUID), stage(Int) }
+
+    var id: ID
+    var stage: Int
+}
+
+extension GridField {
+    func slots(_ stages: [Int]) -> [StageSlot] {
+        var seen = Set<UUID>()
+        return stages.map { stage in
+            guard usedStages.contains(stage), seen.insert(activeActions[stage].id).inserted
+            else { return StageSlot(id: .stage(stage), stage: stage) }
+            return StageSlot(id: .action(activeActions[stage].id), stage: stage)
+        }
     }
 }
 

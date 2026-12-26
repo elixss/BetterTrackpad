@@ -7,6 +7,8 @@ struct Inspector: View {
     @Binding var selection: UUID?
     /// Welche Druckstufe des Felds bearbeitet wird, 0 ist die einfache Aktion.
     @Binding var stage: Int
+    /// Im Tutorial geht es nur um das Feld und ums Sichern.
+    var isPractice = false
     var test: (MacroAction) -> Void
 
     @State private var tab = Tab.builtIn
@@ -24,13 +26,15 @@ struct Inspector: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Picker("View", selection: $tab) {
-                Text("Built-In").tag(Tab.builtIn)
-                Text("My Presets").tag(Tab.personal)
-                Text("Field").tag(Tab.field)
+            if !isPractice {
+                Picker("View", selection: $tab) {
+                    Text("Built-In").tag(Tab.builtIn)
+                    Text("My Presets").tag(Tab.personal)
+                    Text("Field").tag(Tab.field)
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
             }
-            .pickerStyle(.segmented)
-            .labelsHidden()
 
             switch tab {
             case .builtIn, .personal:
@@ -66,6 +70,7 @@ struct Inspector: View {
             if field != nil { tab = .field }
         }
         .onChange(of: settings.data.preset.id, initial: true) { old, _ in
+            if isPractice { return tab = .field }
             // Beim ersten Bearbeiten entsteht eine Kopie. Auswahl und Klickstufe
             // bleiben erhalten, auch wenn gerade ein Feld gezogen wird.
             if tab == .field, GridPreset.builtIn.contains(where: { $0.id == old }),
@@ -116,12 +121,15 @@ struct Inspector: View {
                     Text("Save").frame(maxWidth: .infinity)
                 }
                 .cardButton(prominent: true)
-                Button {
-                    ask(.copy, suggestion: settings.data.freeName(settings.data.preset.name))
-                } label: {
-                    Text("Save as New…").frame(maxWidth: .infinity)
+                .tutorialMark(.save, cornerRadius: 12)
+                if !isPractice {
+                    Button {
+                        ask(.copy, suggestion: settings.data.freeName(settings.data.preset.name))
+                    } label: {
+                        Text("Save as New…").frame(maxWidth: .infinity)
+                    }
+                    .cardButton()
                 }
-                .cardButton()
             }
         }
         .padding(10)
@@ -332,6 +340,7 @@ private struct FieldEditor: View {
                     get: { field.mainAction },
                     set: { field.setAction($0, at: field.usedStages.first ?? 0, grams: settings.data.minimumPressure) }),
                 presets: settings.data.allPresets, test: { test(field.mainAction) })
+                .tutorialMark(.action, cornerRadius: 14, outset: 0)
                 .id(field.id)
             if !field.opensChooser { holdOptions }
         } else if field.function.slider != nil {

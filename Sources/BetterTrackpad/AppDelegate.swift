@@ -21,6 +21,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     ) { VolumeController.isMuted = false }
     /// Raster, Presets und Felder.
     private var editor: NSWindow?
+    private let editorState = EditorState()
     private var settingsWindow: NSWindow?
     /// Beide Fenster teilen sich die Finger des Trackpads.
     private var model: SettingsModel?
@@ -37,6 +38,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         self.gestures = gestures
         onboarding = OnboardingController(settings: settings, gestures: gestures) { [weak self] in
             self?.openEditor()
+        } learnEditor: { [weak self] in
+            self?.showEditorTutorial()
         }
         settings.onChange = { [weak self] in
             self?.gestures?.applySettings()
@@ -194,8 +197,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             .setUp(target: self, symbol: "rectangle.split.3x3")
         menu.addItem(withTitle: String(localized: "Settings…"), action: #selector(openSettings), keyEquivalent: "")
             .setUp(target: self, symbol: "gearshape")
-        menu.addItem(withTitle: String(localized: "Tutorial…"), action: #selector(showTutorial), keyEquivalent: "")
-            .setUp(target: self, symbol: "graduationcap")
+        menu.addItem(withTitle: String(localized: "Tutorial"), action: nil, keyEquivalent: "").submenu = tutorials
         menu.addItem(withTitle: String(localized: "About Better Trackpad"), action: #selector(showAbout), keyEquivalent: "")
             .setUp(target: self, symbol: "info.circle")
         menu.addItem(.separator())
@@ -204,6 +206,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
             .setUp(target: nil, symbol: "power")
         menu.popUp(positioning: nil, at: NSPoint(x: 0, y: button.bounds.height + 5), in: button)
+    }
+
+    private var tutorials: NSMenu {
+        let menu = NSMenu()
+        menu.addItem(
+            withTitle: String(localized: "Learn the Editor"), action: #selector(showEditorTutorial), keyEquivalent: "")
+            .setUp(target: self, symbol: "rectangle.split.3x3")
+        menu.addItem(
+            withTitle: String(localized: "Learn the Gestures"), action: #selector(showTutorial), keyEquivalent: "")
+            .setUp(target: self, symbol: "hand.point.up.left")
+        return menu
     }
 
     @objc private func toggleEnabled() {
@@ -228,9 +241,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         app.addItem(
             withTitle: String(localized: "Edit Fields…"), action: #selector(openEditor),
             keyEquivalent: "e").setUp(target: self, symbol: "rectangle.split.3x3")
-        app.addItem(
-            withTitle: String(localized: "Tutorial…"), action: #selector(showTutorial),
-            keyEquivalent: "").setUp(target: self, symbol: "graduationcap")
+        app.addItem(withTitle: String(localized: "Tutorial"), action: nil, keyEquivalent: "").submenu = tutorials
         app.addItem(.separator())
         app.addItem(
             withTitle: String(localized: "Hide Better Trackpad"),
@@ -295,10 +306,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             let model = sharedModel
             editor = .glass(
                 size: EditorView.size,
-                content: EditorView(
-                    settings: settings, model: model,
+                content: EditorWindow(
+                    settings: settings, model: model, state: editorState,
                     openSettings: { [weak self] in self?.openSettings() },
-                    showTutorial: { [weak self] in self?.showTutorial() },
+                    practiceGestures: { [weak self] in self?.showTutorial() },
                     test: { [weak self] in self?.gestures?.test($0) }),
                 delegate: self)
             if let editor { model.connect(to: editor) }
@@ -328,7 +339,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     func windowWillClose(_ notification: Notification) {
         guard let closing = notification.object as? NSWindow else { return }
         model?.disconnect(from: closing)
-        if closing === editor { editor = nil } else { settingsWindow = nil }
+        if closing === editor {
+            editor = nil
+            editorState.endTutorial()
+        } else { settingsWindow = nil }
         if editor == nil, settingsWindow == nil { model = nil }
         // Erst nach dem Schließen freigeben, dann ist der Speicher wieder leer.
         DispatchQueue.main.async { closing.contentView = nil }
@@ -341,6 +355,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         editor?.close()
         settingsWindow?.close()
         onboarding?.show(from: step)
+    }
+
+    @objc private func showEditorTutorial() {
+        openEditor()
+        editorState.startTutorial(settings.data)
     }
 
     @objc private func showTutorial() {

@@ -11,7 +11,7 @@ failed=0
 WALLPAPER=$(find '/System/Library/Desktop Pictures' -maxdepth 1 -name '*.heic' | head -1)
 osascript -e "tell application \"System Events\" to tell every desktop to set picture to \"$WALLPAPER\"" || true
 
-for demo in welcome access login agents preset mode tutorial "done" editor settings volume seek timer grid windows presets; do
+for demo in welcome access login agents preset mode apps tutorial "done" editor settings volume seek timer grid windows presets; do
   "$BIN" --demo "$demo" 2> "$OUT/$demo.log" &
   pid=$!
   sleep 4

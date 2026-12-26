@@ -5,7 +5,7 @@ import SwiftUI
 @MainActor
 final class OnboardingModel: ObservableObject {
     enum Step: String, CaseIterable {
-        case welcome, access, login, agents, preset, mode, tutorial, done
+        case welcome, access, login, agents, preset, mode, apps, tutorial, done
     }
 
     @Published private(set) var step: Step

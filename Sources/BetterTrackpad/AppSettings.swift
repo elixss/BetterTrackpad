@@ -80,6 +80,8 @@ struct SettingsData: Codable, Equatable {
     var browsesOnEmptySpot = true
     /// Sekunden, bis ein Regler oder ein Feld ohne passende Stufe beginnt, zu dem man geschoben hat.
     var pendingDuration = GestureEngine.standardPendingDuration
+    /// Bundle-IDs der Apps, in denen Gesten und Preset-Kürzel nichts tun.
+    var excludedApps: [String] = []
     var showsInDock = true
     /// Ob Agenten über MCP zugreifen dürfen. Lässt sich nur in der App selbst ändern.
     var agentAccess = false
@@ -147,6 +149,7 @@ extension SettingsData {
             (presets, presetID) = try OldSettings(from: decoder).migrated()
             return
         }
+        try read(.excludedApps, into: &excludedApps)
         try read(.presets, into: &presets)
         try read(.presetID, into: &presetID)
         try read(.drafts, into: &drafts)
@@ -165,16 +168,24 @@ final class AppSettings: ObservableObject {
     @Published var data: SettingsData {
         didSet {
             guard data != oldValue else { return }
-            save()
+            if isPersistent { save() }
             onChange?()
         }
     }
     var onChange: (() -> Void)?
+    private let isPersistent: Bool
     @Published private(set) var canUndoAgentChanges = UserDefaults.standard.data(forKey: agentBackupKey) != nil
     private var agentBackupDate = Date.distantPast
     private static let agentBackupKey = "settingsBeforeAgent"
 
+    /// Zum Üben: bleibt im Speicher und berührt die echten Einstellungen nicht.
+    init(practice data: SettingsData) {
+        isPersistent = false
+        self.data = data
+    }
+
     init() {
+        isPersistent = true
         let stored = UserDefaults.standard.data(forKey: Self.key)
         var loaded = stored.flatMap { try? JSONDecoder().decode(SettingsData.self, from: $0) }
             ?? SettingsData()

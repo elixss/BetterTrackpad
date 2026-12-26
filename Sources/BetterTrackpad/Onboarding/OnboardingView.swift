@@ -9,6 +9,7 @@ struct OnboardingView: View {
     @ObservedObject var system: SettingsModel
     var finish: () -> Void
     var openEditor: () -> Void
+    var learnEditor: () -> Void
     @State private var showsBuiltIn = true
 
     var body: some View {
@@ -39,6 +40,7 @@ struct OnboardingView: View {
         case .agents: agents
         case .preset: preset
         case .mode: mode
+        case .apps: apps
         case .tutorial: TutorialView(settings: settings, model: model, system: system)
         case .done: done
         }
@@ -179,6 +181,20 @@ struct OnboardingView: View {
         }
     }
 
+    private var apps: some View {
+        page(
+            "app.badge.checkmark.fill", .purple, "Apps Without Gestures",
+            "Choose apps where nothing should happen, such as games or drawing apps."
+        ) {
+            ExcludedApps(settings: settings)
+                .padding(18)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .card(cornerRadius: 22)
+            Label("The tutorial is optional, but we recommend it. It takes about a minute.", systemImage: "graduationcap.fill")
+                .font(.callout)
+        }
+    }
+
     private var done: some View {
         page(
             "checkmark.circle.fill", .green, "You're All Set",
@@ -188,8 +204,9 @@ struct OnboardingView: View {
                   systemImage: "rectangle.and.hand.point.up.left.filled")
                 .foregroundStyle(.subdued)
             HStack(spacing: 12) {
-                Button("Repeat Tutorial") { model.go(to: .mode) }.glassButton()
+                Button("Learn the Gestures") { model.go(to: .mode) }.glassButton()
                 Button("Edit Fields", action: openEditor).glassButton()
+                Button("Learn the Editor", action: learnEditor).glassButton()
             }
             .controlSize(.large)
         }
@@ -247,6 +264,9 @@ struct OnboardingView: View {
                     Button("Back") { model.back() }.glassButton()
                 }
                 Spacer()
+                if model.step == .apps || model.step == .tutorial {
+                    Button("Skip Tutorial") { model.go(to: .done) }.glassButton()
+                }
                 Button(nextTitle) { model.step == .done ? finish() : model.next() }
                     .glassButton(prominent: isNextProminent)
                     .keyboardShortcut(.defaultAction)
@@ -258,7 +278,6 @@ struct OnboardingView: View {
     private var isNextProminent: Bool {
         switch model.step {
         case .access: return system.isTrusted
-        case .tutorial: return model.progress.map { $0.phase == .done } ?? true
         default: return true
         }
     }
@@ -267,9 +286,9 @@ struct OnboardingView: View {
         switch model.step {
         case .welcome: return "Get Started"
         case .access: return system.isTrusted ? "Continue" : "Not Now"
-        case .login, .agents, .preset: return "Continue"
-        case .mode: return "Start Tutorial"
-        case .tutorial: return isNextProminent ? "Next" : "Skip"
+        case .login, .agents, .preset, .mode: return "Continue"
+        case .apps: return "Start Tutorial"
+        case .tutorial: return "Next"
         case .done: return "Done"
         }
     }

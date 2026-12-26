@@ -1,6 +1,48 @@
 import GestureCore
 import SwiftUI
 
+/// Das Hauptfenster, wahlweise mit dem Tutorial und seinem Übungs-Preset.
+struct EditorWindow: View {
+    var settings: AppSettings
+    var model: SettingsModel
+    @ObservedObject var state: EditorState
+    var openSettings: () -> Void
+    var practiceGestures: () -> Void
+    var test: (MacroAction) -> Void
+
+    private var dismissOffer: (() -> Void)? {
+        state.offersTutorial ? { state.dismissOffer() } : nil
+    }
+
+    var body: some View {
+        if let tutorial = state.tutorial {
+            TutorialEditor(tutorial: tutorial, model: model, end: { state.endTutorial() }, test: test)
+                .transition(.opacity)
+        } else {
+            EditorView(
+                settings: settings, model: model, openSettings: openSettings,
+                showTutorial: practiceGestures, learnEditor: { state.startTutorial(settings.data) },
+                dismissOffer: dismissOffer, test: test)
+                .transition(.opacity)
+        }
+    }
+}
+
+private struct TutorialEditor: View {
+    @ObservedObject var tutorial: EditorTutorial
+    var model: SettingsModel
+    var end: () -> Void
+    var test: (MacroAction) -> Void
+
+    var body: some View {
+        EditorView(
+            settings: tutorial.settings, model: model, openSettings: {}, showTutorial: {},
+            tutorial: tutorial, tutorialStep: tutorial.step, tutorialField: tutorial.fieldID,
+            tutorialGuide: tutorial.guide, tutorialTarget: tutorial.isDone ? nil : tutorial.step,
+            endTutorial: end, test: test)
+    }
+}
+
 /// Das Hauptfenster: Trackpad mit Feldern, Druckstufen und Presets. Alles Allgemeine steht
 /// in `SettingsView`.
 struct EditorView: View {
@@ -10,39 +52,84 @@ struct EditorView: View {
     @ObservedObject var model: SettingsModel
     var openSettings: () -> Void
     var showTutorial: () -> Void
+    var learnEditor: () -> Void = {}
+    /// Gesetzt, solange die Einladung zum Tutorial zu sehen ist.
+    var dismissOffer: (() -> Void)?
+    var tutorial: EditorTutorial?
+    /// Als Werte, denn an der bloßen Referenz erkennt SwiftUI keinen neuen Schritt.
+    var tutorialStep: EditorTutorial.Step?
+    var tutorialField: UUID?
+    var tutorialGuide: EditorTutorial.Guide?
+    /// Der Schritt, dessen Bedienelement markiert ist.
+    var tutorialTarget: EditorTutorial.Step?
+    var endTutorial: () -> Void = {}
     var test: (MacroAction) -> Void
     @State private var field: UUID?
     @State private var stage = 0
 
     var body: some View {
         VStack(spacing: 16) {
-            header
-            if !model.isTrusted { permissionCard }
+            if let tutorial {
+                EditorTutorialBar(tutorial: tutorial, end: endTutorial)
+            } else {
+                header
+                if !model.isTrusted {
+                    permissionCard
+                } else if let dismissOffer {
+                    EditorTutorialOffer(start: learnEditor, dismiss: dismissOffer)
+                }
+            }
             HStack(alignment: .top, spacing: 16) {
                 VStack(spacing: 12) {
                     GridEditor(
                         settings: settings, size: MultitouchMonitor.shared.trackpadSize,
                         feed: model.feed, selection: $field, stage: $stage)
                     // Zuerst das Trackpad in voller Breite, die Karte darunter bekommt den Rest.
+                    .overlay {
+                        if let tutorialGuide {
+                            EditorTutorialGuide(guide: tutorialGuide, layout: settings.data.grid)
+                        }
+                    }
                     .layoutPriority(1)
-                    gridSize
+                    .modifier(focus(on: .grid))
+                    gridSize.modifier(focus(on: nil))
                     if settings.pressureMode != .off {
                         PressureStages(settings: settings, feed: model.feed, selection: field, stage: $stage)
+                            .modifier(focus(on: .stages))
                     } else {
                         Spacer(minLength: 0)
                     }
                 }
                 .frame(width: 560)
-                Inspector(settings: settings, selection: $field, stage: $stage, test: test)
+                Inspector(settings: settings, selection: $field, stage: $stage, isPractice: tutorial != nil, test: test)
+                    .modifier(focus(on: .inspector))
             }
         }
         .padding([.horizontal, .bottom], 20)
         .padding(.top, 4)
         .frame(width: Self.size.width, height: Self.size.height, alignment: .top)
+        .blur(radius: isIntro ? 14 : 0)
+        .allowsHitTesting(!isIntro)
+        .accessibilityHidden(isIntro)
+        .overlay {
+            if isIntro, let tutorial {
+                EditorTutorialIntro(feed: model.feed, tutorial: tutorial, end: endTutorial).transition(.opacity)
+            }
+        }
+        .environment(\.tutorialTarget, tutorialTarget)
         .windowStyle(settings)
         .onChange(of: field) {
             stage = settings.data.grid.fields.first { $0.id == field }?.usedStages.first ?? 0
         }
+        .onChange(of: tutorialStep) { if let tutorialField { field = tutorialField } }
+        .onChange(of: tutorialField) { if let tutorialField { field = tutorialField } }
+    }
+
+    /// Die Einführung liegt über dem ganzen Fenster.
+    private var isIntro: Bool { tutorialStep == .intro }
+
+    private func focus(on part: EditorTutorial.Part?) -> TutorialFocus {
+        TutorialFocus(isActive: tutorialStep.map { $0 == .finished || $0.part == part } ?? true)
     }
 
     private var header: some View {
@@ -56,9 +143,14 @@ struct EditorView: View {
                 Text(status).font(.callout).foregroundStyle(.subdued)
             }
             Spacer()
-            Button(action: showTutorial) {
+            Menu {
+                Button("Learn the Editor", systemImage: "rectangle.split.3x3", action: learnEditor)
+                Button("Learn the Gestures", systemImage: "hand.point.up.left", action: showTutorial)
+            } label: {
                 Label("Tutorial", systemImage: "graduationcap.fill")
             }
+            .menuIndicator(.hidden)
+            .fixedSize()
             .glassButton()
             .controlSize(.large)
             Button(action: openSettings) {
@@ -128,6 +220,15 @@ struct EditorView: View {
             }
         }
         .fixedSize()
+    }
+}
+
+/// Im Tutorial tritt alles zurück, was gerade nicht dran ist, und lässt sich nicht bedienen.
+private struct TutorialFocus: ViewModifier {
+    var isActive: Bool
+
+    func body(content: Content) -> some View {
+        content.opacity(isActive ? 1 : 0.35).allowsHitTesting(isActive)
     }
 }
 

@@ -82,8 +82,8 @@ struct PressureTester: View {
         }
         .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         // Sonst käme beim Drücken eine Geste dazwischen.
-        .onHover { MultitouchMonitor.shared.setSuspendsGestures($0) }
-        .onDisappear { MultitouchMonitor.shared.setSuspendsGestures(false) }
+        .onHover { MultitouchMonitor.shared.setSuspendsGestures($0, for: .tester) }
+        .onDisappear { MultitouchMonitor.shared.setSuspendsGestures(false, for: .tester) }
     }
 
     private func title(_ stage: ClickStages.Stage) -> LocalizedStringKey {

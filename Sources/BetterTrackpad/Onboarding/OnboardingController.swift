@@ -10,15 +10,20 @@ final class OnboardingController: NSObject, NSWindowDelegate {
     private let settings: AppSettings
     private let gestures: GestureController
     private let openEditor: () -> Void
+    private let learnEditor: () -> Void
     private var window: NSWindow?
     private var model: OnboardingModel?
     private var system: SettingsModel?
     private var keyMonitor: Any?
 
-    init(settings: AppSettings, gestures: GestureController, openEditor: @escaping () -> Void) {
+    init(
+        settings: AppSettings, gestures: GestureController, openEditor: @escaping () -> Void,
+        learnEditor: @escaping () -> Void
+    ) {
         self.settings = settings
         self.gestures = gestures
         self.openEditor = openEditor
+        self.learnEditor = learnEditor
     }
 
     var isOpen: Bool { window != nil }
@@ -45,7 +50,7 @@ final class OnboardingController: NSObject, NSWindowDelegate {
             content: OnboardingView(
                 settings: settings, model: model, system: system,
                 finish: { [weak self] in self?.close() },
-                openEditor: openEditor),
+                openEditor: openEditor, learnEditor: learnEditor),
             delegate: self)
         if let window { system.connect(to: window) }
         bringToFront()
