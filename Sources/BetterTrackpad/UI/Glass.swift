@@ -170,10 +170,15 @@ struct WindowBackdrop: View {
     var body: some View {
         ZStack {
             BlurBackdrop()
-            Shade()
-            glow(Color(red: 1, green: 0.48, blue: 0.2), .topLeading)
-            glow(Color(red: 0.25, green: 0.88, blue: 0.82), .topTrailing)
-            glow(Color(red: 0.45, green: 0.4, blue: 1), .bottom)
+            Group {
+                Shade()
+                glow(Color(red: 1, green: 0.48, blue: 0.2), .topLeading)
+                glow(Color(red: 0.25, green: 0.88, blue: 0.82), .topTrailing)
+                glow(Color(red: 0.45, green: 0.4, blue: 1), .bottom)
+            }
+            .allowsHitTesting(false)
+            // Zuoberst, aber hinter allen Bedienelementen.
+            WindowDragArea()
         }
         .accessibilityHidden(true)
     }
@@ -181,6 +186,20 @@ struct WindowBackdrop: View {
     private func glow(_ color: Color, _ edge: UnitPoint) -> some View {
         RadialGradient(
             colors: [color.opacity(0.12), .clear], center: edge, startRadius: 0, endRadius: 480)
+    }
+}
+
+/// Verschiebt das Fenster, wenn man den Hintergrund greift.
+private struct WindowDragArea: NSViewRepresentable {
+    func makeNSView(context: Context) -> DragView { DragView() }
+
+    func updateNSView(_ view: DragView, context: Context) {}
+
+    final class DragView: NSView {
+        // Auch, wenn gerade eine andere App vorn ist.
+        override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+        override var mouseDownCanMoveWindow: Bool { false }
+        override func mouseDown(with event: NSEvent) { window?.performDrag(with: event) }
     }
 }
 

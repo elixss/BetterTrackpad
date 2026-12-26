@@ -22,7 +22,9 @@ extension NSWindow {
         window.title = title
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
-        window.isMovableByWindowBackground = true
+        // Nicht `isMovableByWindowBackground`: Unter macOS 26 ziehen damit auch Regler das
+        // Fenster mit. Stattdessen verschiebt es nur, wer den Hintergrund greift.
+        window.isMovableByWindowBackground = false
         window.isOpaque = false
         window.backgroundColor = .clear
         window.isReleasedWhenClosed = false

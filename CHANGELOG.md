@@ -2,6 +2,12 @@
 
 `scripts/release.sh` publishes the section of a version as its release notes.
 
+## 1.2.1
+
+### Fixed
+
+- On macOS 26, dragging a slider in Settings no longer moves the whole window. You can still move windows by their background.
+
 ## 1.2.0
 
 **Better Trackpad turns your trackpad into a hub for shortcuts and actions.** Divide it into fields, and each one does what you want: slide along the edge to change the volume, rest a finger in a corner to take a screenshot, press harder to run a second action. Everything between the fields stays a normal trackpad.
