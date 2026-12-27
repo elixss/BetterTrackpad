@@ -273,40 +273,6 @@
         }
       }
     },
-    "A longer duration prevents accidental gestures." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eine längere Dauer verhindert versehentliche Gesten."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una duración mayor evita gestos accidentales."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une durée plus longue évite les gestes involontaires."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una durata maggiore evita gesti accidentali."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "时间越长，越不容易误触手势。"
-          }
-        }
-      }
-    },
     "About Better Trackpad" : {
       "localizations" : {
         "de" : {
@@ -375,36 +341,36 @@
         }
       }
     },
-    "Accessibility access is missing" : {
+    "Accessibility" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zugriff auf Bedienungshilfen fehlt"
+            "value" : "Bedienungshilfen"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Falta el acceso a Accesibilidad"
+            "value" : "Accesibilidad"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L'accès à l'accessibilité manque"
+            "value" : "Accessibilité"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Manca l'accesso ad Accessibilità"
+            "value" : "Accessibilità"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "缺少辅助功能权限"
+            "value" : "辅助功能"
           }
         }
       }
@@ -473,6 +439,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "操作栏"
+          }
+        }
+      }
+    },
+    "Actions on a stage that is off don't run. If a field has nothing else, it moves to the next stage." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktionen auf einer ausgeschalteten Stufe laufen nicht. Liegt auf dem Feld sonst nichts, rückt es auf die nächste."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las acciones de un nivel desactivado no se ejecutan. Si el campo no tiene nada más, pasa al siguiente nivel."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les actions d’un niveau désactivé ne s’exécutent pas. Si le champ n’a rien d’autre, il passe au niveau suivant."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le azioni su un livello disattivato non vengono eseguite. Se il campo non ha altro, passa al livello successivo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已关闭级别上的操作不会运行。如果区域没有其他操作，则会移到下一级别。"
           }
         }
       }
@@ -749,6 +749,74 @@
         }
       }
     },
+    "All data stays on your Mac" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Daten bleiben auf deinem Mac"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos los datos se quedan en tu Mac"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toutes les données restent sur votre Mac"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutti i dati restano sul tuo Mac"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有数据都留在你的 Mac 上"
+          }
+        }
+      }
+    },
+    "All data stays on your Mac, and the [source code](https://github.com/elixss/BetterTrackpad) is open." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Daten bleiben auf deinem Mac, und der [Quellcode](https://github.com/elixss/BetterTrackpad) ist offen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos los datos se quedan en tu Mac y el [código fuente](https://github.com/elixss/BetterTrackpad) es abierto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toutes les données restent sur votre Mac, et le [code source](https://github.com/elixss/BetterTrackpad) est ouvert."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutti i dati restano sul tuo Mac e il [codice sorgente](https://github.com/elixss/BetterTrackpad) è aperto."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有数据都留在你的 Mac 上，[源代码](https://github.com/elixss/BetterTrackpad)也是公开的。"
+          }
+        }
+      }
+    },
     "Allow" : {
       "localizations" : {
         "de" : {
@@ -783,70 +851,36 @@
         }
       }
     },
-    "Allow Accessibility Access" : {
+    "Allow “%@”" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bedienungshilfen erlauben"
+            "value" : "„%@“ erlauben"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permitir Accesibilidad"
+            "value" : "Permitir “%@”"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Autoriser l'accessibilité"
+            "value" : "Autoriser « %@ »"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Consenti Accessibilità"
+            "value" : "Consenti “%@”"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "允许辅助功能访问"
-          }
-        }
-      }
-    },
-    "Allow Accessibility access" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bedienungshilfen erlauben"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permitir Accesibilidad"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autoriser l'accessibilité"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Consenti Accessibilità"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "允许辅助功能访问"
+            "value" : "允许“%@”"
           }
         }
       }
@@ -1323,6 +1357,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "不使用手势的 App"
+          }
+        }
+      }
+    },
+    "Arrange windows" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fenster anordnen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Organizar ventanas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disposer les fenêtres"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disporre le finestre"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "排列窗口"
           }
         }
       }
@@ -2279,6 +2347,40 @@
         }
       }
     },
+    "Click +, choose Better Trackpad, then “Override System Protections”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klick auf +, wähle Better Trackpad und dann „Schutzfunktionen des Systems umgehen“."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz clic en +, elige Better Trackpad y luego “Anular protecciones del sistema”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquez sur +, choisissez Better Trackpad, puis « Ignorer les protections système »."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai clic su +, scegli Better Trackpad e poi “Ignora protezioni di sistema”."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按 +，选择 Better Trackpad，然后选择“覆盖系统保护”。"
+          }
+        }
+      }
+    },
     "Click Stages" : {
       "localizations" : {
         "de" : {
@@ -2925,6 +3027,40 @@
         }
       }
     },
+    "Delay" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verzögerung"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Délai"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retardo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ritardo"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "延迟"
+          }
+        }
+      }
+    },
     "Delete" : {
       "localizations" : {
         "de" : {
@@ -3431,6 +3567,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "将操作拖到另一级即可互换。"
+          }
+        }
+      }
+    },
+    "Drag it to a click stage to start it by pressing." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zieh es auf eine Klickstufe, um es durch Drücken zu starten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrástralo a un nivel de clic para iniciarlo al presionar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faites-le glisser vers un niveau de clic pour le lancer en appuyant."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trascinalo su un livello di clic per avviarlo premendo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将它拖到某个点按级别，即可通过按压启动。"
           }
         }
       }
@@ -3975,6 +4145,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "区域"
+          }
+        }
+      }
+    },
+    "Fields you add from now on start with these settings. You can still change each one." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Felder, die du ab jetzt anlegst, beginnen mit diesen Einstellungen. Ändern kannst du jedes weiterhin."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los campos que añadas a partir de ahora empiezan con estos ajustes. Podrás cambiar cada uno."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les champs que vous ajoutez désormais commencent avec ces réglages. Vous pouvez toujours modifier chacun d’eux."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I campi che aggiungi da ora iniziano con queste impostazioni. Puoi comunque modificarli uno per uno."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此后添加的区域将以这些设置开始，你仍可单独更改每个区域。"
           }
         }
       }
@@ -4761,6 +4965,40 @@
         }
       }
     },
+    "Hold the key and press the field, then slide. You can ease off after pressing; it ends when you lift." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte die Taste, drück auf das Feld und streich dann. Nach dem Drücken darfst du locker lassen, Schluss ist beim Abheben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantén la tecla, presiona el campo y desliza. Después de presionar puedes aflojar; termina al levantar el dedo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenez la touche, appuyez sur le champ, puis glissez. Vous pouvez relâcher la pression ensuite ; cela se termine quand vous levez le doigt."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni premuto il tasto, premi il campo e scorri. Dopo aver premuto puoi allentare; finisce quando sollevi il dito."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按住按键并按压区域，然后滑动。按压后可以放松，抬起手指即结束。"
+          }
+        }
+      }
+    },
     "Hold the key and slide, starting on this field." : {
       "localizations" : {
         "de" : {
@@ -4863,6 +5101,40 @@
         }
       }
     },
+    "Hold the pointer still during a gesture" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den Mauszeiger während einer Geste anhalten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detener el puntero durante un gesto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Immobiliser le pointeur pendant un geste"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tenere fermo il puntatore durante un gesto"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手势期间固定指针"
+          }
+        }
+      }
+    },
     "Hold to Start" : {
       "localizations" : {
         "de" : {
@@ -4897,40 +5169,6 @@
         }
       }
     },
-    "Holds the pointer still while you use a gesture." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hält den Mauszeiger während einer Geste fest."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mantiene quieto el puntero durante un gesto."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Immobilise le pointeur pendant un geste."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tiene fermo il puntatore durante un gesto."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用手势时让指针保持不动。"
-          }
-        }
-      }
-    },
     "How Should Gestures Start?" : {
       "localizations" : {
         "de" : {
@@ -4961,6 +5199,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "如何开始手势？"
+          }
+        }
+      }
+    },
+    "How far volume, brightness and media move when you slide." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie weit sich Lautstärke, Helligkeit und Medien beim Streichen ändern."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuánto cambian el volumen, el brillo y la multimedia al deslizar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De combien le volume, la luminosité et les médias changent quand vous glissez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Di quanto cambiano volume, luminosità e media quando scorri."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "滑动时音量、亮度和媒体的变化幅度。"
+          }
+        }
+      }
+    },
+    "How long you hold a click stage before it counts. This also applies when you press harder or ease off." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie lange du eine Klickstufe halten musst, bis sie gilt. Das gilt auch, wenn du fester drückst oder lockerer lässt."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durée pendant laquelle vous maintenez un niveau de clic avant qu'il compte. Vaut aussi quand vous appuyez plus fort ou relâchez."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuánto tiempo mantienes un nivel de clic antes de que cuente. También vale al pulsar más fuerte o aflojar."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per quanto tempo tieni un livello di clic prima che conti. Vale anche quando premi più forte o allenti."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要按住某个点按级别多久才会生效。加重或放松按压时同样适用。"
           }
         }
       }
@@ -5267,6 +5573,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "可以只看，也可以自己试试。你的 Mac 不会有任何变化。"
+          }
+        }
+      }
+    },
+    "Keep Anyway" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trotzdem behalten"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garder quand même"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantener igualmente"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantieni comunque"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仍然保留"
           }
         }
       }
@@ -5947,6 +6287,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "锁定屏幕"
+          }
+        }
+      }
+    },
+    "Look at photos, messages or mail" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos, Nachrichten oder Mails ansehen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mirar fotos, mensajes o correos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regarder vos photos, messages ou e-mails"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardare foto, messaggi o email"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看照片、信息或邮件"
           }
         }
       }
@@ -6699,36 +7073,104 @@
         }
       }
     },
-    "Needed to hold the pointer still during gestures and to send keyboard shortcuts." : {
+    "Needs permission" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nötig, um den Mauszeiger bei Gesten festzuhalten und Tastenkürzel zu senden."
+            "value" : "Braucht Freigabe"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Necesario para mantener quieto el puntero durante los gestos y enviar atajos de teclado."
+            "value" : "Necesita permiso"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nécessaire pour immobiliser le pointeur pendant les gestes et envoyer des raccourcis clavier."
+            "value" : "Autorisation requise"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Serve a tenere fermo il puntatore durante i gesti e a inviare scorciatoie da tastiera."
+            "value" : "Richiede autorizzazione"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用于在手势期间固定指针以及发送键盘快捷键。"
+            "value" : "需要权限"
+          }
+        }
+      }
+    },
+    "Never this" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das nie"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esto nunca"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jamais cela"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mai questo"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "绝不会做"
+          }
+        }
+      }
+    },
+    "New Fields" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Felder"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Campos nuevos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveaux champs"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuovi campi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新区域"
           }
         }
       }
@@ -7243,6 +7685,40 @@
         }
       }
     },
+    "None" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninguno"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuno"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无"
+          }
+        }
+      }
+    },
     "Not Now" : {
       "localizations" : {
         "de" : {
@@ -7375,6 +7851,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "当其中一个 App 位于最前面时，手势不会触发任何操作。"
+          }
+        }
+      }
+    },
+    "Nothing is playing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerade läuft nichts"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se está reproduciendo nada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune lecture en cours"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niente in riproduzione"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当前没有播放内容"
           }
         }
       }
@@ -7515,6 +8025,40 @@
         }
       }
     },
+    "Off in Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausgeschaltet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desactivado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactivé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disattivato"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已关闭"
+          }
+        }
+      }
+    },
     "On the right, click “%@” and choose “%@”, then “%@”. Any other action works, too." : {
       "localizations" : {
         "de" : {
@@ -7651,6 +8195,40 @@
         }
       }
     },
+    "Only this" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur das"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo esto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seulement ceci"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo questo"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅此而已"
+          }
+        }
+      }
+    },
     "Only with Enough Weight" : {
       "localizations" : {
         "de" : {
@@ -7753,6 +8331,40 @@
         }
       }
     },
+    "Open Notification Center" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Mitteilungszentrale öffnen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir el centro de notificaciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir le centre de notifications"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aprire il Centro Notifiche"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开通知中心"
+          }
+        }
+      }
+    },
     "Open Shortcuts App" : {
       "localizations" : {
         "de" : {
@@ -7851,6 +8463,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Option"
+          }
+        }
+      }
+    },
+    "Optional. Everything else works without it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freiwillig. Alles andere geht auch ohne."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opcional. Todo lo demás funciona sin esto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Facultatif. Tout le reste fonctionne sans."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Facoltativo. Tutto il resto funziona senza."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可选。其他功能无需此权限。"
+          }
+        }
+      }
+    },
+    "Optional. Some actions in this preset press keys or move windows." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freiwillig. Einige Aktionen in diesem Preset drücken Tasten oder verschieben Fenster."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opcional. Algunas acciones de este ajuste pulsan teclas o mueven ventanas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Facultatif. Certaines actions de ce préréglage appuient sur des touches ou déplacent des fenêtres."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Facoltativo. Alcune azioni di questo preset premono tasti o spostano finestre."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可选。此预设中的某些操作会按键或移动窗口。"
           }
         }
       }
@@ -7987,6 +8667,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "其他 (JSON)"
+          }
+        }
+      }
+    },
+    "Own pressure point" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigener Druckpunkt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Punto de presión propio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Point de pression propre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Punto di pressione proprio"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "单独的压力点"
           }
         }
       }
@@ -8501,6 +9215,40 @@
         }
       }
     },
+    "Press keys for you, such as ⌘C" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für dich Tasten drücken, etwa ⌘C"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulsar teclas por ti, como ⌘C"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appuyer sur des touches pour vous, comme ⌘C"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premere tasti per te, come ⌘C"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "替你按键，例如 ⌘C"
+          }
+        }
+      }
+    },
     "Press keys now…" : {
       "localizations" : {
         "de" : {
@@ -8531,6 +9279,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请按下按键…"
+          }
+        }
+      }
+    },
+    "Press the field, then slide up for hours and right for minutes. You can ease off after pressing." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drück auf das Feld und streich dann nach oben für Stunden, nach rechts für Minuten. Nach dem Drücken darfst du locker lassen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presiona el campo y desliza hacia arriba para las horas y a la derecha para los minutos. Después de presionar puedes aflojar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appuyez sur le champ, puis glissez vers le haut pour les heures et vers la droite pour les minutes. Vous pouvez relâcher la pression ensuite."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premi il campo, poi scorri in alto per le ore e a destra per i minuti. Dopo aver premuto puoi allentare."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按压区域，然后向上滑动设定小时，向右滑动设定分钟。按压后可以放松。"
+          }
+        }
+      }
+    },
+    "Press the field, then slide. You can ease off after pressing; it ends when you lift." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drück auf das Feld und streich dann. Nach dem Drücken darfst du locker lassen, Schluss ist beim Abheben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presiona el campo y desliza. Después de presionar puedes aflojar; termina al levantar el dedo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appuyez sur le champ, puis glissez. Vous pouvez relâcher la pression ensuite ; cela se termine quand vous levez le doigt."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premi il campo e scorri. Dopo aver premuto puoi allentare; finisce quando sollevi il dito."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按压区域，然后滑动。按压后可以放松，抬起手指即结束。"
           }
         }
       }
@@ -8633,6 +9449,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "用一根手指按压高亮区域，直到感到咔嗒一声"
+          }
+        }
+      }
+    },
+    "Press this hard to start. Then you can ease off and slide; it ends when you lift." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So fest drücken startet es. Danach darfst du locker lassen und streichen, Schluss ist beim Abheben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presiona así de fuerte para empezar. Luego puedes aflojar y deslizar; termina al levantar el dedo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appuyez aussi fort pour commencer. Ensuite, relâchez la pression et glissez ; cela se termine quand vous levez le doigt."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premi così forte per iniziare. Poi puoi allentare e scorrere; finisce quando sollevi il dito."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按到这个力度即可启动，之后可以放松并滑动，抬起手指即结束。"
           }
         }
       }
@@ -8841,6 +9691,108 @@
         }
       }
     },
+    "Reacts the moment a finger lands here, even if you only want to move the pointer." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reagiert, sobald hier ein Finger aufsetzt, auch wenn du nur den Mauszeiger bewegen willst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reacciona en cuanto un dedo toca aquí, aunque solo quieras mover el puntero."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réagit dès qu’un doigt se pose ici, même si vous voulez seulement déplacer le pointeur."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reagisce appena un dito tocca qui, anche se vuoi solo muovere il puntatore."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手指一触碰此处就会响应，即使你只是想移动指针。"
+          }
+        }
+      }
+    },
+    "Reacts the moment you touch or press, without a delay and without lifting." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reagiert im Moment des Berührens oder Drückens, ohne Wartezeit und ohne Abheben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reacciona en el momento de tocar o presionar, sin espera y sin levantar el dedo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réagit au moment où vous touchez ou appuyez, sans délai et sans lever le doigt."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reagisce nel momento in cui tocchi o premi, senza attesa e senza sollevare il dito."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "触碰或按压的瞬间即响应，无需等待，也无需抬起手指。"
+          }
+        }
+      }
+    },
+    "Read what you type" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitlesen, was du tippst"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer lo que escribes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire ce que vous tapez"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leggere ciò che scrivi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "读取你输入的内容"
+          }
+        }
+      }
+    },
     "Record Shortcut" : {
       "localizations" : {
         "de" : {
@@ -8871,6 +9823,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "录制快捷键"
+          }
+        }
+      }
+    },
+    "Record your screen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deinen Bildschirm aufnehmen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grabar tu pantalla"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer votre écran"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registrare lo schermo"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "录制你的屏幕"
           }
         }
       }
@@ -9177,40 +10163,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "轻放"
-          }
-        }
-      }
-    },
-    "Rest Duration" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Auflegedauer"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Duración del toque"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Durée d'appui"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Durata tocco"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "停留时间"
           }
         }
       }
@@ -9759,6 +10711,40 @@
         }
       }
     },
+    "Run instantly" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofort auslösen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ejecutar al instante"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exécuter instantanément"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esegui all'istante"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立即运行"
+          }
+        }
+      }
+    },
     "Run “%@”" : {
       "localizations" : {
         "de" : {
@@ -10167,70 +11153,36 @@
         }
       }
     },
-    "Sends keyboard shortcuts for your functions." : {
+    "Send your data anywhere" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sendet Tastenkürzel für deine Funktionen."
+            "value" : "Deine Daten irgendwohin senden"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Envía atajos de teclado para tus funciones."
+            "value" : "Enviar tus datos a otro sitio"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Envoie des raccourcis clavier pour vos fonctions."
+            "value" : "Envoyer vos données où que ce soit"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invia scorciatoie da tastiera per le tue funzioni."
+            "value" : "Inviare i tuoi dati altrove"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "为你的功能发送键盘快捷键。"
-          }
-        }
-      }
-    },
-    "Sensitivity" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Empfindlichkeit"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sensibilidad"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sensibilité"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sensibilità"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "灵敏度"
+            "value" : "将你的数据发送到任何地方"
           }
         }
       }
@@ -10881,6 +11833,40 @@
         }
       }
     },
+    "Slider Speed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reglertempo"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velocidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vitesse"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velocità"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "滑动速度"
+          }
+        }
+      }
+    },
     "Small" : {
       "localizations" : {
         "de" : {
@@ -11081,6 +12067,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "声音已开启"
+          }
+        }
+      }
+    },
+    "Source Code" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quellcode"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código fuente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code source"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codice sorgente"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "源代码"
           }
         }
       }
@@ -11391,6 +12411,40 @@
         }
       }
     },
+    "Start Here" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hier starten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezar aquí"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencer ici"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inizia qui"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在此启动"
+          }
+        }
+      }
+    },
     "Start Tutorial" : {
       "localizations" : {
         "de" : {
@@ -11425,6 +12479,40 @@
         }
       }
     },
+    "Start instantly" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofort starten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezar al instante"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarrer instantanément"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvia all'istante"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立即启动"
+          }
+        }
+      }
+    },
     "Starts Gestures" : {
       "localizations" : {
         "de" : {
@@ -11455,6 +12543,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "启动手势"
+          }
+        }
+      }
+    },
+    "Starts with" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startet mit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empieza con"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commence par"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inizia con"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "启动方式"
           }
         }
       }
@@ -11663,36 +12785,36 @@
         }
       }
     },
-    "System Settings" : {
+    "System & App Protection Override" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Systemeinstellungen"
+            "value" : "Umgehen von Schutzfunktionen für System und Apps"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajustes del Sistema"
+            "value" : "Anulación de las protecciones del sistema y las apps"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Réglages Système"
+            "value" : "Ignorer les protections du système et des apps"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impostazioni di Sistema"
+            "value" : "Ignora protezioni di sistema e app"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "系统设置"
+            "value" : "系统与App保护覆盖"
           }
         }
       }
@@ -12037,6 +13159,40 @@
         }
       }
     },
+    "The source code is open, so anyone can check this. The app only goes online to look for updates." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Quellcode ist offen, jeder kann das nachprüfen. Ins Internet geht die App nur, um nach Updates zu suchen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El código fuente es abierto y cualquiera puede comprobarlo. La app solo se conecta para buscar actualizaciones."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le code source est ouvert, chacun peut le vérifier. L'app ne se connecte que pour chercher des mises à jour."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il codice sorgente è aperto, chiunque può verificarlo. L'app va online solo per cercare aggiornamenti."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "源代码是公开的，任何人都可以查证。App 仅在检查更新时联网。"
+          }
+        }
+      }
+    },
     "The tutorial is optional, but we recommend it. It takes about a minute." : {
       "localizations" : {
         "de" : {
@@ -12139,6 +13295,40 @@
         }
       }
     },
+    "This action needs a permission" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Aktion braucht eine Freigabe"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta acción necesita un permiso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette action nécessite une autorisation"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questa azione richiede un'autorizzazione"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此操作需要权限"
+          }
+        }
+      }
+    },
     "This audio device has no volume control" : {
       "localizations" : {
         "de" : {
@@ -12173,36 +13363,70 @@
         }
       }
     },
-    "This is the only permission Better Trackpad needs." : {
+    "This click stage is off in Settings, so “%@” runs at the next one that is on." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das ist die einzige Freigabe, die Better Trackpad braucht."
+            "value" : "Diese Klickstufe ist in den Einstellungen aus, deshalb läuft „%@“ auf der nächsten eingeschalteten."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Es el único permiso que necesita Better Trackpad."
+            "value" : "Este nivel de clic está desactivado en los ajustes, así que «%@» se ejecuta en el siguiente que esté activado."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "C'est la seule autorisation dont Better Trackpad a besoin."
+            "value" : "Ce niveau de clic est désactivé dans les réglages, « %@ » s’exécute donc au prochain niveau activé."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "È l'unico permesso di cui Better Trackpad ha bisogno."
+            "value" : "Questo livello di clic è disattivato nelle impostazioni, quindi “%@” viene eseguito al successivo attivo."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这是 Better Trackpad 唯一需要的权限。"
+            "value" : "此点按级别已在设置中关闭，因此“%@”会在下一个已开启的级别运行。"
+          }
+        }
+      }
+    },
+    "This click stage is off. You can turn it on in Settings under Click Stages." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Klickstufe ist aus. Du kannst sie in den Einstellungen unter „Klickstufen“ einschalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este nivel de clic está desactivado. Puedes activarlo en Ajustes, en Niveles de clic."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce niveau de clic est désactivé. Vous pouvez l'activer dans les réglages, sous Niveaux de clic."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo livello di clic è disattivato. Puoi attivarlo nelle impostazioni, in Livelli di clic."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此点按级别已关闭。你可以在设置的“点按级别”中开启。"
           }
         }
       }
@@ -12305,6 +13529,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此预设已不存在"
+          }
+        }
+      }
+    },
+    "This short, just touching a field can run something by accident. If you mostly press, turn off the Rest stage. The delay then counts from the first click." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So kurz löst schon eine Berührung leicht aus Versehen etwas aus. Wenn du meistens drückst, schalte die Stufe „Auflegen“ aus. Die Verzögerung zählt dann ab dem ersten Klick."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec une durée aussi courte, un simple contact peut déclencher une action par accident. Si vous appuyez surtout, désactivez le niveau « Doigt posé ». Le délai compte alors à partir du premier clic."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con tan poco tiempo, basta tocar un campo para activar algo sin querer. Si sueles pulsar, desactiva el nivel “Dedo apoyado”. El retardo cuenta entonces desde el primer clic."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con una durata così breve basta sfiorare un campo per avviare qualcosa per sbaglio. Se di solito premi, disattiva il livello “Dito appoggiato”. Il ritardo conta allora dal primo clic."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "时间这么短，仅触碰区域就可能误触发。如果你主要靠按压，请关闭“轻放”级别。此后延迟从第一次点按开始计算。"
+          }
+        }
+      }
+    },
+    "This stage is off under Gestures, so new fields use the next one." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Stufe ist unter „Gesten“ aus, deshalb nehmen neue Felder die nächste."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este nivel está desactivado en Gestos, así que los campos nuevos usan el siguiente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce niveau est désactivé dans Gestes, les nouveaux champs utilisent donc le suivant."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo livello è disattivato in Gesti, quindi i nuovi campi usano il successivo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此级别已在“手势”中关闭，因此新区域会使用下一级别。"
           }
         }
       }
@@ -12581,6 +13873,40 @@
         }
       }
     },
+    "Turn Off Rest" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auflegen ausschalten"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactiver « Doigt posé »"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desactivar “Dedo apoyado”"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disattiva “Dito appoggiato”"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭轻放"
+          }
+        }
+      }
+    },
     "Turn on Better Trackpad in System Settings → Login Items." : {
       "localizations" : {
         "de" : {
@@ -12611,40 +13937,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请在“系统设置”→“登录项”中打开 Better Trackpad。"
-          }
-        }
-      }
-    },
-    "Turn on Better Trackpad in the list." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Schalte Better Trackpad in der Liste ein."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Activa Better Trackpad en la lista."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Activez Better Trackpad dans la liste."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Attiva Better Trackpad nell'elenco."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请在列表中打开 Better Trackpad。"
           }
         }
       }
@@ -13227,36 +14519,70 @@
         }
       }
     },
-    "What you type isn't recorded or sent. The app only goes online to look for updates." : {
+    "What Better Trackpad Does With It" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Was du tippst, wird weder aufgezeichnet noch gesendet. Ins Internet geht die App nur für Updates."
+            "value" : "Was Better Trackpad damit macht"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lo que escribes no se registra ni se envía. La app solo se conecta para buscar actualizaciones."
+            "value" : "Qué hace Better Trackpad con esto"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ce que vous tapez n’est ni enregistré ni envoyé. L’app ne se connecte que pour chercher des mises à jour."
+            "value" : "Ce que Better Trackpad en fait"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ciò che scrivi non viene registrato né inviato. L'app si collega solo per cercare aggiornamenti."
+            "value" : "Cosa ne fa Better Trackpad"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你输入的内容不会被记录或发送。App 仅在检查更新时联网。"
+            "value" : "Better Trackpad 用它做什么"
+          }
+        }
+      }
+    },
+    "What for?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wofür?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Para qué?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pourquoi ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A cosa serve?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有何用途？"
           }
         }
       }
@@ -13567,6 +14893,74 @@
         }
       }
     },
+    "Your apps" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Apps"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus apps"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos apps"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le tue app"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的 App"
+          }
+        }
+      }
+    },
+    "Your gesture" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Geste"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu gesto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre geste"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo gesto"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的手势"
+          }
+        }
+      }
+    },
     "Your trackpad becomes a hub for shortcuts and actions that you can customize down to the last detail." : {
       "localizations" : {
         "de" : {
@@ -13675,6 +15069,40 @@
         }
       },
       "extractionState" : "extracted_with_value"
+    },
+    "macOS shows five red warnings. They list what any app could do with this permission, not what Better Trackpad does." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS zeigt fünf rote Warnungen. Sie zählen auf, was irgendeine App mit diesem Recht tun könnte, nicht was Better Trackpad tut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS muestra cinco avisos rojos. Enumeran lo que cualquier app podría hacer con este permiso, no lo que hace Better Trackpad."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS affiche cinq avertissements rouges. Ils décrivent ce que n'importe quelle app pourrait faire avec cette autorisation, pas ce que fait Better Trackpad."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS mostra cinque avvisi rossi. Elencano ciò che qualsiasi app potrebbe fare con questa autorizzazione, non ciò che fa Better Trackpad."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 会显示五条红色警告。它们列出的是任何 App 获得此权限后可能做的事，而不是 Better Trackpad 所做的事。"
+          }
+        }
+      }
     },
     "media.skip" : {
       "localizations" : {
@@ -13822,6 +15250,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“%@”不会运行，因为轻放手指不起作用。你可以在设置的“轻放”中更改。"
+          }
+        }
+      }
+    },
+    "“%@” never runs because this click stage is off. You can change that in Settings under Click Stages." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ läuft nie, weil diese Klickstufe aus ist. Das kannst du in den Einstellungen unter „Klickstufen“ ändern."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«%@» no se ejecuta nunca porque este nivel de clic está desactivado. Puedes cambiarlo en los ajustes, en Niveles de clic."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » ne s’exécute jamais, car ce niveau de clic est désactivé. Vous pouvez changer cela dans les réglages, sous Niveaux de clic."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” non viene mai eseguito perché questo livello di clic è disattivato. Puoi cambiarlo nelle impostazioni, in Livelli di clic."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”永远不会运行，因为此点按级别已关闭。你可以在设置的“点按级别”中更改。"
           }
         }
       }

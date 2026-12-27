@@ -24,9 +24,25 @@ struct EditorWindow: View {
                 settings: settings, model: model, openSettings: openSettings,
                 showTutorial: practiceGestures, learnEditor: { state.startTutorial(settings.data) },
                 dismissOffer: dismissOffer, newVersion: updater.available, update: { updater.check() },
+                showAccessInfo: { state.showsAccessInfo = true },
+                dismissAccess: state.offersAccess ? { state.dismissAccess() } : nil,
                 test: test)
                 .transition(.opacity)
+                .sheet(isPresented: $state.showsAccessInfo) {
+                    AccessInfoSheet(settings: settings, model: model) { state.showsAccessInfo = false }
+                }
         }
+    }
+}
+
+private struct AccessInfoSheet: View {
+    var settings: AppSettings
+    @ObservedObject var model: SettingsModel
+    var close: () -> Void
+
+    var body: some View {
+        AccessInfo(isGranted: model.isTrusted, allow: { close(); model.requestAccess() }, close: close)
+            .environment(\.glassTransparency, settings.data.transparency)
     }
 }
 
@@ -60,6 +76,9 @@ struct EditorView: View {
     /// Gesetzt, solange auf ein Update hingewiesen wird.
     var newVersion: String?
     var update: () -> Void = {}
+    var showAccessInfo: () -> Void = {}
+    /// Gesetzt, solange die Karte zum Recht nicht weggeklickt wurde.
+    var dismissAccess: (() -> Void)?
     var tutorial: EditorTutorial?
     /// Als Werte, denn an der bloßen Referenz erkennt SwiftUI keinen neuen Schritt.
     var tutorialStep: EditorTutorial.Step?
@@ -78,10 +97,10 @@ struct EditorView: View {
                 EditorTutorialBar(tutorial: tutorial, end: endTutorial)
             } else {
                 header
-                if !model.isTrusted {
-                    permissionCard
-                } else if let newVersion {
+                if let newVersion {
                     updateCard(newVersion)
+                } else if let dismissAccess, needsAccess {
+                    AccessCard(showInfo: showAccessInfo, allow: { model.requestAccess() }, dismiss: dismissAccess)
                 } else if let dismissOffer {
                     EditorTutorialOffer(start: learnEditor, dismiss: dismissOffer)
                 }
@@ -124,12 +143,17 @@ struct EditorView: View {
             }
         }
         .environment(\.tutorialTarget, tutorialTarget)
+        .environment(\.showAccessInfo, model.isTrusted || tutorial != nil ? nil : showAccessInfo)
         .windowStyle(settings)
         .onChange(of: field) {
-            stage = settings.data.grid.fields.first { $0.id == field }?.usedStages.first ?? 0
+            stage = settings.data.grid.fields.first { $0.id == field }?.occupiedStages.first ?? 0
         }
         .onChange(of: tutorialStep) { if let tutorialField { field = tutorialField } }
         .onChange(of: tutorialField) { if let tutorialField { field = tutorialField } }
+    }
+
+    private var needsAccess: Bool {
+        !model.isTrusted && settings.data.activeActions.contains { $0.kind.needsPermission }
     }
 
     /// Die Einführung liegt über dem ganzen Fenster.
@@ -182,21 +206,6 @@ struct EditorView: View {
             .joined(separator: " + ")
         if settings.needsPressure { return String(localized: "Hold and press a field: \(keys)") }
         return String(localized: "Hold and touch a field: \(keys)")
-    }
-
-    private var permissionCard: some View {
-        HStack(spacing: 12) {
-            Image(systemName: "hand.raised.fill").font(.title2).foregroundStyle(.orange)
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Allow Accessibility access").font(.headline)
-                Text("Needed to hold the pointer still during gestures and to send keyboard shortcuts.")
-                    .font(.callout).foregroundStyle(.subdued)
-            }
-            Spacer()
-            Button("Allow…") { model.requestAccess() }.cardButton(prominent: true)
-        }
-        .padding(14)
-        .card(cornerRadius: 20)
     }
 
     private func updateCard(_ version: String) -> some View {

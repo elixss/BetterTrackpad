@@ -17,11 +17,15 @@ Launch apps, run shortcuts, arrange windows, control media or trigger your own c
 
 Your trackpad gets a grid with fields. Hold <kbd>⌘</kbd> and touch a field to run an action, or slide on it to change volume or brightness or to skip through media. Empty cells stay normal trackpad.
 
-To see everything first, press and hold an empty spot. The popup shows the actions that match how hard you press; slide to one and lift. Fields with a dashed outline, such as volume, start when you hold on them for 2 seconds; you can change how long, or turn the popup off, in Settings.
+To see everything first, press and hold an empty spot. The popup shows the actions that match how hard you press; slide to one and lift. Fields with a dashed outline, such as volume, start when you hold on them for half a second; you can change how long, down to none, or turn the popup off, in Settings.
 
 If you'd rather not hold a key, switch to **Rest Finger**: Rest a finger on a field until it clicks, then lift or slide.
 
 A field can have up to three actions: one for resting your finger, one for the first click and one for the second, firmer click of your trackpad. Select the field to add them. Press harder or lighter until the popup shows the one you want, then lift. This needs a Force Touch trackpad.
+
+Volume, brightness, media and the timer have one stage each. Drag them to a click stage below the grid to start them by pressing: press, ease off and slide. They end when you lift your finger.
+
+For actions that can't wait, turn on **Run instantly** for the field. It then runs the moment you touch or press it. **Settings → New Fields** decides how fields you add start out, and **Settings → Gestures** lets you turn off click stages you don't use.
 
 If your hands start gestures by accident while they rest on the trackpad, open Settings and set **Resting** to **Does Nothing**. Gestures then start with the first click. You can also set how heavy a finger has to be.
 
@@ -89,14 +93,14 @@ You need a Mac with Apple silicon and macOS 14 or later. The Liquid Glass look n
 
 1. Download `BetterTrackpad.dmg` from the [latest release](https://github.com/elixss/BetterTrackpad/releases/latest).
 2. Open it and drag Better Trackpad to Applications.
-3. Open the app. A short introduction asks for Accessibility access, the only permission it needs, and shows you the gestures. The tutorial is optional but recommended.
+3. Open the app. A short introduction shows you the gestures. Actions that press keys or move windows need one permission, Accessibility; everything else works without it. Since macOS 27.3 you add the app yourself: Privacy & Security → System & App Protection Override → + → Better Trackpad → Override System Protections. The tutorial is optional but recommended.
 
 The main window also has an interactive tutorial for building presets. It uses a practice preset, so yours stay as they are. To start either one again, click **Tutorial** in the main window, or right-click the icon in the menu bar and choose **Tutorial**.
 
 ## Good to know
 
 - **Private frameworks:** The app reads touches and sets the brightness through private Apple frameworks. A macOS update can break this, and it rules out the Mac App Store.
-- **Privacy:** What you type isn't recorded, and the app sends no data about you. Once a day it asks GitHub for the latest version, which you can turn off in Settings. An agent you connect can read your presets and settings.
+- **Privacy:** What you type isn't recorded. With **Hold Key**, the app reads the trackpad only while you hold the key, during a gesture, or while one of its windows shows your fingers. Finger positions are never stored, and the app sends no data about you. Once a day it asks GitHub for the latest version, which you can turn off in Settings. An agent you connect can read your presets and settings.
 - **Languages:** English, German, French, Spanish, Italian and Simplified Chinese. The app follows your system unless you choose a language in Settings.
 
 ## Build it yourself

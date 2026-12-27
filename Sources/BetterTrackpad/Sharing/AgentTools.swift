@@ -61,7 +61,8 @@ final class AgentTools {
                 "function": ["type": "string", "enum": GridField.Function.allCases.map(\.rawValue)],
                 "direction": ["type": "string", "enum": ["vertical", "horizontal"]],
                 "action": action, "firstClick": action, "secondClick": action,
-                "holdSeconds": ["type": "number"], "minimumGrams": ["type": "number"],
+                "startsWith": ["type": "string", "enum": stages],
+                "instant": ["type": "boolean"], "holdSeconds": ["type": "number"], "minimumGrams": ["type": "number"],
                 "firstClickGrams": ["type": "number"], "secondClickGrams": ["type": "number"],
             ] as [String: Any],
             "required": ["column", "row"], "additionalProperties": false,
@@ -85,7 +86,7 @@ final class AgentTools {
              "The grid and all fields of a preset, in the form create_preset and update_preset take.",
              ["id": presetID], required: ["id"], readOnly: true),
         tool("list_actions", "List Actions",
-             "Every kind of action a field can run, and what goes into its value.", readOnly: true),
+             "Every kind of action a field can run, what goes into its value, and which ones need the optional macOS permission.", readOnly: true),
         tool("list_apps", "List Apps", "Installed apps, for actions of the kind openApp.", readOnly: true),
         tool("list_siri_shortcuts", "List Siri Shortcuts",
              "Names of the user's Siri Shortcuts, for actions of the kind runShortcut.", readOnly: true),
@@ -112,7 +113,10 @@ final class AgentTools {
                 "type": "array", "description": "Keys to hold, for startWith key.", "minItems": 1,
                 "items": ["type": "string", "enum": ModifierKey.allCases.map(\.rawValue)],
             ],
-            "restSeconds": number("How long a finger rests before a gesture starts, for startWith rest.", AppSettings.restDurations),
+            "restSeconds": number("For startWith rest: how long to hold a click stage before it counts, also when changing stages. With resting ignored it counts from the first click.", AppSettings.delays),
+            "pressDelaySeconds": number("The same for startWith key, for click stages only. 0 is instant.", AppSettings.delays),
+            "firstClickEnabled": flag("Whether the first click runs anything. What is alone on a field moves to another stage."),
+            "secondClickEnabled": flag("Whether the second, firmer click runs anything."),
             "holdToStartSeconds": number("While the popup is open: how long to hold on volume, brightness, media, the timer or a field without an action for the current press before it starts.", AppSettings.pendingDurations),
             "excludedApps": [
                 "type": "array", "items": ["type": "string"],
@@ -127,6 +131,12 @@ final class AgentTools {
                 Array(pressureModes.keys).sorted()),
             "showAllOnEmptySpot": flag("Press and hold an empty spot to see all actions."),
             "sensitivity": number("Of volume, brightness and media.", 0.4...2),
+            "newFieldStartsWith": choice(
+                "The click stage of fields the user adds in the app. Does not affect presets you create.", stages),
+            "newFieldInstant": flag("Whether fields the user adds run the moment they are touched or pressed."),
+            "newFieldHoldSeconds": number(
+                "After how long fields the user adds run without lifting: 0.5-5, or 0 for never.",
+                0...GridField.holdDurations.upperBound),
             "haptics": flag("Haptic feedback."),
             "transparency": number("Of windows and popups.", 0...GlassTransparency.maximum),
             "mediaSkip": choice(
@@ -135,6 +145,7 @@ final class AgentTools {
         ]),
     ]
 
+    private static let stages = ["rest", "firstClick", "secondClick"]
     static let names = Set(definitions.compactMap { $0["name"] as? String })
 
     private static let restModes: [String: RestMode] = [
@@ -204,17 +215,26 @@ final class AgentTools {
             "settings": [
                 "enabled": data.isEnabled, "startWith": data.activation.rawValue,
                 "keys": data.modifiers.map(\.rawValue).sorted(), "restSeconds": data.restDuration,
+                "pressDelaySeconds": data.pressDelay, "firstClickEnabled": !data.disabledClicks.contains(1),
+                "secondClickEnabled": !data.disabledClicks.contains(2),
                 "holdToStartSeconds": data.pendingDuration, "excludedApps": data.excludedApps,
                 "resting": Self.restModes.first { $0.value == data.restMode }?.key ?? "",
                 "minimumGrams": data.minimumPressure,
                 "clickStages": Self.pressureModes.first { $0.value == data.pressureMode }?.key ?? "",
                 "showAllOnEmptySpot": data.browsesOnEmptySpot, "sensitivity": data.sensitivity,
+                "newFieldStartsWith": Self.stages[min(max(data.fieldDefaults.stage, 0), 2)],
+                "newFieldInstant": data.fieldDefaults.isInstant,
+                "newFieldHoldSeconds": data.fieldDefaults.holdDuration,
                 "haptics": data.haptics, "transparency": data.transparency, "mediaSkip": data.mediaMode.rawValue,
             ] as [String: Any],
             "trackpad": [
                 "connected": monitor.hasTrackpad, "widthMillimeters": monitor.trackpadSize.width.rounded(),
                 "heightMillimeters": monitor.trackpadSize.height.rounded(),
                 "supportsClickStages": monitor.sensesPressure,
+            ] as [String: Any],
+            "permission": [
+                "granted": AccessPermission.isGranted, "name": AccessPermission.name,
+                "note": "Optional. Only actions with needsPermission in list_actions depend on it. The user grants it in System Settings; you can't.",
             ] as [String: Any],
             "presetFolder": PresetFolder.standard.path,
         ]
@@ -224,6 +244,7 @@ final class AgentTools {
         MacroKind.selectable.map { kind in
             var entry: [String: Any] = ["kind": kind.rawValue, "title": kind.title]
             entry["value"] = PresetGuide.value(of: kind)
+            if kind.needsPermission { entry["needsPermission"] = true }
             return entry
         }
     }
@@ -352,7 +373,8 @@ final class AgentTools {
         try flag("enabled", \.isEnabled)
         try flag("haptics", \.haptics)
         try flag("showAllOnEmptySpot", \.browsesOnEmptySpot)
-        try number("restSeconds", AppSettings.restDurations, \.restDuration)
+        try number("restSeconds", AppSettings.delays, \.restDuration)
+        try number("pressDelaySeconds", AppSettings.delays, \.pressDelay)
         try number("holdToStartSeconds", AppSettings.pendingDurations, \.pendingDuration)
         try number("minimumGrams", AppSettings.pressures, \.minimumPressure)
         try number("sensitivity", 0.4...2, \.sensitivity)
@@ -361,6 +383,22 @@ final class AgentTools {
         try choice("mediaSkip", names(MediaMode.self), \.mediaMode)
         try choice("resting", Self.restModes, \.restMode)
         try choice("clickStages", Self.pressureModes, \.pressureMode)
+        for (stage, key) in [(1, "firstClickEnabled"), (2, "secondClickEnabled")] {
+            guard let value = arguments[key] else { continue }
+            guard let isOn = value as? Bool else { throw Problem("“\(key)” must be true or false.") }
+            if isOn { data.disabledClicks.remove(stage) } else { data.disabledClicks.insert(stage) }
+        }
+        try flag("newFieldInstant", \.fieldDefaults.isInstant)
+        try number("newFieldHoldSeconds", 0...GridField.holdDurations.upperBound, \.fieldDefaults.holdDuration)
+        let hold = data.fieldDefaults.holdDuration
+        guard hold == 0 || GridField.holdDurations.contains(hold) else {
+            throw Problem("“newFieldHoldSeconds” must be 0 or between 0.5 and 5.")
+        }
+        try choice(
+            "newFieldStartsWith", Dictionary(uniqueKeysWithValues: zip(Self.stages, 0...)), \.fieldDefaults.stage)
+        guard data.disabledClicks.count < 2 || !data.startsWithClick else {
+            throw Problem("At least one of resting, the first click and the second click must stay on.")
+        }
         if let value = arguments["keys"] {
             let keys = (value as? [String])?.map(ModifierKey.init(rawValue:)) ?? []
             guard !keys.isEmpty, !keys.contains(nil) else {

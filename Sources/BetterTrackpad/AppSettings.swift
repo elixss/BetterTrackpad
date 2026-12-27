@@ -63,6 +63,17 @@ enum RestMode: String, Codable {
     case ignored
 }
 
+/// Womit neue Felder beginnen.
+struct FieldDefaults: Codable, Equatable {
+    /// 0 ist das Auflegen, 1 und 2 sind die Klicks.
+    var stage = 1
+    /// Wie `GridField.holdDuration`.
+    var holdDuration = 3.0
+    var isInstant = false
+    /// Nur mit `PressureMode.grams`. `nil` heißt: wie in den Einstellungen.
+    var minimumPressure: Double?
+}
+
 struct SettingsData: Codable, Equatable {
     var isEnabled = true
     var modifiers: Set<ModifierKey> = [.command]
@@ -80,6 +91,11 @@ struct SettingsData: Codable, Equatable {
     var browsesOnEmptySpot = true
     /// Sekunden, bis ein Regler oder ein Feld ohne passende Stufe beginnt, zu dem man geschoben hat.
     var pendingDuration = GestureEngine.standardPendingDuration
+    /// Mit Haltetaste, siehe `delay`. 0 heißt sofort.
+    var pressDelay = 0.0
+    /// Ausgeschaltete Klicks, 1 und 2. Das Auflegen schaltet `restMode` aus.
+    var disabledClicks: Set<Int> = []
+    var fieldDefaults = FieldDefaults()
     /// Bundle-IDs der Apps, in denen Gesten und Preset-Kürzel nichts tun.
     var excludedApps: [String] = []
     var showsInDock = true
@@ -94,15 +110,51 @@ struct SettingsData: Codable, Equatable {
     /// Je Preset ein Kürzel, das in jeder App gilt.
     var presetShortcuts: [String: KeyShortcut] = [:]
 
+    /// So lange muss man eine Stufe halten, bis sie gilt. Ohne Haltetaste schützt das auch vor
+    /// Versehen, deshalb hat jeder Modus seinen eigenen Wert.
+    var delay: Double {
+        get { activation == .rest ? restDuration : pressDelay }
+        set { if activation == .rest { restDuration = newValue } else { pressDelay = newValue } }
+    }
+
+    /// Unter 0,3 s. Im Gramm-Modus gibt es kein Auflegen, das sich
+    /// ausschalten ließe.
+    var hasShortRest: Bool {
+        activation == .rest && restMode != .ignored && pressureMode != .grams && restDuration < 0.295
+    }
+
     var startsWithClick: Bool { restMode == .ignored && pressureMode != .grams }
+
+    /// Die Stufen, die in den Einstellungen an sind.
+    var enabledStages: Set<Int> {
+        let enabled = Set(0...GridField.maximumLevels)
+            .subtracting(disabledClicks).subtracting(startsWithClick ? [0] : [])
+        return enabled.isEmpty ? [1] : enabled
+    }
+
+    /// Schaltet eine Stufe ein oder aus. Eine muss bleiben.
+    mutating func setStage(_ stage: Int, isOn: Bool) {
+        guard isOn || enabledStages != [stage] else { return }
+        if stage == 0 {
+            restMode = isOn ? .starts : .ignored
+        } else if isOn {
+            disabledClicks.remove(stage)
+        } else {
+            disabledClicks.insert(stage)
+        }
+    }
 
     /// Das Raster, wie es gerade gilt: ohne weitere Aktionen, wenn die ausgeschaltet sind.
     var activeGrid: GridLayout {
         var grid = grid
+        if pressureMode != .off, enabledStages.count <= GridField.maximumLevels {
+            grid.fields = grid.fields.map { $0.limited(to: enabledStages, grams: minimumPressure) }
+        }
         if pressureMode == .off {
             for index in grid.fields.indices {
                 grid.fields[index].action = grid.fields[index].mainAction
                 grid.fields[index].levels = []
+                grid.fields[index].stage = 0
             }
         }
         return grid
@@ -112,7 +164,8 @@ struct SettingsData: Codable, Equatable {
     func thresholds(of field: GridField) -> [Double] {
         switch pressureMode {
         case .off: return [0]
-        case .clicks: return (0...field.activeLevels.count).map(Double.init)
+        case .clicks:
+            return (0...(field.function == .action ? field.activeLevels.count : field.stage)).map(Double.init)
         case .grams: return field.thresholds(grams: minimumPressure)
         }
     }
@@ -138,6 +191,9 @@ extension SettingsData {
         try read(.activation, into: &activation)
         try read(.restDuration, into: &restDuration)
         try read(.pendingDuration, into: &pendingDuration)
+        try read(.pressDelay, into: &pressDelay)
+        try read(.disabledClicks, into: &disabledClicks)
+        try read(.fieldDefaults, into: &fieldDefaults)
         try read(.pressureMode, into: &pressureMode)
         try read(.restMode, into: &restMode)
         try read(.minimumPressure, into: &minimumPressure)
@@ -159,8 +215,8 @@ extension SettingsData {
 
 @MainActor
 final class AppSettings: ObservableObject {
-    static let restDurations = 0.2...1.5
-    static let pendingDurations = 0.5...5
+    static let delays = 0.0...1.5
+    static let pendingDurations = 0.0...5
     /// Endet unter der Kraft eines festen Klicks, sonst käme der Klick der Geste zuvor.
     static let pressures = 0.0...100
     private static let key = "settings"
@@ -208,7 +264,7 @@ final class AppSettings: ObservableObject {
 
     var engineConfig: EngineConfig {
         EngineConfig(
-            grid: data.grid.zones(thresholds: data.thresholds), choices: ChoiceGrid(count: data.allPresets.count),
+            grid: data.activeGrid.zones(thresholds: data.thresholds), choices: ChoiceGrid(count: data.allPresets.count),
             sensitivity: data.sensitivity, activation: data.activation, restDuration: data.restDuration,
             browsePressure: data.browsesOnEmptySpot
                 ? data.pressureMode == .grams
@@ -216,7 +272,8 @@ final class AppSettings: ObservableObject {
                 : nil,
             minimumWeight: data.restMode == .startsWithWeight && data.pressureMode != .grams
                 ? data.minimumPressure : 0,
-            startsWithClick: data.startsWithClick, pendingDuration: data.pendingDuration)
+            startsWithClick: data.startsWithClick, pendingDuration: data.pendingDuration,
+            pressDelay: data.delay, allowsClicks: data.pressureMode != .grams)
     }
 
     /// Was auf diesem Trackpad geht.
@@ -277,6 +334,15 @@ final class AppSettings: ObservableObject {
         var field = GridField(area: area)
         // Regler laufen entlang der langen Seite.
         field.isHorizontal = area.columns > area.rows
+        let defaults = data.fieldDefaults
+        field.holdDuration = defaults.holdDuration
+        field.isInstant = defaults.isInstant
+        if data.pressureMode == .grams { field.minimumPressure = defaults.minimumPressure }
+        if pressureMode != .off, defaults.stage > 0 {
+            let action = field.action
+            field.setAction(action, at: defaults.stage, grams: data.minimumPressure)
+            field.action = MacroAction(kind: .nothing)
+        }
         data.grid.fields.append(field)
         return field.id
     }

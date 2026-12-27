@@ -2,6 +2,30 @@
 
 `scripts/release.sh` publishes the section of a version as its release notes.
 
+## 1.3.0
+
+### New
+
+- **Press to slide:** Volume, brightness, media and the timer can now start with a click. Press the field, ease off and keep sliding. It ends when you lift your finger.
+- **One delay for everything:** Choose how long you hold a click stage before it counts, or turn the delay off. It works the same everywhere on the trackpad and also applies when you change stages.
+- **Run instantly:** Fields can run the moment you touch or press them, like a key.
+- **Turn off click stages:** Don't need resting, the first or the second click? Switch them off in Settings.
+- **Defaults for new fields:** Choose the click stage, timing and pressure that new fields start with. They now start with the first click.
+- **The permission is optional:** Volume, brightness, media, the timer, apps, Siri Shortcuts and Quick Note work without it. The app marks actions that need it and shows what it does with the permission and what it never does. All data stays on your Mac.
+
+### Improved
+
+- **Hold Key** only reads the trackpad while you hold the key, during a gesture, or while one of the app's windows shows your fingers.
+- **Quick Note** always opens a new note instead of the last one.
+- **Hold to Start** can be much shorter, down to none. New installations use 0.5 instead of 2 seconds.
+- **Agents (alpha)** can set the new delay, click stages and field defaults, and see which actions need the permission.
+
+### Fixed
+
+- **Allow…** did nothing in macOS 27.3, because macOS no longer asks by itself. The button now opens the right page in System Settings.
+- Pressing straight through to the second click was sometimes missed.
+- With the key held, the click that starts a gesture no longer reaches the app below.
+
 ## 1.2.1
 
 ### Fixed

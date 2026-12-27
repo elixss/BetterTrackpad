@@ -5,6 +5,7 @@ import UniformTypeIdentifiers
 
 /// Alle Funktionen, nach Kategorie sortiert.
 private struct MacroKindPicker: View {
+    @Environment(\.showAccessInfo) private var showAccessInfo
     var select: (MacroKind) -> Void
 
     var body: some View {
@@ -12,6 +13,7 @@ private struct MacroKindPicker: View {
             Menu(category.title) {
                 ForEach(category.kinds) { kind in
                     Button { select(kind) } label: { Label(kind.title, systemImage: kind.symbol) }
+                        .badge(showAccessInfo != nil && kind.needsPermission ? Text("Needs permission") : nil)
                 }
             }
         }
@@ -39,6 +41,7 @@ struct MacroRow: View {
     @Binding var macro: MacroAction
     var presets: [GridPreset]
     var test: () -> Void
+    @Environment(\.showAccessInfo) private var showAccessInfo
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -55,6 +58,10 @@ struct MacroRow: View {
                 Button("Test", action: test).controlSize(.small)
             }
             parameterField
+            if let showAccessInfo, macro.kind.needsPermission {
+                Button(action: showAccessInfo) { Label("Needs permission", systemImage: "hand.raised.fill") }
+                    .buttonStyle(.plain).font(.caption).foregroundStyle(.orange)
+            }
         }
         .padding(10)
         .frame(maxWidth: .infinity, alignment: .leading)

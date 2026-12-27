@@ -183,24 +183,50 @@ final class PressureTests: XCTestCase {
         XCTAssertEqual(stages(&estimator, 400, for: 0.1, clicked: false).last, 0)
         // Von einer anderen App ist nur der erste Klick bekannt.
         _ = stages(&estimator, 400, for: 0.01)
-        estimator.report(1, isOwned: false)
+        estimator.report(1, isOwned: false, time: time)
         XCTAssertEqual(stages(&estimator, 400, for: 0.05).last, 2)
     }
 
     func testOnlyReportedStagesCountWhenComplete() {
         var estimator = ClickStageEstimator()
-        for _ in 0..<12 {
+        for _ in 0..<4 {
             _ = stages(&estimator, 125, for: 0.05)
-            estimator.report(1, isOwned: true)
-            XCTAssertEqual(stages(&estimator, 500, for: 0.2).last, 1, "Ohne Meldung kein zweiter Klick")
+            estimator.report(1, isOwned: true, time: time)
+            XCTAssertEqual(stages(&estimator, 330, for: 0.2).last, 1, "Ohne Meldung kein zweiter Klick")
             _ = stages(&estimator, 260, for: 0.05)
-            estimator.report(2, isOwned: true)
+            estimator.report(2, isOwned: true, time: time)
             XCTAssertEqual(stages(&estimator, 230, for: 0.05).last, 2)
+            estimator.report(1, isOwned: true, time: time)
+            XCTAssertEqual(stages(&estimator, 230, for: 0.05).last, 1)
             _ = stages(&estimator, 0, for: 0.02, clicked: false)
         }
-        XCTAssertEqual(estimator.deepClick, 260, accuracy: 2)
+        XCTAssertEqual(estimator.deepClick, 260)
         XCTAssertEqual(stages(&estimator, 270, for: 0.05).last, 2, "Jetzt auch ohne Meldung")
         XCTAssertEqual(ClickStageEstimator(deepClick: 0).deepClick, ClickStageEstimator.typicalDeepClick)
+    }
+
+    func testMissingReportIsReplacedByWeight() {
+        var estimator = ClickStageEstimator()
+        _ = stages(&estimator, 125, for: 0.05)
+        estimator.report(1, isOwned: true, time: time)
+        XCTAssertEqual(stages(&estimator, 500, for: 0.1).last, 1, "Die Meldung kann noch kommen")
+        XCTAssertEqual(stages(&estimator, 500, for: 0.1).last, 2)
+        XCTAssertEqual(stages(&estimator, 200, for: 0.05).last, 1)
+    }
+
+    /// Früher stieg der Wert dabei mit jedem schnellen Druck, bis der zweite Klick oft fehlte.
+    func testLateReportsDoNotRaiseSecondClick() {
+        var estimator = ClickStageEstimator()
+        for _ in 0..<20 {
+            _ = stages(&estimator, 125, for: 0.05)
+            estimator.report(1, isOwned: true, time: time)
+            _ = stages(&estimator, 300, for: 0.01)
+            let click = time
+            _ = stages(&estimator, 550, for: 0.05)
+            estimator.report(2, isOwned: true, time: click)
+            _ = stages(&estimator, 0, for: 0.02, clicked: false)
+        }
+        XCTAssertEqual(estimator.deepClick, 300)
     }
 
     // MARK: - Leere Stufen
@@ -319,20 +345,233 @@ final class PressureTests: XCTestCase {
 
     func testQuickClickStaysNormalWhenClickStarts() {
         var engine = clickStart(.rest)
+        engine.config.pressDelay = 0.3
         XCTAssertEqual(hold(&engine, 0, for: 0.1) + hold(&engine, 1, for: 0.1, busy: true) + lift(&engine), [])
         // Gleich durchgedrückt und gehalten beginnt trotzdem.
         XCTAssertEqual(hold(&engine, 1, for: 0.4, busy: true), [.actionBegan(0), .actionPressed(level: 1)])
     }
 
-    func testClickStartsSlider() {
+    private func press(
+        _ engine: inout GestureEngine, _ stage: Double, for duration: Double = 0.01, x: Double = 0.1, weight: Double? = nil
+    ) -> [GestureEvent] {
+        (0..<Int((duration * 100).rounded())).flatMap { _ in
+            time += 0.01
+            return engine.process(
+                touches: [Touch(id: 1, x: x, y: 0.9, pressure: stage, weight: weight ?? [30, 130, 400][Int(stage)])],
+                time: time, modifierHeld: { false }, isBusy: { stage > 0 })
+        }
+    }
+
+    private func delayed(_ delay: Double, levels: [Double], startsWithClick: Bool) -> GestureEngine {
+        var engine = engine(.rest, 0, levels: levels)
+        engine.config.allowsClicks = true
+        engine.config.startsWithClick = startsWithClick
+        engine.config.restDuration = delay
+        engine.config.pressDelay = delay
+        return engine
+    }
+
+    func testDelayCountsFromFirstStageThatIsOn() {
+        for levels in [[], [1, 2]] as [[Double]] {
+            // Ab dem Auflegen, auch wenn man gleich drückt.
+            var engine = delayed(0.3, levels: levels, startsWithClick: false)
+            XCTAssertEqual(press(&engine, 0, for: 0.1) + press(&engine, 1, for: 0.19), [], "\(levels)")
+            XCTAssertEqual(press(&engine, 1, for: 0.03).first, .actionBegan(0))
+            XCTAssertEqual(lift(&engine).last, .actionCommitted(0))
+            // Ab dem ersten Klick.
+            engine = delayed(0.3, levels: levels, startsWithClick: true)
+            XCTAssertEqual(press(&engine, 0, for: 0.1) + press(&engine, 1, for: 0.29), [])
+            XCTAssertEqual(press(&engine, 1, for: 0.03).first, .actionBegan(0))
+            XCTAssertEqual(lift(&engine).last, .actionCommitted(0))
+            // Lag der Finger vorher schon, genauso.
+            XCTAssertEqual(press(&engine, 0, for: 0.5) + press(&engine, 1, for: 0.29), [.clickExpected])
+            XCTAssertEqual(press(&engine, 1, for: 0.03).first, .actionBegan(0))
+            lift(&engine)
+            // Ein kurzer Klick bleibt ein gewöhnlicher und wird nicht abgefangen.
+            XCTAssertEqual(press(&engine, 0, for: 0.05) + press(&engine, 1, for: 0.1) + lift(&engine), [])
+        }
+    }
+
+    func testDelayAppliesToChangingStages() {
+        var engine = delayed(0.3, levels: [1, 2], startsWithClick: true)
+        _ = press(&engine, 1, for: 0.33)
+        XCTAssertEqual(press(&engine, 2, for: 0.3), [])
+        XCTAssertEqual(press(&engine, 2, for: 0.02), [.actionPressed(level: 2)])
+        // Kurz fester gedrückt zählt nicht, kurz lockerer gelassen auch nicht.
+        XCTAssertEqual(press(&engine, 1, for: 0.2) + press(&engine, 2, for: 0.1), [])
+        XCTAssertEqual(press(&engine, 1, for: 0.6), [.actionPressed(level: 1)])
+        XCTAssertEqual(press(&engine, 2, for: 0.2) + lift(&engine), [.actionCommitted(0)])
+        // Wer gleich ganz durchdrückt, wartet nur einmal.
+        XCTAssertEqual(press(&engine, 0, for: 0.05) + press(&engine, 1, for: 0.05) + press(&engine, 2, for: 0.24), [])
+        XCTAssertEqual(press(&engine, 2, for: 0.04), [.actionBegan(0), .actionPressed(level: 2)])
+    }
+
+    func testWithoutDelayClickStartsAtOnceAndIsCaught() {
+        var engine = delayed(0, levels: [1, 2], startsWithClick: true)
+        XCTAssertEqual(press(&engine, 0), [])
+        XCTAssertEqual(press(&engine, 0, weight: 80).filter { $0 != .clickExpected }, [])
+        XCTAssertEqual(press(&engine, 1).last, .actionBegan(0))
+        XCTAssertEqual(press(&engine, 2).last, .actionPressed(level: 2))
+        XCTAssertEqual(lift(&engine), [.actionCommitted(0)])
+        // Erst den Zeiger bewegt und dann geklickt.
+        _ = press(&engine, 0)
+        _ = press(&engine, 0, x: 0.15)
+        XCTAssertEqual(press(&engine, 1, x: 0.15) + lift(&engine), [])
+    }
+
+    func testPressingThroughForgivesRolling() {
+        for (level, expected) in [(1.0, []), (2, [.actionBegan(0), .actionPressed(level: 2), .actionCommitted(0)])] as [(Double, [GestureEvent])] {
+            var engine = clickStart(.rest, levels: [1, 2])
+            engine.config.pressDelay = 0.05
+            let shifted = 0.1 + 2 / engine.size.width
+            XCTAssertEqual(hold(&engine, 0, for: 0.05) + hold(&engine, 1, for: 0.02), [])
+            XCTAssertEqual(hold(&engine, level, for: 0.1, x: shifted) + lift(&engine), expected)
+        }
+    }
+
+    func testPressingThroughWorksAfterLongRest() {
+        for activation in Activation.allCases {
+            var engine = clickStart(activation, levels: [1, 2])
+            XCTAssertEqual(hold(&engine, 0, for: 4), [.clickExpected, .clickDismissed], "\(activation)")
+            XCTAssertEqual(hold(&engine, 1, for: 0.1), [])
+            XCTAssertEqual(hold(&engine, 2, for: 0.1) + lift(&engine), [.actionBegan(0), .actionPressed(level: 2), .actionCommitted(0)])
+            // Ohne Aktion auf dem zweiten Klick bleibt er der App darunter.
+            engine.config.grid[0].emptyLevels = [2]
+            _ = hold(&engine, 0, for: 4)
+            XCTAssertEqual(hold(&engine, 2, for: 0.2) + lift(&engine), [])
+        }
+    }
+
+    func testClickStartsSliderAtOnce() {
         var engine = clickStart(.rest)
         XCTAssertEqual(hold(&engine, 0, for: 0.4, x: 0.95, y: 0.3), [.clickExpected])
-        XCTAssertEqual(hold(&engine, 1, for: 0.05, x: 0.95, y: 0.3), [.armed])
-        XCTAssertEqual(hold(&engine, 1, for: 0.01, x: 0.95, y: 0.35, busy: true), [.sliderBegan(.volume)])
-        guard case .sliderEnded? = lift(&engine).first else { return XCTFail("Kein Ende") }
-        // Geklickt, aber nicht geschoben.
-        _ = hold(&engine, 0, for: 0.4, x: 0.95, y: 0.3)
-        XCTAssertEqual(hold(&engine, 1, for: 0.05, x: 0.95, y: 0.3) + lift(&engine), [.armed, .clickDismissed])
+        XCTAssertEqual(hold(&engine, 1, for: 0.05, x: 0.95, y: 0.3), [.sliderBegan(.volume)])
+        XCTAssertEqual(lift(&engine), [.sliderEnded(.volume, travel: 0)])
+    }
+
+    // MARK: - Regler auf einer Klickstufe
+
+    private func pressedSlider(_ activation: Activation, stage: Int) -> GestureEngine {
+        var engine = engine(activation, 0)
+        engine.config.grid[1].levels = (1...stage).map(Double.init)
+        engine.config.grid[1].emptyLevels = Set(0..<stage)
+        return engine
+    }
+
+    func testPressedSliderKeepsGoingUntilLifted() {
+        for activation in Activation.allCases {
+            for stage in 1...2 {
+                var engine = pressedSlider(activation, stage: stage)
+                XCTAssertEqual(hold(&engine, 0, for: 0.5, x: 0.95, y: 0.3), [.clickExpected], "\(activation) \(stage)")
+                if stage == 2 { XCTAssertEqual(hold(&engine, 1, for: 0.2, x: 0.95, y: 0.3), []) }
+                XCTAssertEqual(hold(&engine, Double(stage), for: 0.01, x: 0.95, y: 0.3), [.sliderBegan(.volume)])
+                // Locker lassen verrutscht etwas, das ändert noch nichts.
+                XCTAssertEqual(hold(&engine, 0, for: 0.5, x: 0.95, y: 0.31), [])
+                XCTAssertEqual(hold(&engine, 0, for: 0.01, x: 0.95, y: 0.33), [])
+                guard case .sliderChanged(.volume, let travel)? = hold(&engine, 0, for: 0.01, x: 0.95, y: 0.53).first
+                else { return XCTFail("Kein Wert") }
+                XCTAssertEqual(travel, 0.25, accuracy: 0.001)
+                // Auch ohne Taste und nach langer Pause endet er erst beim Abheben.
+                time += 5
+                XCTAssertEqual(engine.process(
+                    touches: [Touch(id: 1, x: 0.95, y: 0.53)], time: time, modifierHeld: { activation == .rest }), [])
+                XCTAssertEqual(lift(&engine).count, 1)
+            }
+        }
+    }
+
+    func testPressingHardAtOnceStartsSlider() {
+        for activation in Activation.allCases {
+            var engine = pressedSlider(activation, stage: 2)
+            _ = hold(&engine, 0, for: 0.02, x: 0.95, y: 0.3)
+            _ = hold(&engine, 1, for: 0.03, x: 0.95, y: 0.3)
+            XCTAssertEqual(hold(&engine, 2, for: 0.01, x: 0.95, y: 0.3), [.sliderBegan(.volume)], "\(activation)")
+        }
+    }
+
+    func testPressDelay() {
+        var engine = pressedSlider(.key, stage: 1)
+        engine.config.pressDelay = 0.3
+        _ = hold(&engine, 0, for: 0.2, x: 0.95, y: 0.3)
+        XCTAssertEqual(hold(&engine, 1, for: 0.29, x: 0.95, y: 0.3), [])
+        XCTAssertEqual(hold(&engine, 1, for: 0.03, x: 0.95, y: 0.3), [.sliderBegan(.volume)])
+        // Zwischendurch losgelassen: von vorn.
+        lift(&engine)
+        _ = hold(&engine, 0, for: 0.2, x: 0.95, y: 0.3)
+        _ = hold(&engine, 1, for: 0.2, x: 0.95, y: 0.3)
+        _ = hold(&engine, 0, for: 0.02, x: 0.95, y: 0.3)
+        XCTAssertEqual(hold(&engine, 1, for: 0.2, x: 0.95, y: 0.3), [])
+    }
+
+    func testPressedTimerStartsAtOnce() {
+        var engine = pressedSlider(.key, stage: 1)
+        engine.config.grid[1].kind = .timer
+        _ = hold(&engine, 0, for: 0.1, x: 0.95, y: 0.3)
+        XCTAssertEqual(hold(&engine, 1, for: 0.02, x: 0.95, y: 0.3), [.timerBegan])
+    }
+
+    // MARK: - Sofort
+
+    func testInstantActionRunsOnTouch() {
+        for activation in Activation.allCases {
+            var engine = engine(activation, 0)
+            engine.config.grid[0].isInstant = true
+            XCTAssertEqual(hold(&engine, 0, for: 0.06), [.actionTriggered(0, level: 0)], "\(activation)")
+            XCTAssertEqual(hold(&engine, 0, for: 3), [], "Nur einmal")
+            XCTAssertEqual(lift(&engine), [.actionReleased])
+            // Zwei Finger zum Scrollen, der zweite etwas später.
+            _ = hold(&engine, 0, for: 0.02)
+            time += 0.01
+            XCTAssertEqual(engine.process(
+                touches: [Touch(id: 1, x: 0.1, y: 0.9), Touch(id: 2, x: 0.5, y: 0.5)], time: time,
+                modifierHeld: { true }), [])
+            lift(&engine)
+        }
+    }
+
+    func testInstantActionRunsWithTheClickItWaitsFor() {
+        for activation in Activation.allCases {
+            for stage in 1...2 {
+                var engine = engine(activation, 0, levels: (1...stage).map(Double.init))
+                engine.config.grid[0].emptyLevels = Set(0..<stage)
+                engine.config.grid[0].isInstant = true
+                _ = hold(&engine, 0, for: 0.02)
+                if stage == 2 { XCTAssertEqual(hold(&engine, 1, for: 0.03).filter { $0 != .clickExpected }, []) }
+                XCTAssertEqual(
+                    hold(&engine, Double(stage), for: 0.01), [.actionTriggered(0, level: stage)], "\(activation) \(stage)")
+            }
+        }
+    }
+
+    func testInstantAppliesToFirmestOfSeveral() {
+        var engine = engine(.key, 0, levels: [1])
+        engine.config.grid[0].isInstant = true
+        XCTAssertEqual(hold(&engine, 0, for: 0.2) + lift(&engine), [.actionBegan(0), .actionCommitted(0)])
+        XCTAssertEqual(hold(&engine, 0, for: 0.2), [.actionBegan(0)])
+        XCTAssertEqual(hold(&engine, 1, for: 0.01), [.actionTriggered(0, level: 1)])
+        XCTAssertEqual(lift(&engine), [.actionReleased])
+    }
+
+    func testTypingPreventsInstantAction() {
+        var engine = engine(.rest, 0)
+        engine.config.grid[0].isInstant = true
+        for _ in 0..<20 {
+            time += 0.01
+            XCTAssertEqual(engine.process(
+                touches: [Touch(id: 1, x: 0.1, y: 0.9)], time: time, modifierHeld: { true }, isTyping: { true }), [])
+        }
+    }
+
+    func testInstantSliderNeedsNoMovement() {
+        var engine = engine(.key, 0)
+        engine.config.grid[1].isInstant = true
+        XCTAssertEqual(hold(&engine, 0, for: 0.06, x: 0.95, y: 0.3), [.sliderBegan(.volume)])
+    }
+
+    /// Mit Taste wird der Klick abgefangen, bevor er die App darunter trifft.
+    func testClickIsExpectedAtOnceWithKey() {
+        var engine = pressedSlider(.key, stage: 1)
+        XCTAssertEqual(hold(&engine, 0, for: 0.02, x: 0.95, y: 0.3), [.clickExpected])
     }
 
     func testSecondFingerOrTypingDismissesExpectedClick() {
@@ -462,6 +701,7 @@ final class PressureTests: XCTestCase {
     func testStayingOnSliderStartsIt() {
         for activation in Activation.allCases {
             var engine = engine(activation, 0)
+            engine.config.pendingDuration = 2
             _ = hold(&engine, 0, for: 0.4)
             XCTAssertEqual(
                 hold(&engine, 0, for: 1.9, x: 0.95, y: 0.5), [.actionChanged(nil), .actionPending(1)], "\(activation)")
@@ -476,6 +716,7 @@ final class PressureTests: XCTestCase {
 
     func testPassingOverSliderShowsNothing() {
         var engine = engine(.key, 0)
+        engine.config.pendingDuration = 2
         _ = hold(&engine, 0, for: 0.4)
         XCTAssertEqual(hold(&engine, 0, for: 0.08, x: 0.95, y: 0.5), [.actionChanged(nil)])
         XCTAssertEqual(hold(&engine, 0, for: 0.1), [.actionChanged(0)])
@@ -484,6 +725,13 @@ final class PressureTests: XCTestCase {
         XCTAssertEqual(hold(&engine, 0, for: 0.05, x: 0.95, y: 0.7), [.actionPending(nil)])
         XCTAssertEqual(hold(&engine, 0, for: 1.9, x: 0.95, y: 0.7), [.actionPending(1)])
         XCTAssertEqual(lift(&engine), [.actionCancelled])
+    }
+
+    func testWithoutPendingDurationSliderStartsAtOnce() {
+        var engine = engine(.key, 0)
+        engine.config.pendingDuration = 0
+        _ = hold(&engine, 0, for: 0.4)
+        XCTAssertEqual(hold(&engine, 0, for: 0.05, x: 0.95, y: 0.5), [.actionChanged(nil), .sliderBegan(.volume)])
     }
 
     func testStayingOnFieldWithoutLevelRunsItsAction() {

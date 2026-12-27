@@ -1,7 +1,8 @@
 import ApplicationServices
 
 /// Hält während einer Geste und ihrer Aktion den Mauszeiger fest und schluckt Klicks.
-/// Der Event-Tap ist nur so lange eingeschaltet.
+/// Der Event-Tap ist nur so lange eingeschaltet. Ohne das Recht dafür gibt es keinen, dann
+/// setzt ein Zeitgeber den Zeiger zurück, und nur `ClickShield` fängt Klicks ab.
 final class PointerGuard {
     /// Klicks gehen an `ClickShield`, das sie auswertet.
     var passesClicks = false
@@ -9,22 +10,33 @@ final class PointerGuard {
     private var source: CFRunLoopSource?
     private var anchor = CGPoint.zero
     private var engaged = false
+    var isEngaged: Bool { engaged }
+    private var holdTimer: Timer?
     private var swallowedButtons: Set<Int64> = []
 
     func engage() {
-        guard !engaged, AXIsProcessTrusted() else { return }
-        if tap == nil { createTap() }
-        guard let tap else { return }
+        guard !engaged else { return }
+        if tap == nil, AXIsProcessTrusted() { createTap() }
         engaged = true
         swallowedButtons = []
         anchor = CGEvent(source: nil)?.location ?? .zero
         CGAssociateMouseAndMouseCursorPosition(0)
-        CGEvent.tapEnable(tap: tap, enable: true)
+        if let tap { return CGEvent.tapEnable(tap: tap, enable: true) }
+        let timer = Timer(timeInterval: 1.0 / 120, repeats: true) { [weak self] _ in self?.hold() }
+        RunLoop.main.add(timer, forMode: .common)
+        holdTimer = timer
+    }
+
+    private func hold() {
+        guard engaged, let location = CGEvent(source: nil)?.location, location != anchor else { return }
+        CGWarpMouseCursorPosition(anchor)
     }
 
     func release() {
         guard engaged else { return }
         engaged = false
+        holdTimer?.invalidate()
+        holdTimer = nil
         CGWarpMouseCursorPosition(anchor)
         CGAssociateMouseAndMouseCursorPosition(1)
         if let tap { CGEvent.tapEnable(tap: tap, enable: false) }

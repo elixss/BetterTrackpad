@@ -29,6 +29,9 @@ struct PresetDocument: Codable, Equatable {
         var minimumGrams: Double?
         var firstClickGrams: Double?
         var secondClickGrams: Double?
+        var instant: Bool?
+        /// Nur Regler und Timer: `rest`, `firstClick` oder `secondClick`.
+        var startsWith: String?
     }
 
     var format: String?
@@ -120,6 +123,8 @@ extension PresetDocument {
 }
 
 private extension PresetDocument.Field {
+    static let stages = ["rest", "firstClick", "secondClick"]
+
     @MainActor
     init(_ field: GridField) {
         let isAction = field.function == .action
@@ -136,7 +141,9 @@ private extension PresetDocument.Field {
             action: isAction ? action(field.action) : nil,
             firstClick: level(0).flatMap { action($0.action) }, secondClick: level(1).flatMap { action($0.action) },
             holdSeconds: isAction ? field.holdDuration : nil, minimumGrams: field.minimumPressure,
-            firstClickGrams: level(0)?.pressure, secondClickGrams: level(1)?.pressure)
+            firstClickGrams: level(0)?.pressure, secondClickGrams: level(1)?.pressure,
+            instant: field.isInstant ? true : nil,
+            startsWith: isAction || field.stage == 0 ? nil : Self.stages[field.stage])
     }
 }
 
@@ -204,6 +211,16 @@ private extension PresetDocument.Field {
                 throw Problem("“minimumGrams” must be between 0 and 100.")
             }
             field.minimumPressure = minimumGrams
+        }
+        field.isInstant = instant ?? false
+        if let startsWith {
+            guard function != .action else {
+                throw Problem("“startsWith” is only for volume, brightness, media and timer. Use “firstClick” or “secondClick” instead.")
+            }
+            guard let stage = Self.stages.firstIndex(of: startsWith) else {
+                throw Problem("“startsWith” must be one of: \(Self.stages.joined(separator: ", ")).")
+            }
+            field.stage = stage
         }
         guard function == .action else {
             guard action == nil, firstClick == nil, secondClick == nil else {

@@ -141,6 +141,13 @@ private struct FieldTile: View {
                 if field.function.slider != nil {
                     Image(systemName: field.isHorizontal ? "arrow.left.and.right" : "arrow.up.and.down")
                         .font(.system(size: 10, weight: .bold)).opacity(0.6)
+                }
+                if showsLevels, field.function != .action, field.stage > 0 {
+                    // Die Farbe der Stufe, auf der er beginnt, wie bei den Aktionen.
+                    Capsule().fill(Color(nsColor: PressureMeter.colors[field.stage])).frame(width: 17, height: 2.5)
+                }
+                if field.function.slider != nil {
+                    EmptyView()
                 } else {
                     Text(hasLevels ? field.activeActions[current].title : field.title)
                         .font(.system(size: 10, weight: .medium))

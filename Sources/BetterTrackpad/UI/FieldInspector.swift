@@ -272,7 +272,14 @@ private struct FieldEditor: View {
         HStack {
             Text("Function").font(.headline)
             Spacer()
-            Picker("Function", selection: $field.function) {
+            Picker("Function", selection: Binding(
+                get: { field.function },
+                set: { new in
+                    withAnimation(.spring(duration: 0.25)) {
+                        field.change(to: new, grams: settings.data.minimumPressure)
+                        stage = field.occupiedStages.first ?? 0
+                    }
+                })) {
                 ForEach(GridField.Function.allCases) { function in
                     Label(function.title, systemImage: function.symbol).tag(function)
                 }
@@ -351,15 +358,47 @@ private struct FieldEditor: View {
             .pickerStyle(.segmented)
             .labelsHidden()
         }
+        if field.function != .action { instantOption }
         if field.function == .media { mediaOptions }
         if settings.pressureMode != .off { deleteAction }
         fieldButtons
     }
 
+    /// Bei mehreren Aktionen gilt es für die festeste, sonst käme man nie bis dorthin.
+    @ViewBuilder
+    private var instantOption: some View {
+        let isAction = field.function == .action
+        if !isAction || settings.pressureMode == .off || shown == field.usedStages.last {
+            VStack(alignment: .leading, spacing: 8) {
+                Toggle(isAction ? "Run instantly" : "Start instantly", isOn: $field.isInstant)
+                    .toggleStyle(.checkbox)
+                if field.isInstant {
+                    let isTouch = (field.occupiedStages.first ?? 0) == 0 && !settings.data.startsWithClick
+                    Text(settings.data.activation == .rest && isTouch
+                        ? "Reacts the moment a finger lands here, even if you only want to move the pointer."
+                        : "Reacts the moment you touch or press, without a delay and without lifting.")
+                        .font(.caption)
+                        .foregroundStyle(settings.data.activation == .rest && isTouch ? .orange : .subdued)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
     private var holdOptions: some View {
+        instantOption
+        // Sofort heißt: Es gibt kein Halten mehr.
+        if !field.isInstant || field.usedStages.count > 1 { holdOption }
+    }
+
+    private var holdOption: some View {
         VStack(alignment: .leading, spacing: 8) {
             Toggle("Also run without lifting", isOn: Binding(
-                get: { field.holdDuration > 0 }, set: { field.holdDuration = $0 ? 3 : 0 }))
+                get: { field.holdDuration > 0 }, set: { isOn in
+                    let standard = settings.data.fieldDefaults.holdDuration
+                    field.holdDuration = isOn ? standard > 0 ? standard : 3 : 0
+                }))
                 .toggleStyle(.checkbox)
             if field.holdDuration > 0 {
                 HStack(spacing: 10) {
@@ -389,6 +428,14 @@ private struct FieldEditor: View {
 
     private var explanation: String {
         let isKey = settings.data.activation == .key
+        if field.function != .action, field.stage > 0, settings.pressureMode != .off {
+            if field.function == .timer {
+                return String(localized: "Press the field, then slide up for hours and right for minutes. You can ease off after pressing.")
+            }
+            return isKey
+                ? String(localized: "Hold the key and press the field, then slide. You can ease off after pressing; it ends when you lift.")
+                : String(localized: "Press the field, then slide. You can ease off after pressing; it ends when you lift.")
+        }
         switch field.function {
         case .action where field.opensChooser:
             return isKey

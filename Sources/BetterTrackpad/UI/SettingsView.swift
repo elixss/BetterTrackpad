@@ -9,8 +9,9 @@ struct SettingsView: View {
     @ObservedObject var model: SettingsModel
     @ObservedObject var updater: Updater
     @State private var tab = Tab.gestures
+    @AppStorage("keepsShortRest") private var keepsShortRest = false
 
-    private enum Tab { case gestures, app, agents }
+    private enum Tab { case gestures, fields, app, agents }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -20,6 +21,7 @@ struct SettingsView: View {
                 Spacer()
                 Picker("View", selection: $tab) {
                     Text("Gestures").tag(Tab.gestures)
+                    Text("New Fields").tag(Tab.fields)
                     Text("App").tag(Tab.app)
                     Text("Agents").tag(Tab.agents)
                 }
@@ -34,6 +36,9 @@ struct SettingsView: View {
                     gestureCard
                     if MultitouchMonitor.shared.sensesPressure { pressureCard }
                 }
+            case .fields:
+                NewFieldOptions(settings: settings, feed: model.feed)
+                Spacer(minLength: 0)
             case .app:
                 appCard
                 updateCard
@@ -56,22 +61,25 @@ struct SettingsView: View {
         card("Gestures") {
             if settings.data.activation == .key {
                 row("Hold Key") { ModifierPicker(settings: settings) }
-            } else {
-                row("Rest Duration") { RestDurationSlider(settings: settings) }
             }
+            if settings.data.activation == .rest || settings.pressureMode != .off {
+                row("Delay") { DelaySlider(settings: settings) }
+            }
+            if settings.data.hasShortRest, !keepsShortRest { shortRestWarning }
             if settings.data.pressureMode != .grams { restOptions }
-            row("Sensitivity") {
-                Slider(value: $settings.data.sensitivity, in: 0.4...2) { Text("Sensitivity") }.labelsHidden()
+            row("Slider Speed") {
+                Slider(value: $settings.data.sensitivity, in: 0.4...2) { Text("Slider Speed") }.labelsHidden()
                 percent(settings.data.sensitivity)
             }
+            .help("How far volume, brightness and media move when you slide.")
             row("Hold to Start") {
                 Slider(value: Binding(
                     get: { settings.data.pendingDuration },
-                    set: { settings.data.pendingDuration = ($0 * 2).rounded() / 2 }), in: AppSettings.pendingDurations) {
+                    set: { settings.data.pendingDuration = ($0 * 10).rounded() / 10 }), in: AppSettings.pendingDurations) {
                     Text("Hold to Start")
                 }
                 .labelsHidden()
-                Text(verbatim: settings.data.pendingDuration.formatted(.number.precision(.fractionLength(1))) + " s")
+                Text(verbatim: DelaySlider.text(settings.data.pendingDuration, digits: 1))
                     .monospacedDigit().frame(width: 48, alignment: .trailing)
             }
             caption("While the popup is open, you can also slide to volume, brightness, media or the timer. Hold there this long to start.")
@@ -80,6 +88,21 @@ struct SettingsView: View {
                 Toggle("Press and hold an empty spot to see all actions", isOn: $settings.data.browsesOnEmptySpot)
                     .fixedSize(horizontal: false, vertical: true)
             }
+        }
+    }
+
+    private var shortRestWarning: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label(
+                "This short, just touching a field can run something by accident. If you mostly press, turn off the Rest stage. The delay then counts from the first click.",
+                systemImage: "exclamationmark.triangle.fill")
+                .font(.callout).foregroundStyle(.orange)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack {
+                Button("Turn Off Rest") { settings.data.setStage(0, isOn: false) }.cardButton(prominent: true)
+                Button("Keep Anyway") { keepsShortRest = true }.cardButton()
+            }
+            .controlSize(.small)
         }
     }
 
@@ -167,6 +190,7 @@ struct SettingsView: View {
             Text("One for resting, one for the first and one for the second click of your trackpad.")
                 .font(.callout).foregroundStyle(.subdued)
                 .fixedSize(horizontal: false, vertical: true)
+            if settings.data.pressureMode != .off { stageToggles }
             PressureTester(feed: model.feed, showsGrams: isGrams)
                 .id(isGrams)
             Divider()
@@ -183,6 +207,20 @@ struct SettingsView: View {
             }
             Spacer(minLength: 0)
         }
+    }
+
+    /// Eine Stufe muss an bleiben.
+    private var stageToggles: some View {
+        HStack(spacing: 14) {
+            ForEach(settings.data.pressureMode == .grams ? [1, 2] : [0, 1, 2], id: \.self) { stage in
+                Toggle(PressureStages.title(stage), isOn: Binding(
+                    get: { settings.data.enabledStages.contains(stage) },
+                    set: { settings.data.setStage(stage, isOn: $0) }))
+                    .disabled(settings.data.enabledStages == [stage])
+            }
+        }
+        .fixedSize()
+        .help("Actions on a stage that is off don't run. If a field has nothing else, it moves to the next stage.")
     }
 
     // MARK: - Bausteine

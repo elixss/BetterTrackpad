@@ -41,6 +41,12 @@ final class MultitouchMonitor: @unchecked Sendable {
     private var followsGesture = false
     private var reportInterval = 1.0 / 75
     private var suspensions: Set<Suspension> = []
+    /// Trackpads, auf denen beim Einschalten schon ein Finger lag. Der meint keine Geste, sonst
+    /// löste etwa ⌘C mit aufliegendem Finger eine aus.
+    private var unsettled: Set<UnsafeMutableRawPointer> = []
+    private var ignored: Set<UnsafeMutableRawPointer> = []
+    /// Meldet dem Haupt-Thread, sobald die letzte Geste zu Ende ist.
+    private var awaitsEnd = false
     private var lastReport = (time: 0.0, touches: [Touch]())
     private var lastFrame = ProcessInfo.processInfo.systemUptime
 
@@ -51,6 +57,18 @@ final class MultitouchMonitor: @unchecked Sendable {
     @MainActor private lazy var haptics = TrackpadHaptics(library: library)
     private var devices: [UnsafeMutableRawPointer] = []
     private var screenObserver: NSObjectProtocol?
+    @MainActor private lazy var gate: KeyGate = {
+        let gate = KeyGate()
+        gate.onChange = { [weak self] _ in self?.updateListening() }
+        return gate
+    }()
+    /// Ob die Trackpads gerade etwas melden.
+    @MainActor private(set) var isListening = false
+    /// Mit der Taste als Auslöser reicht es, auf das Trackpad zu hören, solange sie gehalten wird.
+    @MainActor private var needsKey = false
+    @MainActor private var pendingStop: DispatchWorkItem?
+    /// Nach dem Loslassen: Wer gleich wieder drückt, soll nicht jedes Mal neu anfangen.
+    private static let stopDelay = 0.4
     /// Alte Listen bleiben bewusst am Leben: Ein letzter Callback nach dem Stoppen
     /// darf kein freigegebenes Gerät treffen.
     private var deviceLists: [CFArray] = []
@@ -69,7 +87,9 @@ final class MultitouchMonitor: @unchecked Sendable {
     ]
 
     /// Ohne `measuresGrams` steht in `Touch.pressure` die Klickstufe des Trackpads.
-    func update(config: EngineConfig, modifiers: CGEventFlags, measuresGrams: Bool) {
+    @MainActor func update(config: EngineConfig, modifiers: CGEventFlags, measuresGrams: Bool) {
+        needsKey = config.activation == .key
+        defer { updateGate() }
         let events = lock.withLock { () -> [GestureEvent] in
             var events: [GestureEvent] = []
             // Gesten merken sich ihr Feld als Index, der gilt im neuen Raster nicht mehr.
@@ -86,21 +106,91 @@ final class MultitouchMonitor: @unchecked Sendable {
         deliver(events)
     }
 
-    private static let deepClickKey = "deepClickWeight"
+    // Unter dem alten Namen „deepClickWeight“ steht oft ein viel zu hoher Wert.
+    private static let deepClickKey = "deepClickGrams"
 
     /// Was `ClickShield` meldet, siehe `ClickStageEstimator.report`.
-    func setClickStage(_ stage: Int, isOwned: Bool) {
+    func setClickStage(_ stage: Int, isOwned: Bool, time: Double) {
         let learned = lock.withLock { () -> Double? in
             let old = clickStages.deepClick
-            clickStages.report(stage, isOwned: isOwned)
+            clickStages.report(stage, isOwned: isOwned, time: time)
             return clickStages.deepClick == old ? nil : clickStages.deepClick
         }
         if let learned { UserDefaults.standard.set(learned, forKey: Self.deepClickKey) }
     }
 
-    func setReportsTouches(_ enabled: Bool) {
+    @MainActor func setReportsTouches(_ enabled: Bool) {
         lock.withLock { reportsTouches = enabled }
+        updateListening()
     }
+
+    // MARK: - Nur hören, wenn nötig
+
+    @MainActor private func updateGate() {
+        if needsKey, !devices.isEmpty {
+            gate.start(lock.withLock { modifiers })
+        } else {
+            gate.stop()
+        }
+        updateListening()
+    }
+
+    /// Schaltet die Trackpads ein, sobald eine Geste beginnen kann oder ein Fenster die Finger
+    /// zeigt, und danach wieder aus.
+    @MainActor private func updateListening() {
+        pendingStop?.cancel()
+        pendingStop = nil
+        let isGesturing = lock.withLock { () -> Bool in
+            let isActive = engines.values.contains { $0.isActive }
+            awaitsEnd = isActive
+            return isActive
+        }
+        let isNeeded = !devices.isEmpty && (!needsKey || gate.isHeld || isGesturing || lock.withLock { reportsTouches })
+        guard isNeeded != isListening else { return }
+        if isNeeded { return setListening(true) }
+        let stop = DispatchWorkItem { [weak self] in
+            MainActor.assumeIsolated {
+                self?.pendingStop = nil
+                self?.setListening(false)
+            }
+        }
+        pendingStop = stop
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.stopDelay, execute: stop)
+    }
+
+    @MainActor private func setListening(_ isOn: Bool) {
+        guard isOn != isListening else { return }
+        isListening = isOn
+        guard let register = library.symbol(
+                isOn ? "MTRegisterContactFrameCallback" : "MTUnregisterContactFrameCallback", as: Register.self)
+        else { return }
+        let startDevice = library.symbol("MTDeviceStart", as: Start.self)
+        let stopDevice = library.symbol("MTDeviceStop", as: Stop.self)
+        if isOn {
+            // Mit Taste zählt nur, wer erst danach aufsetzt.
+            lock.withLock { unsettled = needsKey ? Set(devices) : [] }
+            for device in devices {
+                register(device, contactCallback)
+                _ = startDevice?(device, 0)
+            }
+            return
+        }
+        // Ohne Lock stoppen, sonst könnten wir auf den eigenen Callback warten.
+        for device in devices {
+            register(device, contactCallback)
+            _ = stopDevice?(device)
+        }
+        // Vom Abheben kommt jetzt nichts mehr an.
+        cancelGestures()
+        lock.withLock {
+            unsettled = []
+            ignored = []
+            palmFilters = [:]
+            lastReport = (0, [])
+        }
+    }
+
+    var isGesturing: Bool { lock.withLock { engines.values.contains { $0.isActive } } }
 
     /// Zum Ausprobieren des Drucks: Finger melden, aber keine Gesten beginnen.
     func setSuspendsGestures(_ enabled: Bool, for reason: Suspension) {
@@ -137,8 +227,6 @@ final class MultitouchMonitor: @unchecked Sendable {
         adoptRefreshRate()
         guard devices.isEmpty,
               let createList = library.symbol("MTDeviceCreateList", as: CreateList.self),
-              let register = library.symbol("MTRegisterContactFrameCallback", as: Register.self),
-              let startDevice = library.symbol("MTDeviceStart", as: Start.self),
               let list = createList()?.takeRetainedValue()
         else { return }
         deviceLists.append(list)
@@ -159,20 +247,16 @@ final class MultitouchMonitor: @unchecked Sendable {
                 if sensesForce { forceDevices.insert(device) }
                 engines[device] = GestureEngine(config: engineConfig(for: device), size: size)
             }
-            register(device, contactCallback)
-            _ = startDevice(device, 0)
             haptics.open(device)
         }
+        updateGate()
     }
 
     @MainActor func stop() {
-        let unregister = library.symbol("MTUnregisterContactFrameCallback", as: Register.self)
-        let stopDevice = library.symbol("MTDeviceStop", as: Stop.self)
-        // Ohne Lock stoppen, sonst könnten wir auf den eigenen Callback warten.
-        for device in devices {
-            unregister?(device, contactCallback)
-            _ = stopDevice?(device)
-        }
+        pendingStop?.cancel()
+        pendingStop = nil
+        gate.stop()
+        setListening(false)
         haptics.closeAll()
         devices = []
         cancelGestures()
@@ -220,8 +304,10 @@ final class MultitouchMonitor: @unchecked Sendable {
         let isClicked = !measuresGrams && !fingers.isEmpty
             && CGEventSource.buttonState(.hidSystemState, button: .left)
         let pressing = landed.filter { fingers.contains($0.identifier) }
+        // Dieselbe Uhr wie bei `NSEvent.timestamp`.
+        lastFrame = ProcessInfo.processInfo.systemUptime
         let stage = Double(clickStages.stage(
-            isClicked: isClicked, weight: pressing.map { Double($0.pressure) }.max() ?? 0, time: time))
+            isClicked: isClicked, weight: pressing.map { Double($0.pressure) }.max() ?? 0, time: lastFrame))
         let touches = pressing.map {
             Touch(
                 id: Int($0.identifier),
@@ -229,19 +315,26 @@ final class MultitouchMonitor: @unchecked Sendable {
                 y: Double($0.normalized.position.y),
                 pressure: measuresGrams ? Double($0.pressure) : stage, weight: Double($0.pressure))
         }
-        lastFrame = ProcessInfo.processInfo.systemUptime
+        if unsettled.contains(device), !landed.isEmpty {
+            unsettled.remove(device)
+            if landed.contains(where: { $0.state == 5 }) { ignored.insert(device) }
+        }
+        if landed.isEmpty { ignored.remove(device) }
         let required = modifiers
         let events = engines[device]?.process(
-            touches: !suspensions.isEmpty ? [] : touches, time: time,
+            touches: !suspensions.isEmpty || ignored.contains(device) ? [] : touches, time: time,
             modifierHeld: { Self.areHeld(required) },
             isBusy: Self.isBusy, isTyping: Self.isTyping) ?? []
         if !events.isEmpty { activeDevice = device }
         let isFollowed = followsGesture && device == activeDevice
         let isReported = reportsTouches
         let report = (isReported || isFollowed) && isWorthReporting(touches)
+        let hasEnded = awaitsEnd && !(engines[device]?.isActive ?? false)
+        if hasEnded { awaitsEnd = false }
         lock.unlock()
 
         deliver(events)
+        if hasEnded { DispatchQueue.main.async { [self] in MainActor.assumeIsolated { updateListening() } } }
         if report {
             DispatchQueue.main.async { [self, touches] in
                 if isReported { onTouches?(touches) }

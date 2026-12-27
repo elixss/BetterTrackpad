@@ -31,6 +31,18 @@ enum MediaController {
         run(["seek", String(Int(max(seconds, 0) * 1_000_000))]) { _ in }
     }
 
+    /// Die Nummern stammen aus MediaRemote (`MRMediaRemoteCommand`).
+    static func send(_ key: KeySender.MediaKey, onFailure: @escaping @MainActor () -> Void) {
+        let command = switch key {
+        case .playPause: 2
+        case .next: 4
+        case .previous: 5
+        }
+        run(["send", String(command)]) { data in
+            if data == nil { DispatchQueue.main.async { onFailure() } }
+        }
+    }
+
     private static func run(
         _ arguments: [String], completion: @escaping @Sendable (Data?) -> Void
     ) {

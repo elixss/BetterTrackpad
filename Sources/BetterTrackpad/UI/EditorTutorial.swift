@@ -9,7 +9,18 @@ final class EditorState: ObservableObject {
     /// Beim ersten Öffnen lädt eine Karte dazu ein.
     @Published private(set) var offersTutorial = !UserDefaults.standard.bool(forKey: seenKey)
 
+    /// Die Erklärung, wofür das Recht gebraucht wird.
+    @Published var showsAccessInfo = false
+    @Published private(set) var offersAccess = !UserDefaults.standard.bool(forKey: accessKey)
+    private static let accessKey = "accessCardDismissed"
+
+    func dismissAccess() {
+        UserDefaults.standard.set(true, forKey: Self.accessKey)
+        withAnimation(.spring(duration: 0.3)) { offersAccess = false }
+    }
+
     func startTutorial(_ data: SettingsData) {
+        showsAccessInfo = false
         dismissOffer()
         withAnimation(.spring(duration: 0.35)) { tutorial = EditorTutorial(data) }
         // Wer hier mit der Maus drückt und hält, soll keine Geste auslösen.
@@ -69,6 +80,8 @@ final class EditorTutorial: ObservableObject {
         data.presetShortcuts = [:]
         data.pressureMode = .clicks
         data.restMode = .starts
+        data.disabledClicks = []
+        data.fieldDefaults = FieldDefaults(stage: 0)
         settings = AppSettings(practice: data)
         // Ohne Force Touch gibt es keine Klickstufen.
         let hasStages = settings.pressureMode != .off

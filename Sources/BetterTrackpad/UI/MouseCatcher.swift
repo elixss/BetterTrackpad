@@ -134,6 +134,9 @@ extension GridField {
     func slots(_ stages: [Int]) -> [StageSlot] {
         var seen = Set<UUID>()
         return stages.map { stage in
+            guard function == .action else {
+                return StageSlot(id: stage == self.stage ? .action(id) : .stage(stage), stage: stage)
+            }
             guard usedStages.contains(stage), seen.insert(activeActions[stage].id).inserted
             else { return StageSlot(id: .stage(stage), stage: stage) }
             return StageSlot(id: .action(activeActions[stage].id), stage: stage)

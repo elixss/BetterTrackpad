@@ -8,7 +8,7 @@ import AppKit
 final class ClickShield {
     /// 0 ohne Klick, 1 nach dem ersten, 2 nach dem zweiten. `isOwned` heißt, dass schon der
     /// erste Klick hier ankam.
-    var onStage: ((Int, _ isOwned: Bool) -> Void)?
+    var onStage: ((Int, _ isOwned: Bool, _ time: TimeInterval) -> Void)?
     private var panel: NSPanel?
     private var monitor: Any?
 
@@ -30,14 +30,14 @@ final class ClickShield {
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
         let view = ClickShieldView()
         view.pressureConfiguration = NSPressureConfiguration(pressureBehavior: .primaryDeepDrag)
-        view.onStage = { [weak self] in self?.onStage?($0, true) }
+        view.onStage = { [weak self] in self?.onStage?($0, true, $1) }
         panel.contentView = view
         panel.orderFrontRegardless()
         self.panel = panel
         // Kam der erste Klick vor der Geste, gehört er noch der anderen App.
         monitor = NSEvent.addGlobalMonitorForEvents(matching: .pressure) { [weak self] event in
-            let stage = event.stage
-            MainActor.assumeIsolated { self?.onStage?(stage, false) }
+            let (stage, time) = (event.stage, event.timestamp)
+            MainActor.assumeIsolated { self?.onStage?(stage, false, time) }
         }
     }
 
@@ -50,19 +50,19 @@ final class ClickShield {
 }
 
 final class ClickShieldView: NSView {
-    var onStage: ((Int) -> Void)?
+    var onStage: ((Int, TimeInterval) -> Void)?
 
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 
     override func mouseDown(with event: NSEvent) {
         // Falls der Klick schneller war als die Voreinstellung der Fläche.
         pressureConfiguration?.set()
-        onStage?(1)
+        onStage?(1, event.timestamp)
     }
 
-    override func pressureChange(with event: NSEvent) { onStage?(event.stage) }
+    override func pressureChange(with event: NSEvent) { onStage?(event.stage, event.timestamp) }
 
-    override func mouseUp(with event: NSEvent) { onStage?(0) }
+    override func mouseUp(with event: NSEvent) { onStage?(0, event.timestamp) }
 
     // Nichts davon soll weitergereicht werden.
     override func rightMouseDown(with event: NSEvent) {}

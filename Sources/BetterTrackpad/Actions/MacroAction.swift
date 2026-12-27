@@ -338,7 +338,6 @@ enum MacroKind: String, Codable, CaseIterable, Identifiable {
             return .spotlight
         case .previousSpace: return .previousSpace
         case .nextSpace: return .nextSpace
-        case .quickNote: return .quickNote
         default: return nil
         }
     }
@@ -379,7 +378,6 @@ enum MacroKind: String, Codable, CaseIterable, Identifiable {
         case .spotlight, .spotlightApps, .spotlightFiles, .spotlightActions, .spotlightClipboard:
             return KeyCombo(.code(49), .maskCommand)
         case .controlCenter: return KeyCombo(.character("c"), .maskSecondaryFn)
-        case .quickNote: return KeyCombo(.character("q"), .maskSecondaryFn)
         default: return nil
         }
     }

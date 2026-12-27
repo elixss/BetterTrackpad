@@ -17,11 +17,15 @@
 
 Dein Trackpad bekommt ein Raster mit Feldern. Halte <kbd>⌘</kbd> und berühre ein Feld, um eine Aktion auszuführen, oder schieb darauf, um Lautstärke oder Helligkeit zu ändern oder durch Medien zu spulen. Leere Zellen bleiben normales Trackpad.
 
-Wer erst alles sehen will, hält eine leere Stelle gedrückt. Die Einblendung zeigt die Aktionen, die zu deinem Druck passen: hinschieben und abheben. Felder mit gestricheltem Rand, etwa die Lautstärke, beginnen, wenn du 2 Sekunden auf ihnen bleibst. Die Dauer kannst du in den Einstellungen ändern und die Einblendung dort auch ausschalten.
+Wer erst alles sehen will, hält eine leere Stelle gedrückt. Die Einblendung zeigt die Aktionen, die zu deinem Druck passen: hinschieben und abheben. Felder mit gestricheltem Rand, etwa die Lautstärke, beginnen, wenn du eine halbe Sekunde auf ihnen bleibst. Die Dauer kannst du in den Einstellungen bis auf „Keine“ verkürzen und die Einblendung dort auch ausschalten.
 
 Wer keine Taste halten möchte, wechselt zu **Finger auflegen**: Finger auf ein Feld legen, bis es klickt, dann abheben oder schieben.
 
 Ein Feld kann bis zu drei Aktionen haben: eine fürs Auflegen, eine für den ersten und eine für den zweiten, festeren Klick deines Trackpads. Wähl das Feld aus, um sie hinzuzufügen. Drück fester oder leichter, bis die Einblendung die gewünschte zeigt, und heb dann ab. Dafür brauchst du ein Trackpad mit Force Touch.
+
+Lautstärke, Helligkeit, Medien und Timer liegen auf genau einer Stufe. Zieh sie unter dem Raster auf eine Klickstufe, dann starten sie durch Drücken: drücken, locker lassen, streichen. Schluss ist, wenn du abhebst.
+
+Für Aktionen, die nicht warten sollen, schalte am Feld **Sofort auslösen** ein. Sie laufen dann im Moment des Berührens oder Drückens. Unter **Einstellungen → Neue Felder** legst du fest, womit neue Felder beginnen, und unter **Einstellungen → Gesten** schaltest du Klickstufen aus, die du nicht brauchst.
 
 Lösen abgelegte Hände aus Versehen etwas aus, stell in den Einstellungen **Auflegen** auf **Tut nichts**. Gesten beginnen dann erst mit dem ersten Klick. Alternativ legst du fest, wie schwer ein Finger aufliegen muss.
 
@@ -89,14 +93,14 @@ Nötig ist ein Mac mit Apple-Chip und macOS 14 oder neuer. Die Liquid-Glass-Opti
 
 1. `BetterTrackpad.dmg` aus dem [neuesten Release](https://github.com/elixss/BetterTrackpad/releases/latest) laden.
 2. Öffnen und Better Trackpad in den Ordner „Programme“ ziehen.
-3. Die App öffnen. Eine kurze Einführung fragt nach dem Zugriff auf die Bedienungshilfen, der einzigen nötigen Freigabe, und zeigt dir die Gesten. Das Tutorial ist freiwillig, aber empfohlen.
+3. Die App öffnen. Eine kurze Einführung zeigt dir die Gesten. Aktionen, die Tasten drücken oder Fenster verschieben, brauchen eine Freigabe, die Bedienungshilfen. Alles andere geht ohne. Seit macOS 27.3 fügst du die App selbst hinzu: Datenschutz & Sicherheit → Umgehen von Schutzfunktionen für System und Apps → + → Better Trackpad → Schutzfunktionen des Systems umgehen. Das Tutorial ist freiwillig, aber empfohlen.
 
 Im Hauptfenster gibt es außerdem ein interaktives Tutorial zum Bauen eigener Presets. Es nutzt ein Übungs-Preset, deine eigenen bleiben unverändert. Beide startest du jederzeit neu: über **Tutorial** im Hauptfenster oder per Rechtsklick auf das Symbol in der Menüleiste → **Tutorial**.
 
 ## Gut zu wissen
 
 - **Private Frameworks:** Die App liest die Finger und regelt die Helligkeit über private Apple-Frameworks. Ein macOS-Update kann das ändern, und der Mac App Store ist damit ausgeschlossen.
-- **Datenschutz:** Was du tippst, wird nicht aufgezeichnet, und die App sendet keine Daten über dich. Einmal am Tag fragt sie bei GitHub nach der neuesten Version, das lässt sich in den Einstellungen abschalten. Ein Agent, den du verbindest, kann deine Presets und Einstellungen lesen.
+- **Datenschutz:** Was du tippst, wird nicht aufgezeichnet. Mit **Taste halten** liest die App das Trackpad nur, solange du die Taste hältst, während einer Geste oder solange eines ihrer Fenster deine Finger zeigt. Fingerpositionen werden nie gespeichert, und die App sendet keine Daten über dich. Einmal am Tag fragt sie bei GitHub nach der neuesten Version, das lässt sich in den Einstellungen abschalten. Ein Agent, den du verbindest, kann deine Presets und Einstellungen lesen.
 - **Sprachen:** Deutsch, Englisch, Französisch, Spanisch, Italienisch und Chinesisch (vereinfacht). Die App folgt dem System, solange in den Einstellungen keine andere Sprache gewählt ist.
 
 ## Selbst bauen

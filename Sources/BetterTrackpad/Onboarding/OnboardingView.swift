@@ -35,7 +35,6 @@ struct OnboardingView: View {
     private var content: some View {
         switch model.step {
         case .welcome: welcome
-        case .access: access
         case .login: login
         case .agents: agents
         case .preset: preset
@@ -58,39 +57,13 @@ struct OnboardingView: View {
                 point(SliderFunction.volume.symbol, SliderFunction.volume.tint, "Slide on a field to change volume or brightness, or to skip through media.")
                 point(GridField.Function.action.symbol, GridField.Function.action.tint, "Pick your own functions, such as apps, screenshots and shortcuts.")
                 point(MacroKind.switchPreset.symbol, GridField.Function.timer.tint, "Switch between presets for media, windows, writing and more.")
+                point("lock.fill", .green, "All data stays on your Mac, and the [source code](https://github.com/elixss/BetterTrackpad) is open.")
             }
             HStack(spacing: 10) {
                 Text("Language").foregroundStyle(.subdued)
                 LanguagePicker()
             }
             .fixedSize()
-        }
-    }
-
-    private var access: some View {
-        page(
-            "hand.raised.fill", .orange, "Allow Accessibility Access",
-            "This is the only permission Better Trackpad needs."
-        ) {
-            pointList {
-                point("cursorarrow", .white, "Holds the pointer still while you use a gesture.")
-                point("keyboard", .white, "Sends keyboard shortcuts for your functions.")
-                point("lock.fill", .white, "What you type isn't recorded or sent. The app only goes online to look for updates.")
-            }
-            HStack(spacing: 12) {
-                if system.isTrusted {
-                    Label("Access allowed", systemImage: "checkmark.circle.fill")
-                        .font(.headline).foregroundStyle(.green)
-                } else {
-                    Text("Turn on Better Trackpad in the list.").foregroundStyle(.subdued)
-                    Spacer()
-                    Button("System Settings") { system.openAccessibilitySettings() }.cardButton()
-                    Button("Allow…") { system.requestAccess() }.cardButton(prominent: true)
-                }
-            }
-            .frame(maxWidth: .infinity, minHeight: 30)
-            .padding(14)
-            .card(cornerRadius: 22)
         }
     }
 
@@ -170,8 +143,8 @@ struct OnboardingView: View {
                     Text("Key to hold")
                     ModifierPicker(settings: settings)
                 } else {
-                    Text("Rest Duration")
-                    RestDurationSlider(settings: settings).frame(width: 300)
+                    Text("Delay")
+                    DelaySlider(settings: settings).frame(width: 300)
                 }
             }
             .frame(height: 28)
@@ -268,24 +241,16 @@ struct OnboardingView: View {
                     Button("Skip Tutorial") { model.go(to: .done) }.glassButton()
                 }
                 Button(nextTitle) { model.step == .done ? finish() : model.next() }
-                    .glassButton(prominent: isNextProminent)
+                    .glassButton(prominent: true)
                     .keyboardShortcut(.defaultAction)
             }
             .controlSize(.large)
         }
     }
 
-    private var isNextProminent: Bool {
-        switch model.step {
-        case .access: return system.isTrusted
-        default: return true
-        }
-    }
-
     private var nextTitle: LocalizedStringKey {
         switch model.step {
         case .welcome: return "Get Started"
-        case .access: return system.isTrusted ? "Continue" : "Not Now"
         case .login, .agents, .preset, .mode: return "Continue"
         case .apps: return "Start Tutorial"
         case .tutorial: return "Next"

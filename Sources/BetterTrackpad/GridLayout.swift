@@ -68,6 +68,10 @@ struct GridField: Codable, Equatable, Identifiable {
     var levels: [PressureLevel] = []
     /// Halten löst die Aktion nach so vielen Sekunden auch ohne Abheben aus. 0 heißt aus.
     var holdDuration = 3.0
+    /// Reagiert sofort, siehe `GridZone.isInstant`.
+    var isInstant = false
+    /// Auf welcher Klickstufe ein Regler oder der Timer beginnt. Bei Aktionen steht das in `levels`.
+    var stage = 0
 
     static let holdDurations = 0.5...5.0
     static let maximumLevels = 2
@@ -85,6 +89,9 @@ struct GridField: Codable, Equatable, Identifiable {
 
     /// Die Stufen, auf denen etwas liegt.
     var usedStages: [Int] { activeActions.indices.filter { activeActions[$0].kind != .nothing } }
+
+    /// Wie `usedStages`, aber auch für Regler und Timer, die nur eine haben.
+    var occupiedStages: [Int] { function == .action ? usedStages : [stage] }
 
     /// Steht für das ganze Feld, wo nur eine Aktion Platz hat.
     var mainAction: MacroAction { usedStages.first.map { activeActions[$0] } ?? action }
@@ -105,9 +112,20 @@ struct GridField: Codable, Equatable, Identifiable {
     /// Ab welchem Druck was gilt: zuerst das Feld selbst, dann seine Stufen. Der Abstand
     /// bleibt auch dann, wenn der allgemeine Druckpunkt später steigt.
     func thresholds(grams general: Double) -> [Double] {
-        activeLevels.reduce(into: [minimumPressure ?? general]) {
+        guard function == .action else {
+            return (0..<stage).reduce(into: [minimumPressure ?? general]) { list, _ in
+                list.append(min(max(list[list.count - 1] + 50, 80), Self.maximumLevelPressure))
+            }
+        }
+        return activeLevels.reduce(into: [minimumPressure ?? general]) {
             $0.append(max($1.pressure, $0[$0.count - 1] + Self.levelGap))
         }
+    }
+
+    /// Stufen, auf denen nichts liegt, für die Gestenerkennung.
+    var emptyStages: Set<Int> {
+        function == .action
+            ? Set(activeActions.indices.filter { activeActions[$0].kind == .nothing }) : Set(0..<stage)
     }
 
     /// Öffnet die Auswahl der Presets schon beim Berühren.
@@ -118,7 +136,7 @@ struct GridField: Codable, Equatable, Identifiable {
     /// Gleicher Inhalt, unabhängig von den IDs und von Angaben, die gerade nicht gelten.
     func matches(_ other: GridField) -> Bool {
         guard area == other.area, function == other.function else { return false }
-        guard minimumPressure == other.minimumPressure else { return false }
+        guard minimumPressure == other.minimumPressure, isInstant == other.isInstant else { return false }
         if function == .action {
             return action.matches(other.action) && (opensChooser || holdDuration == other.holdDuration)
                 && activeLevels.count == other.activeLevels.count
@@ -126,7 +144,7 @@ struct GridField: Codable, Equatable, Identifiable {
                     $0.pressure == $1.pressure && $0.action.matches($1.action)
                 }
         }
-        return function.slider == nil || isHorizontal == other.isHorizontal
+        return stage == other.stage && (function.slider == nil || isHorizontal == other.isHorizontal)
     }
 }
 
@@ -134,6 +152,11 @@ extension GridField {
     /// Tauscht zwei Stufen, eine davon darf leer sein. `false`, wenn das nicht geht.
     @discardableResult
     mutating func swapActions(_ a: Int, _ b: Int, grams general: Double) -> Bool {
+        guard function == .action else {
+            guard a != b, a == stage || b == stage else { return false }
+            stage = a == stage ? b : a
+            return true
+        }
         let actions = activeActions
         func action(_ stage: Int) -> MacroAction? {
             actions.indices.contains(stage) && actions[stage].kind != .nothing ? actions[stage] : nil
@@ -147,6 +170,49 @@ extension GridField {
         guard !swapped.opensChooser || swapped.levels.isEmpty else { return false }
         self = swapped
         return true
+    }
+
+    /// Wechselt die Art des Felds und behält die Klickstufe.
+    mutating func change(to new: Function, grams general: Double) {
+        guard new != function else { return }
+        let old = occupiedStages.first ?? 0
+        let wasAction = function == .action
+        function = new
+        if new != .action {
+            stage = old
+        } else if !wasAction, usedStages.isEmpty || usedStages.first != old {
+            let main = mainAction.kind == .nothing ? MacroAction(kind: .missionControl) : mainAction
+            levels = []
+            setAction(main, at: old, grams: general)
+            if old > 0 { action = MacroAction(kind: .nothing) }
+        }
+    }
+
+    /// Legt alles auf Stufen, die in den Einstellungen an sind. Was allein auf dem Feld liegt,
+    /// rückt auf die nächste, sonst fällt eine ausgeschaltete Stufe weg.
+    func limited(to enabled: Set<Int>, grams general: Double) -> GridField {
+        let used = occupiedStages
+        guard !enabled.isEmpty, let first = used.first, !used.allSatisfy(enabled.contains) else { return self }
+        // Vom Auflegen auf den ersten Klick rückt die Gestenerkennung selbst.
+        if used == [0], enabled.contains(1) { return self }
+        var copy = self
+        if used.contains(where: enabled.contains) {
+            // Das Auflegen übergeht die Gestenerkennung schon selbst.
+            for stage in used where stage > 0 && !enabled.contains(stage) {
+                copy.setAction(nil, at: stage, grams: general)
+            }
+        } else {
+            let sorted = enabled.sorted()
+            let target = sorted.first { $0 > first } ?? sorted[sorted.count - 1]
+            if function == .action {
+                let action = activeActions[first]
+                for stage in used.reversed() { copy.setAction(nil, at: stage, grams: general) }
+                copy.setAction(action, at: target, grams: general)
+            } else {
+                copy.stage = target
+            }
+        }
+        return copy
     }
 
     /// Dasselbe Feld mit eigenen IDs.
@@ -184,7 +250,9 @@ extension GridField {
             isHorizontal: try values.decode(Bool.self, forKey: .isHorizontal),
             minimumPressure: try values.decodeIfPresent(Double.self, forKey: .minimumPressure),
             levels: try values.decodeIfPresent([PressureLevel].self, forKey: .levels) ?? [],
-            holdDuration: try values.decodeIfPresent(Double.self, forKey: .holdDuration) ?? 3)
+            holdDuration: try values.decodeIfPresent(Double.self, forKey: .holdDuration) ?? 3,
+            isInstant: try values.decodeIfPresent(Bool.self, forKey: .isInstant) ?? false,
+            stage: min(max(try values.decodeIfPresent(Int.self, forKey: .stage) ?? 0, 0), Self.maximumLevels))
     }
 }
 
@@ -260,8 +328,9 @@ struct GridLayout: Codable, Equatable {
                 x: Double(area.column) / width...Double(area.endColumn) / width,
                 y: 1 - Double(area.endRow) / height...1 - Double(area.row) / height,
                 kind: kind, minimumPressure: thresholds[0], levels: Array(thresholds.dropFirst()),
-                emptyLevels: Set(field.activeActions.indices.filter { field.activeActions[$0].kind == .nothing }),
-                holdDuration: kind == .action && field.holdDuration > 0 ? field.holdDuration : nil)
+                emptyLevels: field.emptyStages,
+                holdDuration: kind == .action && field.holdDuration > 0 ? field.holdDuration : nil,
+                isInstant: field.isInstant)
         }
     }
 }

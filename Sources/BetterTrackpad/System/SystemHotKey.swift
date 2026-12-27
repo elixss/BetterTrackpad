@@ -10,7 +10,6 @@ enum SystemHotKey: Int32 {
     case previousSpace = 79
     case nextSpace = 81
     case screenshotTools = 184
-    case quickNote = 190
 
     private typealias GetValue = @convention(c) (
         Int32, UnsafeMutablePointer<UInt16>, UnsafeMutablePointer<UInt16>, UnsafeMutablePointer<UInt32>

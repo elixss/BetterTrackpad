@@ -42,6 +42,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         } learnEditor: { [weak self] in
             self?.showEditorTutorial()
         }
+        gestures.onPermissionMissing = { [weak self] in self?.explainPermission() }
         settings.onChange = { [weak self] in
             self?.gestures?.applySettings()
             self?.updateStatusIcon()
@@ -70,8 +71,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 openEditor: openEditor, openSettings: openSettings, showOnboarding: showOnboarding)
         } else if !OnboardingController.isCompleted {
             showOnboarding(from: .welcome)
-        } else if !AXIsProcessTrusted() {
-            openEditor()
         }
     }
 
@@ -358,8 +357,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var sharedModel: SettingsModel {
         if let model { return model }
         let new = SettingsModel()
+        // Nach der Freigabe liegt das Fenster hinter den Systemeinstellungen.
+        new.onTrusted = { [weak self] in self?.editor?.focus() }
         model = new
         return new
+    }
+
+    /// Beim ersten Mal ausführlich, danach reicht der kurze Hinweis.
+    private func explainPermission() {
+        let key = "permissionExplained"
+        guard !isDemo, !UserDefaults.standard.bool(forKey: key), editorState.tutorial == nil else { return }
+        UserDefaults.standard.set(true, forKey: key)
+        openEditor()
+        editorState.showsAccessInfo = true
     }
 
     func windowWillClose(_ notification: Notification) {
@@ -368,6 +378,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if closing === editor {
             editor = nil
             editorState.endTutorial()
+            editorState.showsAccessInfo = false
         } else { settingsWindow = nil }
         if editor == nil, settingsWindow == nil { model = nil }
         // Erst nach dem Schließen freigeben, dann ist der Speicher wieder leer.

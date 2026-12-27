@@ -124,9 +124,8 @@ final class TutorialTests: XCTestCase {
         for rest in [0.2, 0.3, 1.5] {
             let border = try XCTUnwrap(armingTime(.rest, rest: rest, x: 0.97, y: 0.5))
             XCTAssertEqual(border, rest, accuracy: 0.011)
-            // Im Inneren dauert es immer etwas länger.
             let inner = try XCTUnwrap(armingTime(.rest, rest: rest, x: 0.5, y: 0.5))
-            XCTAssertEqual(inner, rest + 0.4, accuracy: 0.011)
+            XCTAssertEqual(inner, rest, accuracy: 0.011)
         }
     }
 

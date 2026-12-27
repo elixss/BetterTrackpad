@@ -14,11 +14,16 @@ enum PresetGuide {
           width, height     Size in cells. Default 1. Fields must not overlap.
           function          "action" (default), "volume", "brightness", "media" (skip) or "timer".
           direction         For volume, brightness and media: "vertical" or "horizontal".
+          startsWith        For volume, brightness, media and timer: "rest" (default), "firstClick" or
+                            "secondClick". After the click, the finger may ease off; lifting ends it.
+          instant           true reacts the moment the finger touches or presses, without lifting. With
+                            several actions, this applies to the firmest one. Default false.
           action            For "action": { "kind": …, "value": …, "title": … }. Runs when the finger rests and lifts.
           firstClick        Runs at the first click of the trackpad, same form as action.
           secondClick       Runs at the second, firmer click, same form as action.
                             A field needs at least one of the three, in any combination. Without
                             "action", resting a finger does nothing, which prevents accidents.
+                            The user can turn stages off; get_overview says which are on.
           holdSeconds       Runs the action without lifting after 0.5-5 seconds. 0 turns it off.
           minimumGrams, firstClickGrams, secondClickGrams
                             Only used when the user measures pressure in grams (experimental).
@@ -56,6 +61,7 @@ enum PresetGuide {
     static var text: String {
         let kinds = MacroKind.selectable.map { kind in
             "  " + kind.rawValue + (value(of: kind).map { "  – value: \($0)" } ?? "")
+                + (kind.needsPermission ? "  (needs permission)" : "")
         }
         return """
             Better Trackpad presets
@@ -75,6 +81,8 @@ enum PresetGuide {
             \(fields)
 
             Kinds of actions
+
+            Those marked “needs permission” only run once you allow them in System Settings. See the app.
 
             \(kinds.joined(separator: "\n"))
 

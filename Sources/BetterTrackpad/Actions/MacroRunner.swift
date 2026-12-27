@@ -17,6 +17,8 @@ final class MacroRunner {
 
     /// Für Ergebnisse, die erst nach kurzer Zeit feststehen.
     var onNotice: ((Notice) -> Void)?
+    /// Eine Aktion lief nicht, weil das Recht fehlt.
+    var onPermissionMissing: (() -> Void)?
     private var awakeAssertion: IOPMAssertionID?
 
     func run(_ action: MacroAction) -> Notice? {
@@ -59,6 +61,11 @@ final class MacroRunner {
         case .forceQuit: return open("/System/Applications/Utilities/Activity Monitor.app")
         case .displaySleep: launch("/usr/bin/pmset", ["displaysleepnow"])
 
+        case .quickNote:
+            // Fn-Q holt ab Werk die letzte Schnellnotiz zurück. Diese Adresse legt immer eine neue an.
+            if let url = URL(string: "applenotes://newNote?displayMode=paper"), !NSWorkspace.shared.open(url) {
+                return open("/System/Applications/Notes.app")
+            }
         case .downloads:
             if let folder = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first {
                 NSWorkspace.shared.open(folder)
@@ -100,12 +107,19 @@ final class MacroRunner {
     }
 
     private var permissionMissing: Notice? {
-        AXIsProcessTrusted()
-            ? nil : Notice(symbol: "hand.raised.fill", text: String(localized: "Accessibility access is missing"))
+        guard !AccessPermission.isGranted else { return nil }
+        onPermissionMissing?()
+        return Notice(symbol: "hand.raised.fill", text: String(localized: "This action needs a permission"))
     }
 
     private func media(_ key: KeySender.MediaKey) -> Notice? {
-        if let permissionMissing { return permissionMissing }
+        // Der Adapter braucht kein Recht, erreicht aber nur, was schon spielt.
+        guard AccessPermission.isGranted else {
+            MediaController.send(key) { [weak self] in
+                self?.onNotice?(Notice(symbol: "play.slash.fill", text: String(localized: "Nothing is playing")))
+            }
+            return nil
+        }
         KeySender.press(key)
         return nil
     }
@@ -132,11 +146,10 @@ final class MacroRunner {
             guard let configured = hotKey.keys else { return fallback(for: kind) }
             keys = configured
         }
-        // Eine noch gehaltene Taste würde das Systemkürzel verfälschen (⌘ + Fn-Q).
+        // Eine noch gehaltene Taste würde das Systemkürzel verfälschen (⌘ + Fn-C).
         whenModifiersReleased { [self, keys] in
             let wasDisabled = hotKey.map { !$0.isEnabled } ?? false
             if wasDisabled { hotKey?.setEnabled(true) }
-            let noteWindows = kind == .quickNote ? Self.noteWindowCount() : 0
             if let view = kind.spotlightView, Self.isSpotlightOpen { return showSpotlight(view) }
             KeySender.pressLikeKeyboard(keys.code, flags: keys.flags)
             if let view = kind.spotlightView { showSpotlight(view) }
@@ -144,11 +157,6 @@ final class MacroRunner {
                 if wasDisabled { hotKey?.setEnabled(false) }
                 guard kind == .screenshotArea || kind == .screenshotTools else { return }
                 if !Self.isRunning("screencapture") { _ = fallback(for: kind) }
-            }
-            guard kind == .quickNote else { return }
-            // Notizen braucht beim ersten Mal etwas länger.
-            DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { [self] in
-                if Self.noteWindowCount() <= noteWindows { _ = fallback(for: kind) }
             }
         }
         return nil
@@ -183,8 +191,6 @@ final class MacroRunner {
         switch kind {
         case .screenshotArea, .screenshotCopy, .screenshotFull, .screenshotTools:
             return open("/System/Applications/Utilities/Screenshot.app")
-        case .quickNote:
-            return open("/System/Applications/Notes.app")
         default:
             return Notice(symbol: "keyboard", text: String(localized: "No keyboard shortcut assigned in macOS"))
         }
@@ -208,9 +214,7 @@ final class MacroRunner {
         ["com.apple.Spotlight", "com.apple.campo"].contains { windowCount(of: $0, minimumAlpha: 0.5) > 0 }
     }
 
-    private static func noteWindowCount() -> Int { windowCount(of: "com.apple.Notes") }
-
-    private static func windowCount(of bundleID: String, minimumAlpha: Double = 0) -> Int {
+    private static func windowCount(of bundleID: String, minimumAlpha: Double) -> Int {
         guard let app = NSRunningApplication
             .runningApplications(withBundleIdentifier: bundleID).first,
               let windows = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID)

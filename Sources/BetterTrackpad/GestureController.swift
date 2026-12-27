@@ -20,6 +20,11 @@ final class GestureController {
     private var watchdog: Timer?
     /// Zählt die Gesten, damit eine alte Aktion nicht die Sperre einer neuen Geste löst.
     private var gestureCount = 0
+    /// Eigene Zählung: Ein erwarteter Klick ist noch keine Geste und darf nicht verhindern, dass
+    /// die vorige den Zeiger freigibt.
+    private var expectedClicks = 0
+    private var failsafe: Timer?
+    private var idleSince: Date?
     private var level: Double?
     private var detents = DetentTracker(value: 0)
     private var lastTravel = 0.0
@@ -37,6 +42,7 @@ final class GestureController {
     /// Vorn ist eine App, in der nichts passieren soll.
     private var isInExcludedApp = false
     private var appObserver: NSObjectProtocol?
+    var onPermissionMissing: (() -> Void)?
 
     private struct MediaSession {
         enum Mode {
@@ -52,7 +58,8 @@ final class GestureController {
     init(settings: AppSettings) {
         self.settings = settings
         pointer.passesClicks = true
-        shield.onStage = { [monitor] in monitor.setClickStage($0, isOwned: $1) }
+        shield.onStage = { [monitor] in monitor.setClickStage($0, isOwned: $1, time: $2) }
+        runner.onPermissionMissing = { [weak self] in self?.onPermissionMissing?() }
         runner.onNotice = { [weak self] in self?.show($0) }
         monitor.onEvents = { [weak self] events in events.forEach { self?.handle($0) } }
         monitor.onGestureTouches = { [weak self] in
@@ -176,7 +183,7 @@ final class GestureController {
             pressLevel = level
             hud.pressField(level: level)
         case .actionPending(let zone):
-            hud.showPending(zone.flatMap(field)?.id, for: settings.data.pendingDuration - GestureEngine.pendingDelay)
+            hud.showPending(zone.flatMap(field)?.id, for: max(0, settings.data.pendingDuration - GestureEngine.pendingDelay))
         case .actionHolding(let duration):
             hud.showHold(duration)
         case .actionCommitted(let zone):
@@ -184,6 +191,12 @@ final class GestureController {
             // Ohne Force Touch gibt es keine Stufen, dann gilt die erste Aktion des Felds.
             commit(settings.pressureMode == .off
                 ? field?.mainAction : field?.action(at: pressLevel, startsWithClick: settings.data.startsWithClick))
+        case .actionTriggered(let zone, let level):
+            let field = field(zone)
+            trigger(settings.pressureMode == .off
+                ? field?.mainAction : field?.action(at: level, startsWithClick: settings.data.startsWithClick))
+        case .actionReleased:
+            endTrigger()
         case .actionCancelled, .timerCancelled:
             finish()
             hud.hide(after: 0)
@@ -236,8 +249,9 @@ final class GestureController {
 
     private func begin() {
         gestureCount += 1
+        pointer.passesClicks = true
         chooser.close()
-        pointer.engage()
+        holdPointer()
         shield.show()
         watchdog?.invalidate()
         watchdog = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [monitor] _ in
@@ -247,13 +261,41 @@ final class GestureController {
 
     /// Der Klick, der gleich eine Geste beginnt, soll die App darunter nicht treffen.
     private func expectClick() {
-        gestureCount += 1
-        let gesture = gestureCount
+        expectedClicks += 1
+        let (click, gesture) = (expectedClicks, gestureCount)
         shield.show()
         // Falls das Trackpad nichts mehr meldet: nie länger als nötig im Weg liegen.
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [self] in
-            if gesture == gestureCount { shield.hide() }
+            if click == expectedClicks, gesture == gestureCount { shield.hide() }
         }
+    }
+
+    private func holdPointer() {
+        pointer.engage()
+        idleSince = nil
+        guard failsafe == nil else { return }
+        let timer = Timer(timeInterval: 0.5, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated { self?.checkPointer() }
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        failsafe = timer
+    }
+
+    /// Was auch schiefgeht: Ohne laufende Geste bekommt man die Maus nach spätestens zwei
+    /// Sekunden zurück.
+    private func checkPointer() {
+        guard pointer.isEngaged else {
+            failsafe?.invalidate()
+            failsafe = nil
+            return
+        }
+        guard !monitor.isGesturing else { return idleSince = nil }
+        let since = idleSince ?? Date()
+        idleSince = since
+        guard Date().timeIntervalSince(since) >= 1.5 else { return }
+        pointer.release()
+        pointer.passesClicks = true
+        shield.hide()
     }
 
     private func finish(keepsPointer: Bool = false) {
@@ -342,6 +384,31 @@ final class GestureController {
             if runs { perform(action) }
             if gesture == gestureCount { releasePointer(after: 0.2) }
         }
+    }
+
+    /// Ohne Einblendung und ohne Wartezeit. Der Finger liegt noch, deshalb bleiben Zeiger und
+    /// Klicks gesperrt, bis er abhebt.
+    private func trigger(_ action: MacroAction?) {
+        gestureCount += 1
+        finish(keepsPointer: true)
+        hud.hide(after: 0)
+        chooser.close()
+        haptic()
+        pointer.passesClicks = false
+        holdPointer()
+        shield.hide()
+        if let action, !isPracticing { perform(action) }
+        let gesture = gestureCount
+        // Wer den Finger liegen lässt, will den Zeiger irgendwann zurück.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [self] in
+            if gesture == gestureCount { endTrigger() }
+        }
+    }
+
+    private func endTrigger() {
+        guard !pointer.passesClicks else { return }
+        pointer.release()
+        pointer.passesClicks = true
     }
 
     private func show(_ notice: MacroRunner.Notice?, for duration: Double = 1.4) {

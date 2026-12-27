@@ -87,12 +87,16 @@ public struct TutorialProgress: Equatable, Sendable {
             guard lesson.goal == .action else { return }
             end(isComplete: isTarget(zone))
             if !isTarget(zone) { mistake = .otherZone }
+        case .actionTriggered(let zone, _):
+            guard lesson.goal == .action else { return }
+            end(isComplete: isTarget(zone))
+            if !isTarget(zone) { mistake = .otherZone }
         case .actionCancelled:
             if lesson.goal == .action { end(isComplete: false) }
         case .chooserBegan, .browseBegan:
             // Beides kommt im Tutorial nicht vor.
             begin(isTarget: false)
-        case .clickExpected, .clickDismissed, .actionPressed, .actionHolding, .actionPending, .chooserChanged, .chooserCommitted, .chooserOpened, .chooserCancelled:
+        case .clickExpected, .clickDismissed, .actionReleased, .actionPressed, .actionHolding, .actionPending, .chooserChanged, .chooserCommitted, .chooserOpened, .chooserCancelled:
             break
         case .timerBegan:
             begin(isTarget: lesson.goal == .timer)

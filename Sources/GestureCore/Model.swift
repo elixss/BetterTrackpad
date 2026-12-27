@@ -30,11 +30,14 @@ public struct GridZone: Equatable, Sendable {
     public var emptyLevels: Set<Int>
     /// Nach so vielen Sekunden Halten läuft eine Aktion auch ohne Abheben. `nil`: nie.
     public var holdDuration: Double?
+    /// Löst schon beim Berühren oder Drücken aus, ohne Wartezeit und ohne Abheben. Hat eine
+    /// Aktion mehrere Stufen, gilt das für die festeste. Ein Regler beginnt damit sofort.
+    public var isInstant: Bool
 
     public init(
         x: ClosedRange<Double>, y: ClosedRange<Double>, kind: Kind,
         minimumPressure: Double = 0, levels: [Double] = [], emptyLevels: Set<Int> = [],
-        holdDuration: Double? = nil
+        holdDuration: Double? = nil, isInstant: Bool = false
     ) {
         self.x = x
         self.y = y
@@ -43,6 +46,7 @@ public struct GridZone: Equatable, Sendable {
         self.levels = levels
         self.emptyLevels = emptyLevels
         self.holdDuration = holdDuration
+        self.isInstant = isInstant
     }
 
     /// `margin` vergrößert das Feld, in Anteilen der Breite und Höhe.
@@ -103,6 +107,11 @@ public struct EngineConfig: Equatable, Sendable {
     /// Sekunden, die man auf einem Regler oder einem Feld ohne passende Stufe bleiben muss,
     /// wenn man dorthin geschoben hat.
     public var pendingDuration: Double
+    /// Sekunden zwischen dem Klick, der eine Geste beginnt, und ihrem Beginn.
+    public var pressDelay: Double
+    /// Auf Feldern mit einer Aktion zählt ein gedrückter Finger auch als aufgelegter. Nur, wenn
+    /// `Touch.pressure` die Klickstufe ist.
+    public var allowsClicks: Bool
 
     public init(
         grid: [GridZone],
@@ -113,7 +122,9 @@ public struct EngineConfig: Equatable, Sendable {
         browsePressure: Double? = nil,
         minimumWeight: Double = 0,
         startsWithClick: Bool = false,
-        pendingDuration: Double = GestureEngine.standardPendingDuration
+        pendingDuration: Double = GestureEngine.standardPendingDuration,
+        pressDelay: Double = 0,
+        allowsClicks: Bool = false
     ) {
         self.grid = grid
         self.choices = choices
@@ -124,6 +135,8 @@ public struct EngineConfig: Equatable, Sendable {
         self.minimumWeight = minimumWeight
         self.startsWithClick = startsWithClick
         self.pendingDuration = pendingDuration
+        self.pressDelay = pressDelay
+        self.allowsClicks = allowsClicks
     }
 }
 
@@ -168,6 +181,10 @@ public enum GestureEvent: Equatable, Sendable {
     case browseBegan
     case actionCommitted(Int)
     case actionCancelled
+    /// Sofort ausgelöst, siehe `GridZone.isInstant`. Der Finger liegt noch.
+    case actionTriggered(Int, level: Int)
+    /// Nach `actionTriggered` sind alle Finger weg.
+    case actionReleased
     /// Die Auswahl ist offen, der Finger liegt noch.
     case chooserBegan
     /// `nil` heißt: Loslassen schließt sie wieder.

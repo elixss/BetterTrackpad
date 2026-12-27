@@ -37,8 +37,6 @@ final class OnboardingController: NSObject, NSWindowDelegate {
             system?.refresh()
         }
         system.onTouches = { [weak model] in model?.touchesChanged($0) }
-        // Nach der Freigabe liegt das Fenster hinter den Systemeinstellungen.
-        system.onTrusted = { [weak self] in self?.bringToFront() }
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .flagsChanged) { [weak model] event in
             model?.refreshKeys()
             return event

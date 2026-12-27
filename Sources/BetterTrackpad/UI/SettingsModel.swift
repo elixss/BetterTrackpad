@@ -9,7 +9,7 @@ final class SettingsModel: ObservableObject {
     /// Nur ob ein Finger aufliegt. Die Positionen laufen über `feed`.
     @Published private(set) var isTouching = false
     let feed = TouchFeed()
-    @Published private(set) var isTrusted = AXIsProcessTrusted()
+    @Published private(set) var isTrusted = AccessPermission.isGranted
     @Published private(set) var hasTrackpad = MultitouchMonitor.shared.hasTrackpad
     @Published private(set) var loginStatus = SMAppService.mainApp.status
     @Published private(set) var loginError: String?
@@ -45,7 +45,7 @@ final class SettingsModel: ObservableObject {
         // Damit die Anzeige der Klickstufen auch den zweiten Klick kennt. Die Gesten lernen
         // dabei, bei welchem Gewicht er kommt.
         pressureMonitor = NSEvent.addLocalMonitorForEvents(matching: .pressure) { event in
-            MultitouchMonitor.shared.setClickStage(event.stage, isOwned: false)
+            MultitouchMonitor.shared.setClickStage(event.stage, isOwned: false, time: event.timestamp)
             return event
         }
         updateReporting()
@@ -79,7 +79,7 @@ final class SettingsModel: ObservableObject {
     }
 
     func refresh() {
-        let trusted = AXIsProcessTrusted()
+        let trusted = AccessPermission.isGranted
         if isTrusted != trusted {
             isTrusted = trusted
             if trusted { onTrusted?() }
@@ -107,23 +107,8 @@ final class SettingsModel: ObservableObject {
         }
     }
 
-    /// Räumt vorher einen veralteten Eintrag weg: Nach einem Update steht die App in den
-    /// Systemeinstellungen manchmal noch auf „an“, die Freigabe gilt aber der alten Version
-    /// und lässt sich nicht mehr einschalten.
     func requestAccess() {
-        guard !AXIsProcessTrusted() else { return refresh() }
-        CommandLineTool.run(
-            "/usr/bin/tccutil", ["reset", "Accessibility", Bundle.main.bundleIdentifier ?? ""]
-        ) { _ in Self.prompt() }
-    }
-
-    private static func prompt() {
-        let options = ["AXTrustedCheckOptionPrompt": true] as CFDictionary
-        _ = AXIsProcessTrustedWithOptions(options)
-    }
-
-    func openAccessibilitySettings() {
-        let pane = "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"
-        if let url = URL(string: pane) { NSWorkspace.shared.open(url) }
+        guard !AccessPermission.isGranted else { return refresh() }
+        AccessPermission.request()
     }
 }

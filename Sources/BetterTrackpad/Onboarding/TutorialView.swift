@@ -62,7 +62,7 @@ struct TutorialView: View {
     }
 
     private func needsPressure(_ lesson: TutorialLesson) -> Bool {
-        lesson.thresholds(settings).first ?? 0 > 0
+        lesson.thresholds(settings).first ?? 0 > 0 || settings.pressureMode != .off && lesson.startsPressed(settings.data)
     }
 
     private var modeTitle: String {
@@ -156,6 +156,10 @@ private extension TutorialLesson {
         let fields = data.grid.fields
         return fields.indices.contains(zone) ? fields[zone] : nil
     }
+
+    /// Auf dem Feld liegt beim bloßen Auflegen nichts.
+    @MainActor
+    func startsPressed(_ data: SettingsData) -> Bool { field(data)?.emptyStages.contains(0) ?? false }
 
     @MainActor
     func thresholds(_ settings: AppSettings) -> [Double] {

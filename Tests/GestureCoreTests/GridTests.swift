@@ -85,8 +85,7 @@ final class GridTests: XCTestCase {
 
         var inner = engine(.rest)
         _ = send(&inner, (0.35, 0.5))
-        XCTAssertEqual(send(&inner, (0.35, 0.5), after: 0.31), [])
-        XCTAssertEqual(send(&inner, (0.35, 0.5), after: 0.4), [.actionBegan(1)])
+        XCTAssertEqual(send(&inner, (0.35, 0.5), after: 0.31), [.actionBegan(1)])
     }
 
     func testForgottenFingerRunsNothing() {
