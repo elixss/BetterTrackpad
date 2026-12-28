@@ -1,8 +1,8 @@
 // Gilt für alle Teile der App.
 
 // Einzige Stelle für die Version. scripts/release.sh zählt sie hoch.
-MARKETING_VERSION = 1.2.1
-CURRENT_PROJECT_VERSION = 10
+MARKETING_VERSION = 1.3.0
+CURRENT_PROJECT_VERSION = 11
 
 // Nur scripts/release.sh setzt sie ein. Ohne Adresse sucht die App nicht nach Updates.
 UPDATE_FEED_URL =
